@@ -669,7 +669,7 @@ function ruleValue(value) {
 
 // A cup is worth exactly its displayed value, including the round bonus.
 function valueOfDrink(drink) {
-  return ruleValue(drink.v) * (drink.factor ?? 1);
+  return Math.min(99, ruleValue(drink.v) * (drink.factor ?? 1));
 }
 
 function threshold(key) {
@@ -872,11 +872,12 @@ function settle(mine) {
   const ownDrinks = own.map(i => state.cups[i]);
   // Sum the two cups before applying the floor, independent of tap order.
   const total = cups => cups.reduce((sum, cup) => sum + valueOfDrink(cup), 0);
-  state.player = Math.max(0, playerBefore + total(ownDrinks));
-  state.enemy = Math.max(0, enemyBefore + total(drunk));
+  state.player = Math.min(99, Math.max(0, playerBefore + total(ownDrinks)));
+  state.enemy = Math.min(99, Math.max(0, enemyBefore + total(drunk)));
   state.enemyDrinks += theirs.length;
   const bonus = state.cups.filter(cup => cup.v * (cup.factor ?? 1) >= 5).length * 3;
-  const gain = (5 + bonus) * (state.rule.id === 'fee' ? 2 : 1);
+  const rewardBase = (5 + bonus) * (state.rule.id === 'fee' ? 2 : 1);
+  const gain = Math.min(rewardBase, 999 - state.coins);
   state.coins += gain;
   state.phase = 'result';
   [state.mood, state.line] = reaction(drunk);
@@ -1324,6 +1325,9 @@ function checked(payload) {
   const names=t=>t.replaceAll('掉包',cards.exchange.name).replaceAll('勸酒',cards.urge.name).replaceAll('返魂藥',cards.rest.name);
   s.line=names(s.line);
   s.notice=names(s.notice);
+  s.player = Math.min(99, s.player);
+  s.enemy = Math.min(99, s.enemy);
+  s.coins = Math.min(999, s.coins);
   s.plays=s.plays.map(names);
   s.history.forEach(h=>{
     h.plays=names(h.plays);h.summary=names(h.summary);
