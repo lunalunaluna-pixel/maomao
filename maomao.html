@@ -490,7 +490,7 @@ body.expanded.front #game{height:min(230vw,var(--room))}
   <symbol id="i-home" viewBox="0 0 24 24"><path d="m2 11 10-8 10 8m-17-2v12h5v-7h4v7h5V9"/></symbol>
   <symbol id="i-petal" viewBox="0 0 28 28"><path d="M14 1C17 6 20 8 14 14C8 8 11 6 14 1ZM27 14C22 17 20 20 14 14C20 8 22 11 27 14ZM14 27C11 22 8 20 14 14C20 20 17 22 14 27ZM1 14C6 11 8 8 14 14C8 20 6 17 1 14Z" fill="currentColor" stroke="none"/></symbol>
 </defs></svg>
-<section id="cover" aria-label="遊戲封面">
+<section id="cover" aria-label="遊戲標題畫面">
   <button id="coverMusic" class="quick" data-music aria-label="播放配樂" aria-pressed="false"><svg aria-hidden="true" class="tool" viewBox="0 0 24 24"><use href="#i-note"/></svg></button>
   <div class="painting">
     <h1 aria-label="藥師少女的酒詭">
@@ -1568,11 +1568,11 @@ function openPanel(mode) {
     add('酒局紀錄',()=>openPanel('record'),'menuItem','record');
     add('更換場地',()=>openPanel('stages'),'menuItem','stage');
     add('存檔與讀檔',()=>openPanel('saves'),'menuItem','save');
-    add('全螢幕',toggleFull,'menuItem fullToggle','expand');
+    add('回到標題畫面',showCover,'menuItem','home');
     const sound = add('',toggleMusic,'subtle','note');
     sound.id='pauseMusic';
     sound.dataset.music='';
-    add('回到封面',showCover,'subtle','home');
+    add('全螢幕',toggleFull,'subtle fullToggle','expand');
   } else if(mode==='saves'){
     storagePanel(content);
   } else if(mode==='stages'){
@@ -1624,7 +1624,7 @@ function openPanel(mode) {
       content.append(item);
     }
   }
-  if(mode!=='pause') add(backToPause?'返回選單':$('cover').hidden?'回到酒桌':'回到封面',backPanel,mode==='stages'?'subtle':'mainAction',mode==='stages'?'back':'');
+  if(mode!=='pause') add(backToPause?'返回選單':$('cover').hidden?'回到酒桌':'回到標題畫面',backPanel,mode==='stages'?'subtle':'mainAction',mode==='stages'?'back':'');
   panel.append(header,content,options);
   if(mode==='pause') musicStatus();
   updateFull();
@@ -1925,5 +1925,22 @@ $('pause').innerHTML=`
         style="stroke-width:4"/>
 </svg>`;
 </script>
+
+<style>
+.panel[data-mode="pause"] .subtle.fullToggle{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  font-size:3.55cqw;
+  color:#ecd7ad;
+}
+.panel[data-mode="pause"] .subtle.fullToggle .tool{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  color:inherit;
+}
+</style>
+
 </body>
 </html>
