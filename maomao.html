@@ -2036,7 +2036,7 @@ const words=Object.fromEntries(`
 清水降低的醉意加倍|Water reduces tipsiness twice as much
 先看看這三杯。要換一組嗎？|Take a look. Want a different set?
 這回的酒，你可看好了？|Had a good look at the drinks?
-選定酒組後會打亂順序，再出牌或選杯。|Keep a set to shuffle it. Then play a card or pick a cup.
+選定酒組後會打亂順序，再出牌或選杯。|Shuffle, then play a card or pick a cup.
 這一組聞起來挺有意思。|Now that smells interesting.
 再次換酒需 12 銀錢。|Another reroll costs 12 coins.
 順序打亂了。挑一杯吧。|All shuffled. Pick a cup.
@@ -2188,7 +2188,7 @@ const patterns=[
  [/^第 (\d+) 杯是(.+?)，醉意 (.+)。.*$/,'Cup $1: $2 ($3).'],
  [/^.*太難喝.*$/,'…That tastes awful.'],
  [/第\s*(\d+)\s*回合/g,'Round $1'],[/第 (\d+) 杯/g,'Cup $1'],[/第 (\d+) 張/g,'Card $1'],
- [/回魂藥　醉意/g,'Resurrection Drug: tipsiness'],[/貓貓醉意 /g,'Maomao '],
+ [/回魂藥　醉意/g,'Resurrection Medicine: tipsiness'],[/貓貓醉意 /g,'Maomao '],
  [/已儲存至「(.+)」/,'Saved to $1'],[/覆寫「(.+)」？/,'Overwrite $1?']
 ];
 function translate(raw){
@@ -2224,8 +2224,17 @@ function swap(el,attr=''){
  let out=original;
  if(en){
    out=attr==='alt'&&el.id==='portrait'?'Maomao':translate(original);
-   if(!attr&&original==='回魂藥'&&el.parentElement?.matches('#speaker,#hand.five .cardName'))out='Resurrection Drug';
+   if(!attr&&original==='回魂藥'&&el.parentElement?.matches('#speaker,#hand.five .cardName'))out='Resurrection Medicine';
    if(!attr&&el.parentElement?.matches('.herbalWordmark text'))out='The Apothecary’s Shot Trick';
+   
+   if(!attr && el.parentElement?.matches('.cardName,#speaker')){
+     if(out==='Honey / Poison')
+       out='Honey /\nPoison';
+     if(out==='Resurrection Medicine')
+       out='Resurrection\nMedicine';
+   }
+   if(!attr && el.parentElement?.matches('.stageChoice small'))
+     out=out.replace(/\s*·\s*/, '\n');
    if(!attr&&el.parentElement?.matches('#speaker,.cardName'))el.parentElement.classList.toggle('mmLong',out.length>11);
  }
  cache[attr]={original,out};
@@ -2278,5 +2287,62 @@ html[lang=en] #cover #mmEnglishMark{display:inline;filter:drop-shadow(0 0 .85px 
  if(lang)document.getElementById('coverMusic').after(lang);
 })();
 </script>
+
+<style id="mmLayout3">
+
+html[lang=en] #panel .stageChoice>span:not(.profile){
+  flex:1;
+  min-width:0;
+}
+
+html[lang=en] #panel .stageChoice strong{
+  font:normal 4.12cqw/1.14 Georgia,serif;
+  letter-spacing:0;
+  margin:0 0 1.55cqw;
+  white-space:nowrap;
+}
+
+html[lang=en] #panel .stageChoice small{
+  display:block;
+  font:normal 3.24cqw/1.32 Georgia,serif;
+  white-space:pre;
+  letter-spacing:0;
+}
+
+html[lang=en] #panel .stageChoice .tool{
+  flex:none;
+  width:4cqw;
+}
+
+html[lang=en] #game .picture .cardName.mmLong,
+html[lang=en] #speaker.mmLong{
+  white-space:pre;
+  text-align:center;
+  letter-spacing:0;
+}
+
+html[lang=en] #game .picture .cardName.mmLong{
+  font-size:11cqw;
+  line-height:1.03;
+}
+
+html[lang=en] #dialogue #copy{
+  right:22%;
+  top:37%;
+  height:59%;
+  line-height:1.14;
+  overflow-y:auto;
+  justify-content:safe center;
+}
+
+html[lang=en] #dialogue #copy.long{
+  font-size:3.25cqw;
+}
+
+html[lang=en] #dialogue #copy #detail{
+  font-size:3cqw;
+}
+
+</style>
 </body>
 </html>
