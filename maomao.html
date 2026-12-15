@@ -592,19 +592,19 @@ const expressions = {
 };
 const stages = [
   { name:'綠青館', venue:'hall', level:'簡單', limit:28, skill:.15 },
-  { name:'紙村酒館', venue:'village', level:'普通', limit:34, skill:.58 },
+  { name:'造紙村', venue:'village', level:'普通', limit:34, skill:.58 },
   { name:'翡翠宮', venue:'palace', level:'困難', limit:40, skill:.68 }
 ];
 const drinks = [
-  { n:'清水', v:-3 }, { n:'淡酒', v:1 }, { n:'米酒', v:3 },
-  { n:'清酒', v:5 }, { n:'烈酒', v:8 }
+  { n:'清水', v:-3 }, { n:'濁酒', v:1 }, { n:'米酒', v:3 },
+  { n:'清酒', v:5 }, { n:'燒酎', v:8 }
 ];
 const initialLimit = 20;
 const handLimit = 4;
 // Each illustrated strip contains three 724px square cards.
 const cards = {
   inspect: { weight:21, name:'解咒', min:0, desc:'查看一杯的酒種與醉意', target:true, image:'var(--remedies)', column:0 },
-  exchange: { weight:20, name:'蜜/毒', min:2, desc:'指定一杯變成清水或烈酒，各半機率', target:true, image:'var(--honey)' },
+  exchange: { weight:20, name:'蜜/毒', min:2, desc:'指定一杯變成清水或燒酎，各半機率', target:true, image:'var(--honey)' },
   rest: { weight:6, name:'回魂藥', min:3, desc:'你的醉意減 5，本局醉意上限減 1', image:'var(--medicine)', blankLabel:true },
   skip: { weight:8, name:'髮簪', min:5, desc:'你跳過這回合，由貓貓選杯', image:'var(--tokens)', column:0 },
   urge: { weight:12, name:'酒壺', min:4, desc:'有 50% 機率讓貓貓多喝一杯', image:'var(--tokens)', column:1 },
@@ -849,10 +849,10 @@ const waterMood = 'mild';
 function reaction(cups) {
   // Use the strongest drink's identity even when a card has changed its points.
   const names = cups.map(cup => cup.n);
-  if (names.includes('烈酒')) return ['strongDrink','等等！這一壺都歸我，價錢你開！'];
+  if (names.includes('燒酎')) return ['strongDrink','等等！這一壺都歸我，價錢你開！'];
   if (names.includes('清酒')) return ['toast','入口清冽，嚥下去還有回甘。好酒。'];
   if (names.includes('米酒')) return ['appraise','嗯，還聞得到米香。'];
-  if (names.includes('淡酒')) return ['glare','……也太淡了。'];
+  if (names.includes('濁酒')) return ['glare','……也太難喝了。'];
   return [waterMood,'……這是水吧。'];
 }
 
@@ -1588,7 +1588,7 @@ function openPanel(mode) {
       '<h3>選杯與出牌</h3><p>每回合開始時自動顯示三杯的酒種與醉意。第一次換酒免費，之後每次 12 錢。點「就用這組」打亂順序後，就能出牌或選杯。</p>'+
       '<p>開局有解咒、蜜/毒、回魂藥各一張。每回合結束抽一張，最多保留四張。若抽到第五張，你可以看過新牌再決定棄哪張。</p>'+
       '<p>點「酒局把戲」可查閱效果和抽牌機率。出牌需要醉意達到門檻，門檻不扣醉意，同一回合可用多張。</p>'+
-      '<p>酒精會將當前醉意值翻倍，包含酒局加成。例如濃酒之局的烈酒為 +10，使用酒精後變成 +20。</p>'+
+      '<p>酒精會將當前醉意值翻倍，包含酒局加成。例如濃酒之局的燒酎為 +10，使用酒精後變成 +20。</p>'+
       '<p>回魂藥一次減 5 點醉意，最低為 0。本局上限同時減 1，新局恢復為 20。</p>'+
       '<p>使用酒壺後，無論成敗都會耗牌。若成功，貓貓要喝兩杯，該回合無法再用鏡子。喝兩杯時先算合計，再判定勝負。</p>'+
       '<h3>更換規則</h3><p>貓貓每喝完三杯，就提出新規則，可花 15 錢重抽。新規則持續到下次更換。</p>';
