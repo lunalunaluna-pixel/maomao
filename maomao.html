@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="zh-Hant-TW">
+<html lang="zh-Hant-TW" translate="no">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
@@ -3694,7 +3694,24 @@ function swap(el,attr=''){
  let cache=saved.get(el);
  if(!cache){cache={};saved.set(el,cache)}
  const old=cache[attr];
- const original=old&&v===old.out?old.original:v;
+ 
+let original=old&&v===old.out?old.original:v;
+
+if(!attr){
+ const box=el.parentElement;
+
+ if(box.matches('#cardBook > span'))
+  original='酒局把戲';
+
+ if(box.matches('.stat > b')){
+  if(box.parentElement.querySelector('#enemyVal'))
+   original='貓貓';
+
+  if(box.parentElement.querySelector('#playerVal'))
+   original='你';
+ }
+}
+
  let out=original;
  if(ko){
   out=el.id==='portrait'?'마오마오':korean(original);
