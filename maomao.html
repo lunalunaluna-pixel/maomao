@@ -1801,5 +1801,125 @@ gameFull.onclick = toggleFull;
 $('pause').before(gameFull);
 updateFull();
 </script>
+<style id="barFix">
+#game::before,
+#table::before{
+  content:none;
+}
+
+#game{
+  background:
+    linear-gradient(
+      90deg,
+      transparent 60%,
+      #471913 65%,
+      #38100c 83%,
+      #451810
+    ) top/100% 3.65% no-repeat,
+    var(--board) center/100% 100% no-repeat;
+}
+
+#porcelain{
+  filter:none;
+}
+
+#coins{
+  left:61.7%;
+  top:.31%;
+  width:14.6%;
+  height:2.95%;
+  display:flex;
+  align-items:center;
+  justify-content:space-evenly;
+  border-radius:5cqw;
+  background:#290b07b0;
+  box-shadow:inset 0 0 0 1px #995a31;
+}
+
+#coins::before{
+  content:"";
+  width:3.35cqw;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(
+    #64300f 16%,
+    #eeac43 20%,
+    #ffe498 48%,
+    #995014 55%,
+    #ffda79 68%,
+    transparent 71%
+  );
+}
+
+#table .icon{
+  width:7.8%;
+  height:5%;
+  background:none;
+  color:#ffdb93;
+}
+
+#music{
+  right:15.8%;
+}
+
+#gameFull{
+  right:8%;
+}
+
+#pause{
+  right:.2%;
+}
+
+#table .icon::before,
+#table .icon .tool{
+  position:absolute;
+  left:50%;
+  top:35%;
+  transform:translate(-50%,-50%);
+}
+
+#table .icon::before{
+  content:"";
+  width:5.8cqw;
+  aspect-ratio:1;
+  border-radius:50%;
+  background:radial-gradient(
+    ellipse at 50% 95%,
+    #772f18,
+    #360d09 75%
+  );
+  box-shadow:
+    inset 0 0 0 1px #bd8046,
+    inset 0 .35cqw .7cqw #f6b96f52,
+    0 .2cqw .4cqw #240806;
+}
+
+#table .icon .tool{
+  width:3.8cqw;
+  height:3.8cqw;
+  stroke-width:2.2;
+  padding:0;
+  background:none;
+  border:0;
+  border-radius:0;
+  color:inherit;
+}
+
+#table .icon:active{
+  color:white;
+}
+</style>
+
+<script>
+$('music').innerHTML=icon('note');
+
+$('pause').innerHTML=`
+<svg class="tool"
+     viewBox="0 0 24 24"
+     aria-hidden="true">
+  <path d="M7 5v14M17 5v14"
+        style="stroke-width:4"/>
+</svg>`;
+</script>
 </body>
 </html>
