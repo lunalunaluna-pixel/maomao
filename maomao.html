@@ -961,56 +961,108 @@ function agree() {
   beginRound();
 }
 
-function pose(name) {
-  const actor = $('actor');
-  const portrait = $('portrait');
-  const costume = looks[state.stage];
-  const key = state.stage + '-' + name;
-  if (actor.dataset.pose === key) return;
-  actor.dataset.pose = key;
-  const frame = expressions[name];
-  if (state.stage === 2) {
-    const closeup = name === 'strongDrink' || name === 'kerchief';
-    const special = name === 'standing' || closeup;
-    const position = jadeFrames[name];
-    const [x, y, w, h] = position;
-    actor.className = closeup ? 'jadePose classic' : 'jadePose';
-    actor.style.cssText = 'aspect-ratio:'+w+'/'+h;
-    portrait.src = closeup ? costume.closeups : special ? costume.standing : costume.poses;
-    portrait.style.cssText = 'position:absolute;width:auto;height:'+100*(special ? PAIR_HEIGHT : SHEET_HEIGHT)/h+'%;left:'+(-100*x/w)+'%;top:'+(-100*y/h)+'%';
-    portrait.alt = '翡翠宮的貓貓，雙髻金飾、紅色眼尾與粉衣。' +
+
+// mmSingleFrame: a sprite sheet is decoded offscreen, never displayed.
+const mmFrames = new Map();
+function mmLoadSheet(src) {
+  let job = mmFrames.get(src);
+  if (job) mmFrames.delete(src);
+  else {
+    job = new Promise((resolve,reject)=>{
+      const img = new Image();
+      img.onload = ()=>resolve(img);
+      img.onerror = ()=>reject(new Error('Portrait load failed'));
+      img.src = src;
+    });
+    job.catch(()=>{ if(mmFrames.get(src)===job) mmFrames.delete(src); });
+  }
+  mmFrames.set(src,job);
+  if(mmFrames.size>3) mmFrames.delete(mmFrames.keys().next().value);
+  return job;
+}
+function mmCrop(canvas,img,box) {
+  const [x,y,w,h]=box || [0,0,img.naturalWidth,img.naturalHeight];
+  canvas.width=w;
+  canvas.height=h;
+  const ctx=canvas.getContext('2d');
+  if(!ctx || ctx.isContextLost?.()) throw new Error('Portrait canvas unavailable');
+  ctx.drawImage(img,x,y,w,h,0,0,w,h);
+}
+let mmTicket=0, mmLast='';
+function pose(name, retry=0) {
+  const actor=$('actor'), stage=state.stage, costume=looks[stage];
+  const key=stage+'-'+name, frame=expressions[name];
+  if(!retry && mmLast===key) return;
+  mmLast=key;
+  const ticket=++mmTicket;
+  let src, box, desc, height, top;
+  if(stage===2){
+    const closeup=name==='strongDrink'||name==='kerchief';
+    box=jadeFrames[name];
+    src=closeup?costume.closeups:name==='standing'?costume.standing:costume.poses;
+    desc='翡翠宮的貓貓，雙髻金飾、紅色眼尾與粉衣。' +
       (frame ? frame.alt : name==='strongDrink' ? '雙手捧著白瓷杯，眼底泛著水光，雙唇微微張開' :
        name==='kerchief' ? '垂眼微笑，拿著淺色手帕掩住嘴角' : '微微一笑');
-    void actor.offsetWidth;
-    actor.classList.add('enter');
-    return;
+    height=closeup?76.4:79;
+    top=102-height;
+  }else if(name==='strongDrink'){
+    src=strongPoses;
+    box=[(stage===0?382:1070)-256,0,512,1086];
+    desc='貓貓兩頰泛紅，半瞇著水亮的眼睛，一手托腮，一手捧杯';
+    height=88; top=24.3;
+  }else if(frame){
+    src=costume.poses;
+    box=[frame.center-170,frame.row*512,340,512];
+    desc=frame.alt;
+    height=76.5; top=26.3;
+  }else{
+    src=costume.standing;
+    desc=state.stage === 0 ? '綠衣貓貓' : '紅衣貓貓';
+    height=142; top=25.7;
   }
-  actor.removeAttribute('style');
-  portrait.removeAttribute('style');
-  if (name === 'strongDrink') {
-    // Center each face in a 512px viewport on the 1448 × 1086 sheet.
-    const center = state.stage === 0 ? 382 : 1070;
-    actor.className = 'strongDrink';
-    portrait.src = strongPoses;
-    portrait.style.transform = 'translateX(' + (100 * (256 - center) / 1448) + '%)';
-    portrait.alt = '貓貓兩頰泛紅，半瞇著水亮的眼睛，一手托腮，一手捧杯';
-  } else if (frame) {
-    actor.className = 'reaction';
-    // Center each torso in the viewport using the original 1024 × 1536 art.
-    const x = 100 / 6 - 100 * frame.center / 1024;
-    const y = -100 * frame.row / 3;
-    portrait.src = costume.poses;
-    portrait.style.transform = 'translate(' + x + '%, ' + y + '%)';
-    portrait.alt = frame.alt;
-  } else {
-    actor.className = 'standing';
-    portrait.src = costume.standing;
-    portrait.style.transform = '';
-    portrait.alt = state.stage === 0 ? '綠衣貓貓' : '紅衣貓貓';
+  if(actor.dataset.stage!==String(stage)) {
+    actor.style.visibility='hidden';
+    actor.dataset.stage=stage;
   }
-  void actor.offsetWidth;
-  actor.classList.add('enter');
+  mmLoadSheet(src).then(img=>{
+    if(ticket!==mmTicket) return;
+    let canvas=$('portrait');
+    if(canvas.tagName!=='CANVAS'){
+      canvas=document.createElement('canvas');
+      canvas.id='portrait';
+      canvas.setAttribute('role','img');
+      canvas.addEventListener('contextrestored',mmRefreshFrame);
+    }
+    mmCrop(canvas,img,box);
+    canvas.setAttribute('aria-label',desc);
+    actor.className='mmSingleFrame';
+    actor.style.cssText='height:'+height+'%;top:'+top+'%;';
+    if(canvas.parentNode!==actor) actor.replaceChildren(canvas);
+    actor.dataset.pose=key;
+  }).catch(err=>{
+    if(ticket!==mmTicket) return;
+    mmFrames.delete(src);
+    if(retry<1) setTimeout(()=>{if(ticket===mmTicket) pose(name,1);},120);
+    else {
+      mmLast='';
+      console.warn('Portrait:',err);
+      if(name!=='standing') pose('standing');
+      else if(stage!==2){
+        const still=new Image();
+        still.id='portrait'; still.alt=desc; still.src=src;
+        actor.className='mmSingleFrame';
+        actor.style.cssText='height:142%;top:25.7%';
+        actor.replaceChildren(still);
+      }
+    }
+  });
 }
+function mmRefreshFrame(){
+  if(state && mmLast) pose(mmLast.slice(mmLast.indexOf('-')+1),1);
+}
+window.addEventListener('pageshow',e=>{if(e.persisted) mmRefreshFrame();});
+document.addEventListener('visibilitychange',()=>{if(!document.hidden) mmRefreshFrame();});
+
 
 function renderStatus() {
   const stage = stages[state.stage];
@@ -1520,6 +1572,14 @@ function medallion(index) {
   const face=document.createElement('span');
   face.className='profile look'+index;
   const portrait = new Image();
+  if(index===2){
+    const tile=document.createElement('canvas');
+    tile.setAttribute('aria-hidden','true');
+    face.append(tile);
+    mmLoadSheet(looks[2].standing).then(img=>mmCrop(tile,img,jadeFrames.standing))
+      .catch(()=>{portrait.src=looks[2].standing;portrait.alt='';tile.replaceWith(portrait);});
+    return face;
+  }
   portrait.src = looks[index].standing;
   portrait.alt = '';
   face.append(portrait);
@@ -2466,11 +2526,11 @@ function swap(el,attr=''){
  const original=old&&v===old.out?old.original:v;
  let out=original;
  if(ja){
-   out=attr==='alt'&&el.id==='portrait'?'猫猫':japan(original);
+   out=(attr==='alt'||attr==='aria-label')&&el.id==='portrait'?'猫猫':japan(original);
    if(!attr&&el.parentElement?.matches('#speech,#detail,#speaker,.cardName'))el.parentElement.classList.remove('mmLong');
  }
  if(en){
-   out=attr==='alt'&&el.id==='portrait'?'Maomao':translate(original);
+   out=(attr==='alt'||attr==='aria-label')&&el.id==='portrait'?'Maomao':translate(original);
    if(!attr&&original==='回魂藥'&&el.parentElement?.matches('#speaker,#hand.five .cardName'))out='Resurrection Medicine';
    if(!attr&&el.parentElement?.matches('.herbalWordmark text'))out='The Apothecary’s Shot Trick';
    
@@ -2723,5 +2783,20 @@ html[lang=ja] #panel h2{letter-spacing:.045em}
  OTHER DEALINGS IN THE FONT SOFTWARE.
 
  -->
+<style id="mmSingleFrameStyles">
+#figure #actor.mmSingleFrame{
+ position:absolute!important;left:0!important;right:0!important;bottom:auto!important;
+ width:100%!important;display:flex;justify-content:center;align-items:flex-start;
+ transform:none!important;filter:none!important;animation:none!important;overflow:visible;
+ pointer-events:none
+}
+#figure #actor.mmSingleFrame #portrait{
+ display:block;position:static;flex:none;width:auto!important;height:100%!important;
+ max-width:none;max-height:none;transform:none!important;pointer-events:none
+}
+.profile.look2 canvas{position:absolute;left:50%;width:auto;max-width:none;transform:translateX(-50%)}
+header .profile.look2 canvas{height:168.67%;top:2%}
+.stageChoice .profile.look2 canvas{height:153.96%;top:5%}
+</style>
 </body>
 </html>
