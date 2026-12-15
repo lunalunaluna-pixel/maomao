@@ -1255,6 +1255,39 @@ const mmHiddenTalk=(()=>{
   m.spent+=fee;
   if(m.spent>=150)say(2);
  }
+
+ lines.push(...[["費了這麼大的工夫，總算調回原味了。", "All that trouble… and it tastes just as it did before.", "ずいぶん手間をかけて、ようやく元の味に戻りましたね。", "Mất bao công sức, cuối cùng cũng pha lại được vị ban đầu.", "그렇게 공을 들여서 겨우 원래 맛으로 돌려놓으셨네요."], ["跟上回一樣呢。您是怕我沒看清楚嗎？", "Same as last time. Afraid I missed it the first time?", "さっきと同じですね。私が見逃したとでも？", "Y như lần trước. Ngài sợ ta nhìn không rõ à?", "아까랑 똑같네요. 제가 못 봤을까 봐 그러셨어요?"], ["原來有牛黃啊，怎麼不早說？", "You had an ox bezoar? Why didn’t you say so sooner?", "牛黄があるなら、どうして早く言ってくださらないんですか？", "Có ngưu hoàng sao? Sao ngài không nói sớm?", "우황이 있었어요? 왜 진작 말씀 안 하셨어요?"], ["換了個酒壺，就以為我會答應嗎？", "Did you think a different flask would change my mind?", "徳利を替えれば、私が飲むとでも？", "Ngài tưởng đổi bình là ta sẽ chịu uống à?", "술병만 바꾸면 제가 마실 줄 아셨어요?"], ["難得能挑兩杯，您倒挑中了最烈的那杯。", "You got to pick two and still took the strongest one.", "せっかく二杯選べるのに、よりによって一番強いお酒を。", "Được chọn hai chén mà ngài lại chọn trúng chén nặng nhất.", "모처럼 두 잔이나 고르시더니 하필 제일 독한 걸 고르셨네요."], ["你很有成為藥師的資質。", "You’d make a fine apothecary.", "薬屋の素質がありますね。", "Ngài có tố chất làm dược sư đấy.", "약사가 될 자질이 있으시네요."], ["……老爹教我配醒酒藥時，可沒說光靠水就行了。", "…When Pops taught me to make a hangover cure, he never said water alone would do.", "……親父に酔い覚ましの作り方を教わりましたが、水だけでいいとは初耳です。", "…Lúc dạy ta pha thuốc giải rượu, lão cha đâu có bảo chỉ cần nước là đủ.", "……아버지가 술 깨는 약을 가르쳐 주실 때 물만 있으면 된다는 말씀은 없었는데요."], ["最後一杯還用驗？您跟那位庸醫一定很合得來。", "You checked the last cup too? You and that quack would get along nicely.", "最後の一杯まで調べるとは。あのやぶ医者と気が合いそうですね。", "Chén cuối cũng phải thử sao? Ngài hẳn hợp với ông lang băm kia lắm.", "마지막 잔까지 확인하시다니. 그 돌팔이 의원과 잘 통하시겠네요."]]);
+
+ function talkExtra(){
+  const m=get();
+  if(m.ext?.round!==state.round)
+   m.ext={
+    round:state.round,
+    mix:[null,null,null],
+    tries:0,
+    mask:0
+   };
+  return m.ext;
+ }
+
+ function mixed(i,before){
+  const x=talkExtra();
+  const prev=x.mix[i];
+  const now=state.cups[i].n;
+
+  if(prev){
+   if(prev[1]===now)say(12);
+   else if(prev[0]===now)say(11);
+  }
+
+  x.mix[i]=[before,now];
+ }
+
+ function flask(){
+  if(++talkExtra().tries===2)
+   say(state.urge?13:14);
+ }
+
  function card(key,i){
   const m=get();m.id=0;
   if(key==='rest'&&++m.med>=3)say(3);
@@ -1263,7 +1296,10 @@ const mmHiddenTalk=(()=>{
    if(m.changed===7)say(8);
   }
   if(key==='inspect'){
+   
    const bit=1<<i;
+   if((talkExtra().mask|=bit)===7)say(18);
+
    if(state.cups[i].n===drinks[4].n){
     
     if(++m.found===5)say(9);
@@ -1275,6 +1311,23 @@ const mmHiddenTalk=(()=>{
   const m=get();m.id=0;
   m.water=own.some(i=>state.cups[i].n===drinks[0].n)?m.water+1:0;
   if(!own.length&&++m.pins>=3)say(6);
+  
+  const v=state.cups.map(valueOfDrink);
+  const hi=Math.max(...v);
+
+  const water=Math.min(
+    ...own.filter(i=>state.cups[i].n===drinks[0].n)
+    .map(i=>v[i])
+  );
+
+  if(water<=-24)say(17);
+  else if(water<=-12)say(16);
+
+  if(own.length===2&&
+     hi>0&&
+     v.indexOf(hi)===v.lastIndexOf(hi)&&
+     own.includes(v.indexOf(hi)))say(15);
+
   if(theirs.some(i=>state.cups[i].n===drinks[4].n&&valueOfDrink(state.cups[i])>=32))say(4);
   if(own.length===2&&own.every(i=>valueOfDrink(state.cups[i])<valueOfDrink(state.cups[theirs[0]])))say(7);
   if(m.water>=3)say(1);
@@ -1293,7 +1346,7 @@ const mmHiddenTalk=(()=>{
   const i=({en:1,ja:2,vi:3,ko:4})[lang]||0;
   return (i===0||i===2?'「':'“')+row[i]+(i===0||i===2?'」':'”');
  }
- return {get,begin,spend,card,finish,verdict,visible,text};
+ return {get,begin,spend,card,mixed,flask,finish,verdict,visible,text};
 })();
 
 function start(stage) {
@@ -1403,7 +1456,15 @@ function playCard(cupIndex) {
   switch (key) {
     case 'exchange':
     case 'inspect': {
-      if (key === 'exchange') state.cups[cupIndex] = {...random([drinks[0],drinks[4]])};
+      
+if(key==='exchange'){
+ const beforeMix=state.cups[cupIndex].n;
+ state.cups[cupIndex]={
+  ...random([drinks[0],drinks[4]])
+ };
+ mmHiddenTalk.mixed(cupIndex,beforeMix);
+}
+
       state.revealed[cupIndex] = true;
       const cup = state.cups[cupIndex];
       state.line = '第 ' + (cupIndex + 1) + ' 杯是' + cup.n + '，醉意 ' + amount(valueOfDrink(cup)) + '。';
@@ -1430,7 +1491,7 @@ function playCard(cupIndex) {
       break;
     }
     case 'urge': {
-      state.urge = Math.random() < 0.5;
+      state.urge = Math.random() < 0.5; mmHiddenTalk.flask();
       state.mood = state.urge ? 'grin' : 'glare';
       state.line = state.urge ? '好啊，剩下的兩杯都給我吧。' : '你打的什麼主意，我可聞得出來。';
       state.notice = state.urge ? '酒壺生效，貓貓這回合喝兩杯。' : '貓貓婉拒了，酒壺已消耗。';
@@ -1874,10 +1935,10 @@ function renderDialogue() {
   $('speaker').textContent = speaker;
   const talkId=mmHiddenTalk.visible();
   $('copy').classList.toggle('mmAside',!!talkId);
-  $('speech').dataset.aside=String(talkId);
+  $('speech').dataset.aside=String(talkId); $('speech').classList.toggle('extraLine',talkId>10);
   if(talkId){
    if(state.phase==='rule')note=state.pending.name+'　'+state.pending.desc;
-   if(state.phase==='choose'&&[5,8,9].includes(talkId))note=state.line;
+   if(state.phase==='choose'&&[5,8,9,11,12,18].includes(talkId))note=state.line;
    $('copy').scrollTop=0;
   }
   $('speech').textContent = talkId?mmHiddenTalk.text(talkId,document.documentElement.lang):speaker === '貓貓' ? '「' + line + '」' : line;
@@ -4320,5 +4381,17 @@ html:is([lang=en],[lang=vi],[lang=ko]) #game #dialogue #copy.mmAside{font-size:2
  OTHER DEALINGS IN THE FONT SOFTWARE.
 
  -->
+
+<style>
+html #game #dialogue #copy.mmAside #speech.extraLine{
+ font-family:"Noto Serif CJK TC","Songti TC","Yu Mincho","AppleMyungjo",serif;
+}
+html[lang=ja] #game #dialogue #copy.mmAside #speech.extraLine{
+ font-family:"Yu Mincho","Noto Serif CJK JP",serif;
+}
+html[lang=ko] #game #dialogue #copy.mmAside #speech.extraLine{
+ font-family:"AppleMyungjo","Noto Serif CJK KR",serif;
+}
+</style>
 </body>
 </html>
