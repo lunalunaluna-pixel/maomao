@@ -1941,6 +1941,342 @@ $('pause').innerHTML=`
   color:inherit;
 }
 </style>
-
+<!-- Maomao bilingual UI v2 -->
+<style id="mmLanguageStyles">
+#cover .mmLang,#panel .mmLang{position:absolute;z-index:4;top:3.5cqw;right:3.5cqw;min-height:10.8cqw;padding:0 3cqw;border:1px solid #f3d7a788;border-radius:6cqw;background:#111b29bd;color:#ffe9bd;display:flex;gap:1.2cqw;align-items:center;justify-content:center;font:600 3.6cqw Georgia,Song,serif}
+#panel .mmLang{left:3cqw;right:auto;top:2.5cqw;background:transparent;border:0;padding:0 1.5cqw}
+.mmLang svg{width:5cqw;height:5cqw}
+html[lang=en] #game{font-family:Georgia,'Times New Roman',serif}
+html[lang=en] #cover h1 text{font:700 26px Georgia,serif;letter-spacing:0}
+html[lang=en] #game .entry button,html[lang=en] #game .panel button{letter-spacing:0}
+html[lang=en] #table::after{content:"The Apothecary’s Shot Trick";position:absolute;top:0;left:17%;width:44%;height:3.62%;display:grid;place-items:center;pointer-events:none;color:#ffe3a9;background:linear-gradient(90deg,transparent,#471511 9%,#3b0e0d 55%,#461612 92%,transparent);font:bold 3.05cqw Georgia,serif;text-shadow:0 1px 2px #230600;white-space:nowrap}
+html[lang=en] #stageInfo{padding:1cqw 1.6cqw;max-width:31%}
+html[lang=en] #stage,html[lang=en] #rule{font-size:3cqw;letter-spacing:0}
+html[lang=en] .stat b{font-size:2.74cqw}
+html[lang=en] .answer{font-size:3.14cqw;gap:.8cqw;white-space:nowrap}
+html[lang=en] .answer b{font-size:3.54cqw}
+html[lang=en] .owner{font-size:3.1cqw;letter-spacing:0}
+html[lang=en] #panel .tally b{margin-left:.55cqw}
+html[lang=en] #cardBook span{visibility:visible!important;letter-spacing:0;padding:0;font-weight:bold;font-size:3.87cqw;width:82%}
+html[lang=en] body[data-venue=palace] #cardBook span{background:radial-gradient(ellipse,#064337 40%,#07372c 90%)}
+html[lang=en] #handHint{font-size:3.1cqw;letter-spacing:0}
+html[lang=en] #game .picture .cardName{font:700 12cqw/1 Georgia,serif;white-space:normal;text-align:center;letter-spacing:0;left:8%;right:8%}
+html[lang=en] #game .picture .cardName.mmLong{font-size:10.3cqw;line-height:1.04}
+html[lang=en] #hand.five .dealt::before{content:"New"}
+html[lang=en] #hand.five .selected::before{content:"Discard"}
+html[lang=en] #speaker{font-size:3.4cqw;text-align:center;letter-spacing:0;line-height:1}
+html[lang=en] #speaker.mmLong{font-size:2.85cqw}
+html[lang=en] #actions button{padding:0 1.45cqw;font-size:3.37cqw}
+html[lang=en] #dialogue #copy{line-height:1.13;font-size:3.5cqw;overflow-y:auto;justify-content:safe center}
+html[lang=en] #dialogue #copy.long{font-size:3.29cqw}
+html[lang=en] #dialogue #copy #detail{font-size:3.02cqw}
+html[lang=en] #speech{letter-spacing:0}
+html[lang=en] #panel .tally,html[lang=en] #panel .wine{font-size:3.15cqw;gap:.5cqw}
+html[lang=en] #panel .tally b{font-size:4cqw}
+html[lang=en] #panel .cardInfo b{font-size:3.55cqw}
+html[lang=en] #panel .stageChoice strong,html[lang=en] #panel h2{letter-spacing:.025em}
+html[lang=en] #panel .slot button{padding-inline:1.2cqw}
+</style>
+<script>
+(()=>{
+'use strict';
+if(document.getElementById('mmLanguage'))return;
+const game=document.getElementById('game'),cover=document.getElementById('cover'),panel=document.getElementById('panel');
+const key='maomao.ui.language.v1',zh=document.documentElement.lang||'zh-Hant-TW';
+let en=false;
+try{en=localStorage.getItem(key)==='en'}catch{}
+const words=Object.fromEntries(`
+藥師少女的酒詭|The Apothecary’s Shot Trick
+遊戲標題畫面|Title Screen
+遊戲封面|Title Screen
+繼續酒局|Continue
+開始遊戲|Start Game
+另開新局|New Game
+綠青館|Verdigris House
+紙村酒館|The Paper Village
+造紙村|The Paper Village
+翡翠宮|Jade Pavilion
+簡單|Easy
+普通|Normal
+困難|Hard
+清水|Water
+淡酒|Light Wine
+濁酒|Nigori
+米酒|Rice Wine
+清酒|Sake
+烈酒|Spirits
+燒酎|Shochu
+解咒|Lift Curse
+蜜/毒|Honey / Poison
+蜜／毒|Honey / Poison
+回魂藥|Resurrection Medicine
+髮簪|Hairpin
+酒壺|Wine Flask
+鏡子|Mirror
+酒精|Alcohol
+查看一杯的酒種與醉意|Reveal one cup and its tipsiness value
+指定一杯變成清水或燒酎，各半機率|Turn one cup into water or shochu (50/50)
+指定一杯變成清水或烈酒，各半機率|Turn one cup into water or spirits (50/50)
+你的醉意減 5，本局醉意上限減 1|Lose 5 tipsiness and 1 tolerance this match
+你跳過這回合，由貓貓選杯|Skip your turn and let Maomao choose
+有 50% 機率讓貓貓多喝一杯|50% chance Maomao takes an extra drink
+你選兩杯一起喝，剩下一杯給貓貓|Drink two cups and leave one for Maomao
+指定一杯，將當前醉意值翻倍|Double the current value of one cup
+平常酒局|Standard
+濃酒之局|Extra Strong
+雙倍之局|Double Trouble
+銀錢之局|Bonus Round
+迷霧之局|In the Mist
+回甘之局|Sweet Aftertaste
+照酒杯的醉意值結算|Use the values shown
+每杯正醉意再加 2|Each positive value gets +2
+正醉意加倍|Double all positive values
+結算時銀錢獎勵加倍|Earn twice the coins
+所有手牌的門檻提高 2 點|All card requirements rise by 2
+清水降低的醉意加倍|Water reduces tipsiness twice as much
+先看看這三杯。要換一組嗎？|Take a look. Want a different set?
+這回的酒，你可看好了？|Had a good look at the drinks?
+選定酒組後會打亂順序，再出牌或選杯。|Keep a set to shuffle it. Then play a card or pick a cup.
+這一組聞起來挺有意思。|Now that smells interesting.
+再次換酒需 12 銀錢。|Another reroll costs 12 coins.
+順序打亂了。挑一杯吧。|All shuffled. Pick a cup.
+貓貓已答應多喝一杯。|Maomao already agreed to an extra drink.
+酒壺已生效，須留兩杯給貓貓。|The flask worked. Leave two cups for Maomao.
+現在可以選杯，也可以繼續出牌。|Pick a cup or play another card.
+醒了？可別以為還能照剛才那樣喝。|Sober now? Mind your new limit.
+好啊，剩下的兩杯都給我吧。|Fine. I’ll take the other two.
+你打的什麼主意，我可聞得出來。|I can smell what you’re up to.
+酒壺生效，貓貓這回合喝兩杯。|It worked! Maomao drinks twice.
+貓貓婉拒了，酒壺已消耗。|Maomao declined. Flask spent.
+等等！這一壺都歸我，價錢你開！|Wait! I’ll take the whole flask. Name your price!
+入口清冽，嚥下去還有回甘。好酒。|Crisp, with a sweet finish. Very nice.
+嗯，還聞得到米香。|Hmm. I can still smell the rice.
+……也太淡了。|…That’s awfully weak.
+……也太難喝了。|…That tastes awful.
+……太難喝了。|…That tastes awful.
+……這是水吧。|…This is water, isn’t it?
+……居然輸給你了。再來一局？|…You beat me. Another round?
+哎呀，你已經喝不下了嗎？|Oh? Had enough already?
+這回，咱們一起醉倒了。|We both went down this time.
+已選|Picked
+選一張棄掉|Discard
+圖鑑|Guide
+手牌已用完，回合結束時補一張。|No cards left. Draw one at the end of the round.
+免費換酒|Free Reroll
+換酒 12 錢|Reroll · 12
+就用這組|Keep Set
+點桌上的一杯指定目標。|Tap a cup to target it.
+知道了|OK
+取消|Cancel
+選兩杯後確認，才會消耗鏡子。|Pick two cups and confirm to use the mirror.
+已選一杯，請再選另一杯。|One selected. Pick one more.
+再點已選的杯子可取消選取。|Tap a selected cup again to deselect it.
+一起喝|Drink Both
+使用手牌|Play Card
+貓貓喝兩杯|Maomao takes two cups
+選一張棄牌|Choose a Discard
+手上有五張了。你要棄哪一張？|Five cards. Which one will you discard?
+可改選其他牌。棄牌後進入下一回合。|You can change your pick. Discard to advance.
+棄掉此牌|Discard
+下一回合|Next Round
+揭曉勝負|See Result
+換規則 15 錢|Reroll · 15
+接受|Accept
+你贏了|You Win
+貓貓勝|Maomao Wins
+平手|Draw
+更換場地|Change Venue
+再來一局|Play Again
+關閉配樂|Mute music
+播放配樂|Play music
+配樂開啟|Music On
+配樂關閉|Music Off
+配樂|Music
+無法讀取存檔|Cannot load save
+瀏覽器無法儲存，請到「存檔」匯出備份。|Storage unavailable. Export a backup in Save & Load.
+找不到可用的存檔。|No save found.
+已讀取|Loaded
+目前無法寫入本機，請匯出備份。|Cannot save locally. Please export a backup.
+行動後自動存檔。更換裝置或遊戲檔前，請先匯出進度。|Progress saves automatically after each action. Export it before switching devices or game files.
+確定|Confirm
+尚無紀錄|Empty
+已儲存至|Saved to
+覆寫|Overwrite
+儲存|Save
+讀取後會取代目前進度。|Loading replaces your current progress.
+讀取|Load
+檔案無法讀取，請選擇本遊戲匯出的 JSON。|Choose a JSON save exported by this game.
+匯出進度|Export Save
+匯入存檔|Import Save
+退出全螢幕|Exit Fullscreen
+全螢幕|Fullscreen
+可使用系統返回鍵離開全螢幕。|Use Back to exit fullscreen.
+瀏覽器不支援全螢幕，已調整為頁面滿版。|Fullscreen unavailable. Using the full page.
+存檔與讀檔|Save & Load
+自動存檔|Autosave
+存檔|Slot
+暫停酒局|Paused
+選擇場地|Choose Venue
+酒局規則|Game Rules
+酒局紀錄|Match History
+酒局把戲|Shot Tricks
+關閉|Close
+配樂暫時無法播放，點下方音符可重試。|Music unavailable. Tap the note to retry.
+繼續遊戲|Resume
+回到標題畫面|Return to Title
+回到封面|Return to Title
+開新局會更新自動存檔，手動存檔會保留。|A new match replaces your autosave. Manual saves stay intact.
+你的醉意上限為 20，貓貓先醉就算你贏。|Your tolerance is 20. Win by getting Maomao drunk first.
+三杯盲選|Three Hidden Cups
+你和貓貓各選一杯。貓貓先達醉意上限就算你贏，你先達上限就輸，同回合達上限算平手。|You and Maomao each choose a cup. The first to reach their tolerance loses. If both reach it in the same round, it’s a draw.
+選杯與出牌|Cups and Cards
+更換規則|Rule Changes
+最多留四張。選牌後回桌確認，才能棄牌。|Keep up to four cards. Choose one here and confirm at the table.
+達到門檻即可出牌。|Meet a card’s requirement to play it.
+開局固定三張，之後依下列機率抽牌。|Your first three cards are fixed. Later draws use these odds.
+新牌|New
+本回合已用|Played this round:
+第一回合結束後會在這裡留下紀錄。|Your history begins after the first round.
+返回選單|Back to Menu
+回到酒桌|Back to Table
+暫停、規則與更換場地|Pause, rules and venues
+場地與回合資訊，點擊更換場地|Round details and venues
+查看醉意與酒局紀錄|View tipsiness and history
+酒局把戲，查看全部七張手牌|Shot Tricks: all seven cards
+查看全部把戲與抽牌機率|View card effects and draw odds
+對話與行動|Dialogue and actions
+點擊更換場地|change venue
+點擊查看紀錄|view history
+新抽到的|New: 
+醉意需達|Requires
+指定|Target 
+選擇|Choose 
+你未飲酒|You skipped
+你喝|You drank 
+貓貓喝|Maomao drank 
+抽到|Drew 
+棄掉|discarded 
+成功| (success)
+失敗| (failed)
+貓貓醉意上限|Maomao’s tolerance
+你的醉意|Your tipsiness
+上限|Limit
+門檻|Req.
+醉意|Tipsiness
+銀錢|Coins
+貓貓|Maomao
+你|You
+`.trim().split('\n').map(row=>row.split('|')));
+const keys=Object.keys(words).sort((a,b)=>b.length-a.length);
+const match=new RegExp(keys.join('|'),'g');
+const patterns=[
+ [/^每回合開始時自動.*$/,'Preview three drinks each round. The first reroll is free, then each costs 12 coins. Keep a set to shuffle the cups, then play cards or pick a cup.'],
+ [/^開局有解咒.*$/,'Start with Lift Curse, Honey / Poison and Resurrection Medicine. Draw one card after each round. If you have five, choose one to discard.'],
+ [/^點「酒局把戲」.*$/,'See Shot Tricks for effects and draw odds. You can play several cards per round. Meeting a requirement does not spend tipsiness.'],
+ [/^酒精會將.*$/,'Alcohol doubles the displayed value, including rule bonuses. A +10 cup becomes +20.'],
+ [/^回魂藥一次.*$/,'Resurrection Medicine reduces tipsiness by 5, down to zero. Your tolerance drops by 1 for this match and resets to 20 next match.'],
+ [/^使用酒壺後.*$/,'The flask is spent even if Maomao refuses. If she agrees, she takes two cups and you cannot play Mirror this round. Add both cups before checking the result.'],
+ [/^貓貓每喝完.*$/,'Every three cups, Maomao proposes a rule. Spend 15 coins to reroll. The rule lasts until the next change.'],
+ [/^你的上限為 (\d+)，貓貓的上限為 (\d+)。.*$/,'Tolerance: you $1, Maomao $2. Tap the score to view match history.'],
+ [/^醉意達 (\d+) 才能使用，目前為 (\d+)。.*$/,'Requires $1 tipsiness. You have $2.'],
+ [/^醉意門檻 (\d+)，使用後消耗此牌。.*$/,'Requires $1 tipsiness. Single use.'],
+ [/^貓貓已喝 (\d+) 杯，銀錢 (\d+)。.*$/,'Cups taken by Maomao: $1. Coins: $2.'],
+ [/^匯入(.+?)第 (\d+) 回合並取代目前進度？.*$/,'Replace progress with $1, round $2?'],
+ [/^下一輪，改玩「(.+)」吧。.*$/,'How about $1 next?'],
+ [/^你用了「(.+)」。.*$/,'You played $1.'],
+ [/^第 (\d+) 杯的醉意翻倍了。.*$/,'Cup $1 has been doubled.'],
+ [/^第 (\d+) 杯是(.+?)，醉意 (.+)。.*$/,'Cup $1: $2 ($3).'],
+ [/^.*太難喝.*$/,'…That tastes awful.'],
+ [/第\s*(\d+)\s*回合/g,'Round $1'],[/第 (\d+) 杯/g,'Cup $1'],[/第 (\d+) 張/g,'Card $1'],
+ [/回魂藥　醉意/g,'Resurrection Drug: tipsiness'],[/貓貓醉意 /g,'Maomao '],
+ [/已儲存至「(.+)」/,'Saved to $1'],[/覆寫「(.+)」？/,'Overwrite $1?']
+];
+function translate(raw){
+ if(!/[一-鿿]/.test(raw))return raw;
+ let t=raw.trim(),quoted=t.startsWith('「')&&t.endsWith('」');
+ if(quoted)t=t.slice(1,-1);
+ if(!words[t])for(const [re,sub] of patterns)t=t.replace(re,sub);
+ t=t.replace(/　·　/g,' · ').replace(match,k=>words[k]).replace(/　/g,' · ').replace(/。/g,'.').replace(/[、，]/g,', ').replace(/｜/g,' — ').replace(/（/g,' (').replace(/）/g,')').replace(/ +/g,' ');
+ return quoted?'“'+t+'”':t+(raw.endsWith(' ')?' ':'');
+}
+const globe='<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.5" aria-hidden="true"><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4.4" ry="10"/><path d="M2 12h20M4 6.5Q12 10 20 6.5M4 17.5Q12 14 20 17.5"/></svg>';
+function toggle(){
+ en=!en;
+ try{localStorage.setItem(key,en?'en':'zh')}catch{}
+ sync();
+}
+function language(parent,id){
+ let b=document.getElementById(id);
+ if(!b){b=document.createElement('button');b.type='button';b.className='mmLang';b.id=id;b.onclick=toggle;parent.append(b)}
+ if(b.dataset.lang===String(en))return;
+ b.dataset.lang=String(en);
+ b.innerHTML=globe+(en?'繁中':'EN');
+ b.setAttribute('aria-label',en?'切換為繁體中文':'Switch to English');
+}
+const saved=new WeakMap();
+function swap(el,attr=''){
+ const v=attr?el.getAttribute(attr):el.data;
+ if(!v)return;
+ let cache=saved.get(el);
+ if(!cache){cache={};saved.set(el,cache)}
+ const old=cache[attr];
+ const original=old&&v===old.out?old.original:v;
+ let out=original;
+ if(en){
+   out=attr==='alt'&&el.id==='portrait'?'Maomao':translate(original);
+   if(!attr&&original==='回魂藥'&&el.parentElement?.matches('#speaker,#hand.five .cardName'))out='Resurrection Drug';
+   if(!attr&&el.parentElement?.matches('.herbalWordmark text'))out='The Apothecary’s Shot Trick';
+   if(!attr&&el.parentElement?.matches('#speaker,.cardName'))el.parentElement.classList.toggle('mmLong',out.length>11);
+ }
+ cache[attr]={original,out};
+ if(v!==out){if(attr)el.setAttribute(attr,out);else el.data=out}
+}
+const attrs=['title','aria-label','alt'];
+const obs=new MutationObserver(sync);
+function sync(){
+ obs.disconnect();
+ try{
+ document.documentElement.lang=en?'en':zh;
+ language(cover,'mmLanguage');
+ if(panel.dataset.mode==='pause')language(panel,'mmPauseLanguage');
+ const walker=document.createTreeWalker(game,NodeFilter.SHOW_TEXT);
+ for(let n=walker.nextNode();n;n=walker.nextNode()){
+   if(!n.parentElement.closest('style,script,.mmLang'))swap(n);
+ }
+ for(const el of game.querySelectorAll('[title],[aria-label],[alt]')){
+   if(!el.matches('.mmLang'))for(const attr of attrs)if(el.hasAttribute(attr))swap(el,attr);
+ }
+ const title=document.querySelector('title');
+ if(title?.firstChild)swap(title.firstChild);
+ const word=cover.querySelector('.herbalWordmark text');
+ if(word){if(en){word.setAttribute('textLength','286');word.setAttribute('lengthAdjust','spacingAndGlyphs')}
+ else{word.removeAttribute('textLength');word.removeAttribute('lengthAdjust')}}
+ }finally{
+ obs.observe(game,{childList:true,subtree:true,characterData:true,attributeFilter:attrs});
+ const title=document.querySelector('title');if(title)obs.observe(title,{childList:true,subtree:true,characterData:true});
+ }
+}
+sync();
+})();
+</script>
+<style>
+#cover #mmLanguage{left:16.5cqw;right:auto;top:3.5cqw;width:10.8cqw;height:10.8cqw;padding:0;display:grid;place-items:center;gap:0;border-radius:50%;background:#111b29bc;border:1px solid #f3d7a788;color:#ffe9bd;box-shadow:0 .4cqw 1cqw #0c061639;font-size:0}
+#cover #mmLanguage svg{width:6cqw;height:6cqw;position:absolute;inset:0;margin:auto}
+#cover #mmLanguage:is(:hover,:active){background:#422131df}
+#cover #mmEnglishMark,html[lang=en] #cover .herbalWordmark{display:none}
+html[lang=en] #cover #mmEnglishMark{display:inline;filter:drop-shadow(0 0 .85px #aa112e) drop-shadow(0 0 2px #bd1738) drop-shadow(0 0 5px #c62042) drop-shadow(0 0 9px #9b0c2c)}
+</style>
+<script>
+(()=>{
+ const word=document.querySelector('#cover .herbalWordmark');
+ if(!word||document.getElementById('mmEnglishMark'))return;
+ const mark=document.createElementNS('http://www.w3.org/2000/svg','g');
+ mark.id='mmEnglishMark';
+ mark.innerHTML=`<g transform="translate(-169 512) scale(0.49693 0.47143)" fill="url(#porcelainType)" fill-rule="evenodd"><path d="M0 -43Q3 -70 30 -70H83Q78 -62 64 -62H52Q62 -57 62 -37C62 15 -4 11 8 -24C14 -41 40 -41 37 -24Q36 -18 31 -17C39 -39 15 -36 12 -21C7 6 46 2 46 -32Q46 -56 28 -62Q9 -64 0 -43Z"/><path transform="translate(78)" d="M4 1V-60Q5 -72 22 -73Q15 -69 15 -59V-32Q37 -61 39 -37V-8Q39 -4 45 -10Q29 10 28 -6V-33Q28 -45 15 -27V-9Q14 -2 4 1Z"/><path transform="translate(123)" d="M38 -39L13 -14Q20 1 38 -13Q29 2 16 1C-8 0 0 -46 23 -47Q33 -48 38 -39ZM12 -18L28 -36C20 -54 9 -35 12 -18Z"/></g><g transform="translate(-161 554) scale(0.64567 0.61429)" fill="url(#porcelainType)" fill-rule="evenodd"><path d="M-7 6Q6 4 23 -19Q11 -21 1 -15Q6 -23 25 -23Q44 -52 53 -82Q64 -13 87 10Q76 11 64 -2Q51 -14 27 -18Q1 23 -7 6ZM30 -22Q46 -21 56 -15L47 -53Q40 -38 30 -22Z"/><path transform="translate(81)" d="M-4 -31Q14 -59 15 -37C40 -66 55 -21 30 -3Q22 3 15 0V20Q15 25 23 28Q10 26 0 32Q4 26 4 18V-32Q4 -38 -4 -31ZM15 -32V-7C35 13 36 -61 15 -32Z"/><path transform="translate(125)" d="M2 -20C2 -49 43 -60 42 -26C41 5 1 13 2 -20ZM13 -23C14 7 35 0 31 -28C28 -53 12 -45 13 -23Z"/><path transform="translate(170)" d="M-3 -41Q12 -47 16 -63V-46H30L25 -41H16V-11Q16 -2 30 -14Q8 12 5 -7V-41Z"/><path transform="translate(202)" d="M4 1V-60Q5 -72 22 -73Q15 -69 15 -59V-32Q37 -61 39 -37V-8Q39 -4 45 -10Q29 10 28 -6V-33Q28 -45 15 -27V-9Q14 -2 4 1Z"/><path transform="translate(247)" d="M38 -39L13 -14Q20 1 38 -13Q29 2 16 1C-8 0 0 -46 23 -47Q33 -48 38 -39ZM12 -18L28 -36C20 -54 9 -35 12 -18Z"/><path transform="translate(287)" d="M39 -39L28 -30C21 -61 6 -31 15 -15Q22 -4 38 -15C11 27 -16 -24 17 -44Q30 -51 39 -39Z"/><path transform="translate(327)" d="M31 -46L39 -48V-9Q39 -4 45 -10Q30 11 28 -10C-4 28 -9 -41 24 -47Q27 -48 31 -46ZM28 -16V-39C12 -56 5 10 28 -16Z"/><path transform="translate(372)" d="M-3 -33Q14 -58 15 -35Q29 -57 36 -41L25 -29Q25 -44 15 -29V-9Q14 -3 4 1V-33Q4 -38 -3 -33Z"/><path transform="translate(409)" d="M-2 -35Q8 -56 17 -40L30 -13Q46 -37 30 -41L39 -48C59 -34 19 3 21 15Q24 30 43 18Q40 26 26 25Q6 24 23 -2L7 -34Q4 -39 -2 -35Z"/><path transform="translate(457)" d="M0 -40Q9 -55 1 -59Q-1 -73 11 -69Q20 -61 0 -40Z"/><path transform="translate(471)" d="M36 -47L32 -33C19 -55 1 -36 18 -30C58 -17 24 13 1 -3L3 -18C12 5 39 -6 19 -15C-11 -26 5 -50 23 -47Q31 -45 36 -47Z"/></g><g transform="translate(-86 605) scale(0.45863 0.55714)" fill="url(#porcelainType)" fill-rule="evenodd"><path d="M63 -73L58 -48C49 -80 3 -65 31 -48L48 -38C86 -14 38 17 4 -4L9 -29C18 12 70 -3 38 -23L20 -34C-9 -52 18 -78 45 -70Q55 -67 63 -73Z"/><path transform="translate(65)" d="M4 1V-60Q5 -72 22 -73Q15 -69 15 -59V-32Q37 -61 39 -37V-8Q39 -4 45 -10Q29 10 28 -6V-33Q28 -45 15 -27V-9Q14 -2 4 1Z"/><path transform="translate(110)" d="M2 -20C2 -49 43 -60 42 -26C41 5 1 13 2 -20ZM13 -23C14 7 35 0 31 -28C28 -53 12 -45 13 -23Z"/><path transform="translate(155)" d="M-3 -41Q12 -47 16 -63V-46H30L25 -41H16V-11Q16 -2 30 -14Q8 12 5 -7V-41Z"/><path transform="translate(200)" d="M0 -43Q3 -70 30 -70H83Q78 -62 64 -62H52Q62 -57 62 -37C62 15 -4 11 8 -24C14 -41 40 -41 37 -24Q36 -18 31 -17C39 -39 15 -36 12 -21C7 6 46 2 46 -32Q46 -56 28 -62Q9 -64 0 -43Z"/><path transform="translate(278)" d="M-3 -33Q14 -58 15 -35Q29 -57 36 -41L25 -29Q25 -44 15 -29V-9Q14 -3 4 1V-33Q4 -38 -3 -33Z"/><path transform="translate(315)" d="M5 -57Q3 -69 16 -67Q24 -55 5 -57ZM-3 -33Q16 -59 16 -38V-9Q16 -4 23 -11Q6 11 5 -7V-33Q5 -40 -3 -33Z"/><path transform="translate(339)" d="M39 -39L28 -30C21 -61 6 -31 15 -15Q22 -4 38 -15C11 27 -16 -24 17 -44Q30 -51 39 -39Z"/><path transform="translate(379)" d="M4 1V-60Q5 -72 22 -73Q15 -69 15 -59V-22L27 -36Q32 -43 24 -46H46L23 -24Q37 -2 49 1Q31 8 15 -18V-7Q12 -1 4 1Z"/></g><g transform="translate(-139 567) scale(.46)" fill="url(#porcelainType)"><path fill-rule="evenodd" d="M2 44C2 15 98 15 98 44C98 62 89 82 75 93Q51 102 25 93C11 82 2 62 2 44ZM12 43C12 55 88 55 88 43C88 31 12 31 12 43Z"/><path d="M35 55L11 10Q9 5 15 2Q22-1 26 4L63 55Z"/></g>`;
+ word.after(mark);
+ const lang=document.getElementById('mmLanguage');
+ if(lang)document.getElementById('coverMusic').after(lang);
+})();
+</script>
 </body>
 </html>
