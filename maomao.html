@@ -682,7 +682,143 @@ const mmBook=(()=>{
 const data=[["藥屋的女兒", "The Apothecary’s Daughter", "薬屋の娘", "用解咒發現燒酎 30 次。", "Reveal Shochu 30 times with Lift Curse.", "呪い解きで蒸留酒を30回見つける。", "貓貓從小跟著羅門辨藥。", "Luomen taught Maomao to identify medicines.", "猫猫は幼い頃から羅門に薬を教わった。"], ["這是毒啊！", "It’s Poison!", "これ、毒です！", "用解咒發現燒酎 50 次。", "Reveal Shochu 50 times with Lift Curse.", "呪い解きで蒸留酒を50回見つける。", "園遊會上，嚐到毒的侍女竟笑了。", "The taster smiled at the poisoned soup.", "園遊会で毒を口にした侍女は笑っていた。"], ["銀製的器皿", "Silver Tableware", "銀の器", "翡翠宮單局用解咒至少3次，不喝燒酎並獲勝。", "Win at Jade Pavilion using Lift Curse at least 3 times without drinking Shochu.", "翡翠宮で呪い解きを3回以上使い、蒸留酒を飲まずに勝つ。", "後宮的銀器也藏著線索。", "Even the silver dishes held clues.", "後宮の銀器にも手がかりが残る。"], ["試毒侍女", "The Food Taster", "毒見役", "翡翠宮單局親自喝下至少兩杯經解咒確認的燒酎並獲勝。", "Win at Jade Pavilion after drinking two or more Shochu you inspected.", "翡翠宮で呪い解きで確かめた蒸留酒を二杯以上飲んで勝つ。", "玉葉妃用膳前，總有人先嚐一口。", "Someone tastes Gyokuyou’s meals before she does.", "玉葉妃の食事には毒見役がいる。"], ["梨花的康復", "Lihua’s Recovery", "梨花妃の快復", "在醉意大於 0 時喝下清水，累計 50 杯。", "Drink 50 cups of Water while tipsy.", "酔いがある時に水を計50杯飲む。", "照顧梨花時，貓貓不時餵她喝茶。", "Maomao kept offering Lihua tea as she recovered.", "猫猫は梨花妃に何度も茶を飲ませた。"], ["園遊會的三支髮簪", "Three Hairpins", "園遊会の三本の簪", "同一局累計取得3張髮簪。", "Draw 3 Hairpins in one match.", "一局で簪を計3枚引く。", "三支髮簪，最後都別在腰帶上。", "Maomao tucked all three into her sash.", "三本とも帯に挿すことにした。"], ["李白的髮簪", "Lihaku’s Hairpin", "李白の簪", "翡翠宮最後一回合用髮簪獲勝，下一局前往綠青館。", "Win the final turn at Jade Pavilion with a Hairpin. Start the next match at Verdigris House.", "翡翠宮で最後の手に簪を使って勝ち、次に緑青館で始める。", "李白幫貓貓爭取到返鄉的機會。", "Lihaku helped Maomao visit home.", "李白の助けで猫猫は里帰りした。"], ["小蘭的耳語", "Xiaolan’s Whisper", "小蘭の耳打ち", "翡翠宮同回合先用解咒再用髮簪，累計 5 回。", "At Jade Pavilion, use Lift Curse then Hairpin on the same turn five times.", "翡翠宮で同じ手番に呪い解きの後で簪を使う。計5回。", "髮簪還有另一種用途，小蘭知道。", "Xiaolan knew another use for a hairpin.", "簪の使い道を教えたのは小蘭。"], ["月光仙子", "The Moon Fairy", "月の精", "翡翠宮用鏡子喝兩杯同種的酒，留下燒酎給貓貓，累計 3 回。", "At Jade Pavilion use Mirror to drink matching alcoholic drinks, leaving Shochu to Maomao. Do this three times.", "翡翠宮で鏡を使い、同じ酒を二杯飲んで猫猫に蒸留酒を残す。計3回。", "異國的使節想再見月下的仙子。", "The envoys wished to see the moon fairy again.", "特使たちの願いは月の精との再会。"], ["母親的銅鏡", "Mother’s Bronze Mirror", "母の銅鏡", "在翡翠宮使用鏡子喝下兩杯清水，留下酒給貓貓。", "At Jade Pavilion use Mirror to drink two Waters and leave any alcoholic drink for Maomao.", "翡翠宮で鏡を使い、水を二杯飲んで猫猫に酒を残す。", "里樹在母親的遺物裡見到了熟悉的面容。", "Lishu saw a familiar face in her mother’s keepsake.", "母の形見に懐かしい顔が映る。"], ["風明之蜜", "Fengming’s Honey", "風明の蜂蜜", "用蜜／毒將清水變成燒酎，讓貓貓喝下 10 杯。", "Use Honey / Poison to turn Water into Shochu for Maomao to drink. Ten cups total.", "蜜か毒かで水を蒸留酒に変え、猫猫に計10杯飲ませる。", "風明的娘家以養蜂為業。", "Fengming came from a family of beekeepers.", "風明の実家は養蜂を営んでいた。"], ["里樹的忌口", "Lishu’s Forbidden Bite", "里樹の苦手なもの", "用蜜／毒將燒酎變成清水，自己喝下 10 杯。", "Turn Shochu into Water with Honey / Poison and drink it ten times.", "蜜か毒かで蒸留酒を水に変え、自分で計10杯飲む。", "里樹不吃某些食物，自有她的原因。", "Lishu had a reason to avoid certain foods.", "里樹が口にできない物には理由がある。"], ["阿多的酒壺", "Ah-Duo’s Flask", "阿多の瓢箪", "翡翠宮用酒壺成功，雙方都喝到濁酒，累計3回。", "At Jade Pavilion succeed with Wine Flask and both drink Nigori. Do this 3 times.", "翡翠宮で酒瓶を成功させ、二人とも濁り酒を飲む。計3回。", "城牆上，阿多與貓貓共飲。", "Ah-Duo and Maomao shared a drink on the wall.", "外壁の上で阿多と猫猫が酌み交わす。"], ["翠苓的假死", "Suirei’s Ruse", "翠苓の仮死", "距上限僅1點時使用回魂藥並獲勝，累計3局。", "Win 3 matches after using Resurrection Medicine one point below your limit.", "上限まであと1で蘇りの薬を使って勝つ。計3勝。", "翠苓曾以假死脫身。", "Suirei escaped by feigning death.", "翠苓は死を装って逃れた。"], ["樓蘭的髮簪", "Loulan’s Hairpin", "楼蘭の簪", "距上限僅 1 點時使用髮簪，並贏得該局。", "Use Hairpin one point below your limit, then win the match.", "上限まであと1の時に簪を使い、その勝負に勝つ。", "一支髮簪在危急時刻護住了樓蘭。", "A hairpin saved Loulan in her hour of need.", "一本の簪が楼蘭を守った。"], ["深綠的創傷", "Shenlü’s Scars", "深緑の傷跡", "翡翠宮對同一杯酒連用兩次酒精，自己喝下並在該回合落敗。", "At Jade Pavilion play Alcohol twice in succession on one drink, drink it and lose that turn.", "翡翠宮で同じ酒に続けて二度酒精を使い、自分で飲んでその手に負ける。", "廊下盡頭，殘留著酒精的氣味。", "The scent of alcohol lingered at the end of the hall.", "廊下の先に酒精の匂いが残る。"], ["杏的妒忌", "Shin’s Envy", "杏の嫉妬", "翡翠宮解咒確認清水，用蜜／毒變成燒酎，加酒精再讓貓貓喝下。", "At Jade Pavilion reveal Water with Lift Curse, turn it into Shochu with Honey / Poison, add Alcohol and have Maomao drink it.", "翡翠宮で呪い解きで水を確認し、蜜か毒かで蒸留酒に変え、酒精を加えて猫猫に飲ませる。", "杏始終放不下與梨花的境遇之別。", "Shin resented how differently life had treated Lihua.", "杏は梨花との境遇の違いを恨んだ。"], ["十年份的白米", "Ten Years of Rice", "十年分の米", "在造紙村累計賺取 4,800 銀錢。", "Earn 4,800 coins in total at The Paper Village.", "紙の村で銀貨を計4,800枚稼ぐ。", "貓貓把賭金換成了供應綠青館的米。", "Maomao traded her winnings for rice for Verdigris House.", "猫猫は賭けの取り分を緑青館の米に替えた。"], ["私釀的秘密", "The Secret Brewery", "密造酒の秘密", "造紙村同回合用解咒分別發現濁酒和燒酎，並贏得該局。", "Reveal both Nigori and Shochu on one turn in The Paper Village, then win the match.", "紙の村で同じ手番に呪い解きで濁り酒と蒸留酒を見つけ、その勝負に勝つ。", "地主偏偏不喝當地的濁酒。", "Why did the landlord avoid the local brew?", "地主はなぜ地元の濁り酒を飲まないのか。"], ["消毒酒精", "Disinfectant", "消毒用の酒精", "造紙村讓貓貓喝下醉意值至少 32 的燒酎，在該回合獲勝。", "In The Paper Village win the turn Maomao drinks Shochu worth 32 or more.", "紙の村で猫猫が酔い32以上の蒸留酒を飲んだ手に勝つ。", "地主把小瓶裡剩下的酒精全倒進杯中。", "The landlord emptied the little bottle into his cup.", "地主は小瓶の残りを全部入れた。"], ["地主的賭局", "The Landlord’s Wager", "地主との賭け", "在造紙村以至少 300 銀錢獲勝。", "Win at The Paper Village with at least 300 coins.", "紙の村で銀貨300枚以上を持って勝つ。", "貓貓起初開價銀三百枚。", "Maomao’s opening price was three hundred silver coins.", "猫猫の言い値は銀三百枚。"], ["五十年的房租", "Fifty Years’ Rent", "五十年分の家賃", "綠青館累計獲勝 50 局。", "Win 50 matches at Verdigris House.", "緑青館で計50勝する。", "貓貓盤算這筆人情能抵多少房租。", "How much rent would that favor cover?", "この貸しで何年分の店賃が浮くやら。"], ["梅梅的成全", "Meimei Steps Aside", "梅梅の計らい", "綠青館用鏡子喝兩杯燒酎，貓貓喝清水並在當回合獲勝。", "At Verdigris House use Mirror to drink two Shochu. Maomao must drink Water and win that turn.", "緑青館で鏡を使い蒸留酒を二杯飲む。猫猫が水を飲み、その手で猫猫が勝つ。", "梅梅推開門，歌聲傳了出來。", "Meimei opened the door and a song drifted out.", "梅梅が扉を開けると歌声が聞こえた。"], ["盞中藏機", "A Trick in Each Cup", "盃の仕掛け", "同一回合以蜜／毒或酒精分別改動三杯。", "Use Honey / Poison or Alcohol on each of the three cups in one turn.", "同じ手番に蜜か毒か、または酒精で三杯すべてに手を加える。", "五盞酒裡，三盞另有玄機。", "Of five cups, three held a secret.", "五つの盃のうち三つに仕掛けがあった。"], ["酢醬草", "Wood Sorrel", "片喰", "綠青館回合開始時醉意不超過5，僅喝一杯便落敗。", "At Verdigris House start a turn at 5 or less and lose it after one cup.", "緑青館で手番開始時の酔いが5以下の時、一杯で負ける。", "羅漢擅長算棋，偏偏不勝酒力。", "Lakan could read a board but could not hold his liquor.", "盤上では強い羅漢も酒には弱い。"], ["鳳仙花開", "Balsam in Bloom", "鳳仙花咲く頃", "在綠青館讓貓貓先喝下兩杯燒酎，自己隨後喝下正中央的燒酎並落敗。", "At Verdigris House let Maomao drink two Shochu first. Later lose by drinking the center Shochu.", "緑青館で猫猫が先に蒸留酒を二杯飲んだ後、自分が中央の蒸留酒を飲んで負ける。", "羅漢選中了中間的那一盞。", "Lakan reached for the middle cup.", "羅漢が取ったのは真ん中の盃。"], ["大…青蛙？", "A Big… Frog?", "大きな…蛙？", "酒壺成功，讓貓貓喝下兩杯合計至少 32 點的燒酎，當回合獲勝。", "Succeed with Wine Flask. Win that turn as Maomao drinks two Shochu totaling at least 32.", "酒瓶を成功させ、猫猫に合計32以上の蒸留酒を二杯飲ませてその手で勝つ。", "洞裡的那場誤會，貓貓只想帶過。", "Maomao would rather forget that moment in the cave.", "洞窟での一件は蛙ということにしておこう。"], ["藍色玫瑰", "Blue Roses", "青い薔薇", "同回合用兩張蜜／毒將兩杯清水變成燒酎，讓貓貓喝下其中至少一杯。", "In one turn turn two Waters into Shochu with Honey / Poison and have Maomao drink at least one.", "同じ手番に蜜か毒かで水二杯を蒸留酒に変え、猫猫に一杯以上飲ませる。", "為了園遊會，貓貓讓白花染上了藍色。", "Maomao tinted white roses blue for the garden party.", "園遊会のために猫猫は白い薔薇を青く染めた。"], ["響迂的記憶", "Chou-u’s Memories", "趙迂の記憶", "單局第二次使用回魂藥時醉意歸零，此後不用解咒並獲勝。", "Reach zero on your second Resurrection Medicine and win without using Lift Curse again.", "二度目の蘇りの薬で酔いを0にし、以後呪い解きを使わずに勝つ。", "醒來之後，過去的事卻想不起來了。", "He awoke without his memories.", "目覚めた時、かつての記憶は失われていた。"], ["老鴇的算盤", "The Madam’s Abacus", "やり手婆の算盤", "在綠青館獲勝，且最後一回合發放銀錢前持有 0 銀錢。", "Win at Verdigris House with no coins before the final payout.", "緑青館で最後の報酬を受け取る直前に銀貨0枚で勝つ。", "老鴇連最後一文也記得清清楚楚。", "The madam keeps track of every last coin.", "やり手婆は一文たりとも忘れない。"]];
 const key='maomao.achievements.v1', goal={1:30,2:50,5:50,6:3,8:5,9:3,11:10,12:10,13:3,14:3,18:4800,22:50,24:3};
 const target=i=>goal[i]||1;
-const tr=t=>t[document.documentElement.lang==='ja'?2:document.documentElement.lang==='en'?1:0];
+const maVi={
+ "成就列表": "Thành tựu",
+ "已解鎖": "Đã mở",
+ "成就達成": "Đã mở thành tựu",
+ "上一章": "Chương trước",
+ "下一章": "Chương sau",
+ "秘聞提示": "Gợi ý",
+ "取得條件": "Cách mở",
+ "典故": "Điển tích",
+ "暫時無法儲存，請匯出進度。": "Chưa thể lưu. Hãy xuất tiến độ.",
+ "返回列表": "Về danh sách",
+ "返回選單": "Về menu",
+ "返回": "Quay lại",
+ "後宮逸聞": "Giai thoại hậu cung",
+ "後宮秘聞": "Bí mật hậu cung",
+ "奇藥異聞": "Chuyện kỳ dược",
+ "造紙村與花街": "Làng Giấy",
+ "造紙村": "Làng Giấy",
+ "綠青館": "Lục Thanh Quán",
+ "翡翠宮": "Cung Phỉ Thúy",
+ "藥屋的女兒": "Con gái nhà thuốc",
+ "用解咒發現燒酎 30 次。": "Dùng Giải chú tìm ra Shōchū 30 lần.",
+ "貓貓從小跟著羅門辨藥。": "Từ nhỏ, Miêu Miêu đã theo La Môn học cách nhận biết dược liệu.",
+ "這是毒啊！": "Đây là độc!",
+ "用解咒發現燒酎 50 次。": "Dùng Giải chú tìm ra Shōchū 50 lần.",
+ "園遊會上，嚐到毒的侍女竟笑了。": "Trong buổi du viên, cô hầu nếm phải độc lại mỉm cười.",
+ "銀製的器皿": "Đồ bạc",
+ "翡翠宮單局用解咒至少3次，不喝燒酎並獲勝。": "Thắng một ván ở Cung Phỉ Thúy, dùng Giải chú ít nhất 3 lần và không uống Shōchū.",
+ "後宮的銀器也藏著線索。": "Đồ bạc trong hậu cung cũng ẩn chứa manh mối.",
+ "試毒侍女": "Thị nữ thử độc",
+ "翡翠宮單局親自喝下至少兩杯經解咒確認的燒酎並獲勝。": "Thắng một ván ở Cung Phỉ Thúy sau khi tự uống ít nhất hai chén Shōchū đã xác định bằng Giải chú.",
+ "玉葉妃用膳前，總有人先嚐一口。": "Trước mỗi bữa của Ngọc Diệp phi, luôn có người nếm trước một miếng.",
+ "梨花的康復": "Lê Hoa bình phục",
+ "在醉意大於 0 時喝下清水，累計 50 杯。": "Uống tổng cộng 50 chén nước khi độ say lớn hơn 0.",
+ "照顧梨花時，貓貓不時餵她喝茶。": "Khi chăm sóc Lê Hoa, Miêu Miêu thường cho nàng uống trà.",
+ "園遊會的三支髮簪": "Ba chiếc trâm hội xuân",
+ "同一局累計取得3張髮簪。": "Nhận tổng cộng ba lá Trâm cài trong một ván.",
+ "三支髮簪，最後都別在腰帶上。": "Cuối cùng, cả ba chiếc trâm đều được cài vào đai lưng.",
+ "李白的髮簪": "Trâm của Lý Bạch",
+ "翡翠宮最後一回合用髮簪獲勝，下一局前往綠青館。": "Dùng Trâm cài ở lượt cuối và thắng tại Cung Phỉ Thúy. Ván kế tiếp đến Lục Thanh Quán.",
+ "李白幫貓貓爭取到返鄉的機會。": "Nhờ Lý Bạch, Miêu Miêu có dịp về nhà.",
+ "小蘭的耳語": "Lời thì thầm của Tiểu Lan",
+ "翡翠宮同回合先用解咒再用髮簪，累計 5 回。": "Ở Cung Phỉ Thúy, dùng Giải chú rồi dùng Trâm cài trong cùng lượt. Làm vậy 5 lần.",
+ "髮簪還有另一種用途，小蘭知道。": "Tiểu Lan biết trâm cài còn một công dụng khác.",
+ "月光仙子": "Tiên nữ dưới trăng",
+ "翡翠宮用鏡子喝兩杯同種的酒，留下燒酎給貓貓，累計 3 回。": "Ở Cung Phỉ Thúy, dùng Gương uống hai chén rượu cùng loại, chừa Shōchū cho Miêu Miêu. Làm vậy 3 lần.",
+ "異國的使節想再見月下的仙子。": "Sứ giả phương xa mong gặp lại tiên nữ dưới trăng.",
+ "母親的銅鏡": "Gương đồng của mẹ",
+ "在翡翠宮使用鏡子喝下兩杯清水，留下酒給貓貓。": "Ở Cung Phỉ Thúy, dùng Gương uống hai chén nước, chừa rượu cho Miêu Miêu.",
+ "里樹在母親的遺物裡見到了熟悉的面容。": "Trong di vật của mẹ, Lý Thụ nhìn thấy một gương mặt thân quen.",
+ "風明之蜜": "Mật của Phong Minh",
+ "用蜜／毒將清水變成燒酎，讓貓貓喝下 10 杯。": "Dùng Mật / Độc biến nước thành Shōchū rồi để Miêu Miêu uống, tổng cộng 10 chén.",
+ "風明的娘家以養蜂為業。": "Nhà Phong Minh làm nghề nuôi ong.",
+ "里樹的忌口": "Món Lý Thụ kiêng",
+ "用蜜／毒將燒酎變成清水，自己喝下 10 杯。": "Dùng Mật / Độc biến Shōchū thành nước rồi tự uống, tổng cộng 10 chén.",
+ "里樹不吃某些食物，自有她的原因。": "Lý Thụ có lý do riêng để tránh vài món ăn.",
+ "阿多的酒壺": "Bình rượu của A Đa",
+ "翡翠宮用酒壺成功，雙方都喝到濁酒，累計3回。": "Ở Cung Phỉ Thúy, dùng Bình rượu thành công và cả hai cùng uống rượu đục. Làm vậy 3 lần.",
+ "城牆上，阿多與貓貓共飲。": "Trên tường thành, A Đa và Miêu Miêu cùng uống rượu.",
+ "翠苓的假死": "Thúy Linh giả chết",
+ "距上限僅1點時使用回魂藥並獲勝，累計3局。": "Dùng Thuốc hồi hồn khi chỉ còn cách giới hạn 1 điểm rồi thắng ván đó. Làm vậy 3 ván.",
+ "翠苓曾以假死脫身。": "Thúy Linh từng giả chết để thoát thân.",
+ "樓蘭的髮簪": "Trâm của Lâu Lan",
+ "距上限僅 1 點時使用髮簪，並贏得該局。": "Dùng Trâm cài khi chỉ còn cách giới hạn 1 điểm rồi thắng ván đó.",
+ "一支髮簪在危急時刻護住了樓蘭。": "Trong giờ phút nguy nan, một chiếc trâm đã bảo vệ Lâu Lan.",
+ "深綠的創傷": "Vết thương của Thâm Lục",
+ "翡翠宮對同一杯酒連用兩次酒精，自己喝下並在該回合落敗。": "Ở Cung Phỉ Thúy, dùng Cồn hai lần liên tiếp lên cùng một chén rượu, tự uống rồi thua ngay lượt đó.",
+ "廊下盡頭，殘留著酒精的氣味。": "Cuối hành lang vẫn còn vương mùi cồn.",
+ "杏的妒忌": "Lòng đố kỵ của Hạnh",
+ "翡翠宮解咒確認清水，用蜜／毒變成燒酎，加酒精再讓貓貓喝下。": "Ở Cung Phỉ Thúy, dùng Giải chú tìm nước, dùng Mật / Độc biến thành Shōchū rồi thêm Cồn và để Miêu Miêu uống.",
+ "杏始終放不下與梨花的境遇之別。": "Hạnh mãi không nguôi khi so cảnh ngộ của mình với Lê Hoa.",
+ "十年份的白米": "Gạo trắng mười năm",
+ "在造紙村累計賺取 4,800 銀錢。": "Kiếm tổng cộng 4.800 đồng bạc tại Làng Giấy.",
+ "貓貓把賭金換成了供應綠青館的米。": "Miêu Miêu đổi tiền cược lấy gạo cho Lục Thanh Quán.",
+ "私釀的秘密": "Bí mật nấu rượu lậu",
+ "造紙村同回合用解咒分別發現濁酒和燒酎，並贏得該局。": "Tại Làng Giấy, dùng Giải chú tìm cả rượu đục lẫn Shōchū trong cùng một lượt rồi thắng ván đó.",
+ "地主偏偏不喝當地的濁酒。": "Riêng địa chủ lại không uống rượu đục của làng.",
+ "消毒酒精": "Cồn sát trùng",
+ "造紙村讓貓貓喝下醉意值至少 32 的燒酎，在該回合獲勝。": "Tại Làng Giấy, để Miêu Miêu uống Shōchū có độ say ít nhất 32 và thắng ngay lượt đó.",
+ "地主把小瓶裡剩下的酒精全倒進杯中。": "Địa chủ đổ hết chỗ cồn còn lại trong lọ vào chén.",
+ "地主的賭局": "Ván cược của địa chủ",
+ "在造紙村以至少 300 銀錢獲勝。": "Thắng tại Làng Giấy với ít nhất 300 đồng bạc.",
+ "貓貓起初開價銀三百枚。": "Ban đầu Miêu Miêu ra giá ba trăm đồng bạc.",
+ "五十年的房租": "Tiền trọ năm mươi năm",
+ "綠青館累計獲勝 50 局。": "Thắng tổng cộng 50 ván ở Lục Thanh Quán.",
+ "貓貓盤算這筆人情能抵多少房租。": "Miêu Miêu tính xem ân tình này bù được mấy năm tiền trọ.",
+ "梅梅的成全": "Mai Mai tác thành",
+ "綠青館用鏡子喝兩杯燒酎，貓貓喝清水並在當回合獲勝。": "Ở Lục Thanh Quán, dùng Gương uống hai chén Shōchū, để Miêu Miêu uống nước và thắng ngay lượt ấy.",
+ "梅梅推開門，歌聲傳了出來。": "Mai Mai đẩy cửa, tiếng hát vọng ra.",
+ "盞中藏機": "Bí mật trong chén",
+ "同一回合以蜜／毒或酒精分別改動三杯。": "Trong một lượt, dùng Mật / Độc hoặc Cồn làm thay đổi cả ba chén.",
+ "五盞酒裡，三盞另有玄機。": "Trong năm chén rượu, có ba chén giấu điều bí ẩn.",
+ "酢醬草": "Cỏ chua me đất",
+ "綠青館回合開始時醉意不超過5，僅喝一杯便落敗。": "Ở Lục Thanh Quán, bắt đầu lượt với độ say tối đa 5 rồi thua sau đúng một chén.",
+ "羅漢擅長算棋，偏偏不勝酒力。": "La Hán giỏi tính nước cờ nhưng tửu lượng lại kém.",
+ "鳳仙花開": "Phượng tiên nở",
+ "在綠青館讓貓貓先喝下兩杯燒酎，自己隨後喝下正中央的燒酎並落敗。": "Ở Lục Thanh Quán, để Miêu Miêu uống hai chén Shōchū trước, sau đó tự uống chén Shōchū ở giữa và thua.",
+ "羅漢選中了中間的那一盞。": "La Hán đã chọn chén ở giữa.",
+ "大…青蛙？": "Ếch… to thế?",
+ "酒壺成功，讓貓貓喝下兩杯合計至少 32 點的燒酎，當回合獲勝。": "Dùng Bình rượu thành công để Miêu Miêu uống hai chén Shōchū có tổng độ say ít nhất 32 rồi thắng ngay lượt đó.",
+ "洞裡的那場誤會，貓貓只想帶過。": "Miêu Miêu chỉ muốn lờ đi chuyện hiểu lầm trong hang.",
+ "藍色玫瑰": "Hoa hồng xanh",
+ "同回合用兩張蜜／毒將兩杯清水變成燒酎，讓貓貓喝下其中至少一杯。": "Trong một lượt, dùng hai lá Mật / Độc biến hai chén nước thành Shōchū và để Miêu Miêu uống ít nhất một chén ấy.",
+ "為了園遊會，貓貓讓白花染上了藍色。": "Để chuẩn bị cho buổi du viên, Miêu Miêu nhuộm những bông hoa trắng thành màu xanh.",
+ "響迂的記憶": "Ký ức của Hưởng Vu",
+ "單局第二次使用回魂藥時醉意歸零，此後不用解咒並獲勝。": "Đưa độ say về 0 ở lần dùng Thuốc hồi hồn thứ hai trong ván. Sau đó thắng mà không dùng thêm Giải chú.",
+ "醒來之後，過去的事卻想不起來了。": "Tỉnh lại rồi mà chẳng thể nhớ nổi chuyện xưa.",
+ "老鴇的算盤": "Bàn tính của tú bà",
+ "在綠青館獲勝，且最後一回合發放銀錢前持有 0 銀錢。": "Thắng ở Lục Thanh Quán với đúng 0 đồng bạc trước khi nhận thưởng lượt cuối.",
+ "老鴇連最後一文也記得清清楚楚。": "Tú bà nhớ rõ đến tận đồng cuối cùng.",
+ "翡翠宮單局使用解咒至少 5 次，不喝燒酎並獲勝。": "Thắng tại Cung Phỉ Thúy, dùng Giải chú ít nhất 5 lần và không uống Shōchū.",
+ "同時持有 3 張髮簪。": "Có ba lá Trâm cài cùng lúc.",
+ "翡翠宮用鏡子喝左右兩杯清水，讓貓貓喝正中的燒酎，並贏得這一局。": "Tại Cung Phỉ Thúy, dùng Gương uống nước hai bên, để Miêu Miêu uống Shōchū ở giữa và thắng ván đó.",
+ "翡翠宮用酒壺成功，與貓貓分飲三杯濁酒。": "Ở Cung Phỉ Thúy, dùng Bình rượu thành công và cùng Miêu Miêu uống ba chén rượu đục.",
+ "同一局兩次在距醉意上限僅 1 點時使用回魂藥，並獲勝。": "Trong một ván, hai lần dùng Thuốc hồi hồn khi chỉ còn cách giới hạn 1 điểm rồi thắng.​​",
+ "翡翠宮解咒確認清水，用蜜／毒變成燒酎再加酒精，讓貓貓喝下並當回合獲勝。": "Ở Cung Phỉ Thúy, dùng Giải chú tìm nước, dùng Mật / Độc biến thành Shōchū rồi thêm Cồn và để Miêu Miêu uống và thắng ngay lượt đó.",
+ "綠青館單回合從醉意 0 開始，只喝一杯便落敗。": "Ở Lục Thanh Quán, bắt đầu lượt với độ say bằng 0 rồi thua sau đúng một chén.",
+ "同回合用兩張蜜／毒把兩杯清水變成燒酎，酒壺成功讓貓貓喝下兩杯，自己喝清水。": "Trong một lượt, dùng hai lá Mật / Độc biến hai chén nước thành Shōchū, dùng Bình rượu để Miêu Miêu uống cả hai, còn bạn uống nước.",
+ "單局第三次使用回魂藥時醉意歸零，此後不用解咒並獲勝。": "Đưa độ say về 0 ở lần dùng Thuốc hồi hồn thứ ba trong ván. Sau đó thắng mà không dùng thêm Giải chú.",
+ "月下對飲，三杯同樣混濁。": "Ba chén đục dưới trăng.",
+ "兩度命懸一線，兩度起死回生。": "Hai lần bên bờ vực, hai lần hồi sinh.",
+ "只差一點，一支髮簪救了命。": "Chỉ còn một điểm, một chiếc trâm cứu mạng.",
+ "宮裡，那股氣味重了兩次。": "Trong cung, tăng gấp đôi hai lần cùng một chén.",
+ "村裡的兩種酒，要一起查。": "Tìm hai loại rượu của làng trong cùng lượt.",
+ "綠青館裡，將唯一的清水留給她。": "Ở Lục Thanh Quán, nhường nàng chén nước duy nhất.",
+ "綠青館裡，清醒到醉倒只隔一杯。": "Ở Lục Thanh Quán, từ tỉnh táo đến gục ngã chỉ một chén.",
+ "綠青館裡，她先飲兩杯烈的，你再取中間那盞。": "Ở Lục Thanh Quán, nàng uống hai chén Shōchū trước, bạn gục vì chén giữa.",
+ "酒壺一傾，兩杯燒酎合計三十二。": "Một bình, hai chén Shōchū, ba mươi hai điểm.",
+ "備好兩張蜜／毒和酒壺，等三杯清水。": "Chờ ba chén nước với hai lá Mật / Độc và một Bình rượu.",
+ "第三次服藥，從零開始。此後別再探看。": "Về 0 sau liều thứ ba. Đừng nhìn trộm nữa.",
+ "月下共飲濁酒，三回相聚。": "Ba lần cùng uống rượu đục dưới trăng.",
+ "差一點倒下，服藥逆轉三局。": "Còn một điểm. Ba lần hồi phục, ba lần thắng.",
+ "醉意五點以內，一杯倒。": "Tối đa năm điểm, một chén là gục.",
+ "兩杯清水染了色，至少一杯留給她。": "Đổi màu hai chén nước, để nàng ít nhất một chén.",
+ "第二次服藥歸零，此後不再探看。": "Về 0 sau liều thứ hai. Đừng nhìn trộm nữa."
+};
+const tr=t=>document.documentElement.lang==='vi'?(maVi[t[0]]||t[1]):t[document.documentElement.lang==='ja'?2:document.documentElement.lang==='en'?1:0];
 const title=i=>tr(data[i-1]);
 const valid=x=>typeof x==='string'&&/^[a-z0-9-]{6,55}$/.test(x);
 const num=x=>Number.isSafeInteger(x)&&x>=0?x:0;
@@ -1894,7 +2030,7 @@ function openPanel(mode) {
     });
   } else if(mode==='record'){
     mmBook.renderBook(header,content,options);
-    exit.ariaLabel=document.documentElement.lang==='ja'?'閉じる':document.documentElement.lang==='en'?'Close':'關閉';
+    exit.ariaLabel=document.documentElement.lang==='vi'?'Đóng':document.documentElement.lang==='ja'?'閉じる':document.documentElement.lang==='en'?'Close':'關閉';
   }
   if(mode!=='pause' && mode!=='record') add(backToPause?'返回選單':$('cover').hidden?'回到酒桌':'回到標題畫面',backPanel,mode==='stages'?'subtle':'mainAction',mode==='stages'?'back':'');
   panel.append(header,content,options);
@@ -2256,8 +2392,8 @@ html[lang=en] #panel .slot button{padding-inline:1.2cqw}
 if(document.getElementById('mmLanguage'))return;
 const game=document.getElementById('game'),cover=document.getElementById('cover'),panel=document.getElementById('panel');
 const key='maomao.ui.language.v1',zh=document.documentElement.lang||'zh-Hant-TW';
-let en=false,ja=false;
-try{const pref=localStorage.getItem(key);en=pref==='en';ja=pref==='ja'}catch{}
+let en=false,ja=false,vi=false;
+try{const pref=localStorage.getItem(key);vi=pref==='vi';en=pref==='en';ja=pref==='ja'}catch{}
 const words=Object.fromEntries(`
 藥師少女的酒詭|The Apothecary’s Shot Trick
 遊戲標題畫面|Title Screen
@@ -2699,12 +2835,243 @@ if(mark){
  <text x="0" text-anchor="middle" y="604" fill="#ffedc6" font-size="11" letter-spacing="2.1" style="font-family:Georgia,serif;font-weight:bold;filter:drop-shadow(0 1px 2px #1c0706)">KUSURIYA NO SHOT TRICK</text>`;
  mark.after(group);
 }
+
+const viWords={
+ "藥師少女的酒詭": "Dược sư tự sự · Shot Trick",
+ "遊戲標題畫面": "Màn hình tựa đề",
+ "遊戲封面": "Màn hình tựa đề",
+ "繼續酒局": "Chơi tiếp",
+ "開始遊戲": "Bắt đầu",
+ "另開新局": "Ván mới",
+ "綠青館": "Lục Thanh Quán",
+ "紙村酒館": "Quán rượu Làng Giấy",
+ "造紙村": "Làng Giấy",
+ "翡翠宮": "Cung Phỉ Thúy",
+ "簡單": "Dễ",
+ "普通": "Vừa",
+ "困難": "Khó",
+ "清水": "Nước",
+ "淡酒": "Rượu nhẹ",
+ "濁酒": "Rượu đục",
+ "米酒": "Rượu gạo",
+ "清酒": "Sake",
+ "烈酒": "Rượu mạnh",
+ "燒酎": "Shōchū",
+ "解咒": "Giải chú",
+ "蜜/毒": "Mật / Độc",
+ "蜜／毒": "Mật / Độc",
+ "回魂藥": "Thuốc hồi hồn",
+ "髮簪": "Trâm cài",
+ "酒壺": "Bình rượu",
+ "鏡子": "Gương",
+ "酒精": "Cồn",
+ "查看一杯的酒種與醉意": "Xem loại đồ uống và độ say của một chén",
+ "指定一杯變成清水或燒酎，各半機率": "Biến một chén thành nước hoặc Shōchū, mỗi loại 50%",
+ "指定一杯變成清水或烈酒，各半機率": "Biến một chén thành nước hoặc rượu mạnh, mỗi loại 50%",
+ "你的醉意減 5，本局醉意上限減 1": "Giảm 5 độ say và 1 tửu lượng trong ván này",
+ "你跳過這回合，由貓貓選杯": "Bỏ lượt để Miêu Miêu chọn chén",
+ "有 50% 機率讓貓貓多喝一杯": "Có 50% cơ hội khiến Miêu Miêu uống thêm một chén",
+ "你選兩杯一起喝，剩下一杯給貓貓": "Bạn uống hai chén, chừa chén còn lại cho Miêu Miêu",
+ "指定一杯，將當前醉意值翻倍": "Nhân đôi độ say hiện tại của một chén",
+ "平常酒局": "Thường lệ",
+ "濃酒之局": "Rượu nồng",
+ "雙倍之局": "Gấp đôi",
+ "銀錢之局": "Thưởng bạc",
+ "迷霧之局": "Sương mù",
+ "回甘之局": "Hậu ngọt",
+ "照酒杯的醉意值結算": "Tính độ say ghi trên chén",
+ "每杯正醉意再加 2": "Chén có độ say dương được cộng thêm 2",
+ "正醉意加倍": "Nhân đôi độ say dương",
+ "結算時銀錢獎勵加倍": "Nhân đôi tiền thưởng",
+ "所有手牌的門檻提高 2 點": "Tăng ngưỡng dùng mọi lá bài thêm 2",
+ "清水降低的醉意加倍": "Nước giảm độ say gấp đôi",
+ "先看看這三杯。要換一組嗎？": "Xem ba chén này đi. Muốn đổi không?",
+ "這回的酒，你可看好了？": "Nhìn kỹ rượu chưa?",
+ "選定酒組後會打亂順序，再出牌或選杯。": "Chốt bộ để xáo chén, rồi đánh bài hoặc chọn chén.",
+ "這一組聞起來挺有意思。": "Mùi lần này thú vị đấy.",
+ "再次換酒需 12 銀錢。": "Đổi tiếp tốn 12 đồng bạc.",
+ "順序打亂了。挑一杯吧。": "Xáo xong rồi. Chọn một chén đi.",
+ "貓貓已答應多喝一杯。": "Miêu Miêu đồng ý uống thêm một chén.",
+ "酒壺已生效，須留兩杯給貓貓。": "Bình rượu đã có tác dụng. Chừa hai chén cho Miêu Miêu.",
+ "現在可以選杯，也可以繼續出牌。": "Chọn chén hoặc đánh thêm bài.",
+ "醒了？可別以為還能照剛才那樣喝。": "Tỉnh rồi à? Đừng tưởng vẫn uống được như trước nhé.",
+ "好啊，剩下的兩杯都給我吧。": "Được thôi, cứ để hai chén kia cho ta.",
+ "你打的什麼主意，我可聞得出來。": "Ta ngửi ra mưu của ngươi rồi.",
+ "酒壺生效，貓貓這回合喝兩杯。": "Bình rượu có hiệu lực. Miêu Miêu uống hai chén.",
+ "貓貓婉拒了，酒壺已消耗。": "Miêu Miêu từ chối. Đã mất lá Bình rượu.",
+ "等等！這一壺都歸我，價錢你開！": "Khoan! Để cả bình cho ta, giá nào cũng được!",
+ "入口清冽，嚥下去還有回甘。好酒。": "Thanh mát, hậu lại ngọt. Rượu ngon.",
+ "嗯，還聞得到米香。": "Ừm, vẫn còn thơm mùi gạo.",
+ "……也太淡了。": "…Nhạt quá.",
+ "……也太難喝了。": "…Khó uống quá.",
+ "……太難喝了。": "…Khó uống quá.",
+ "……這是水吧。": "…Nước mà.",
+ "……居然輸給你了。再來一局？": "…Ta lại thua rồi. Ván nữa chứ?",
+ "哎呀，你已經喝不下了嗎？": "Ơ kìa, hết uống nổi rồi à?",
+ "這回，咱們一起醉倒了。": "Lần này cả hai cùng say rồi.",
+ "已選": "Đã chọn",
+ "選一張棄掉": "Bỏ một lá",
+ "圖鑑": "Cẩm nang",
+ "手牌已用完，回合結束時補一張。": "Hết bài. Cuối lượt sẽ rút một lá.",
+ "免費換酒": "Đổi miễn phí",
+ "換酒 12 錢": "Đổi · 12 bạc",
+ "就用這組": "Chốt bộ",
+ "點桌上的一杯指定目標。": "Chạm vào một chén trên bàn.",
+ "知道了": "Đã hiểu",
+ "取消": "Hủy",
+ "選兩杯後確認，才會消耗鏡子。": "Chỉ mất Gương sau khi xác nhận hai chén.",
+ "已選一杯，請再選另一杯。": "Đã chọn một chén. Chọn thêm một chén.",
+ "再點已選的杯子可取消選取。": "Chạm lại để bỏ chọn.",
+ "一起喝": "Uống cả hai",
+ "使用手牌": "Dùng bài",
+ "貓貓喝兩杯": "Miêu Miêu uống hai chén",
+ "選一張棄牌": "Chọn lá bỏ",
+ "手上有五張了。你要棄哪一張？": "Năm lá rồi. Ngươi định bỏ lá nào?",
+ "可改選其他牌。棄牌後進入下一回合。": "Có thể chọn lại. Bỏ bài để sang lượt sau.",
+ "棄掉此牌": "Bỏ lá này",
+ "下一回合": "Lượt sau",
+ "揭曉勝負": "Xem kết quả",
+ "換規則 15 錢": "Đổi luật · 15 bạc",
+ "接受": "Đồng ý",
+ "你贏了": "Bạn thắng",
+ "貓貓勝": "Miêu Miêu thắng",
+ "平手": "Hòa",
+ "更換場地": "Đổi địa điểm",
+ "再來一局": "Chơi lại",
+ "關閉配樂": "Tắt nhạc",
+ "播放配樂": "Bật nhạc",
+ "配樂開啟": "Nhạc bật",
+ "配樂關閉": "Nhạc tắt",
+ "配樂": "Nhạc",
+ "無法讀取存檔": "Không đọc được bản lưu",
+ "瀏覽器無法儲存，請到「存檔」匯出備份。": "Không lưu được. Hãy vào mục Lưu để xuất bản sao.",
+ "找不到可用的存檔。": "Không có bản lưu khả dụng.",
+ "已讀取": "Đã tải",
+ "目前無法寫入本機，請匯出備份。": "Không lưu được trên thiết bị. Hãy xuất bản sao.",
+ "行動後自動存檔。更換裝置或遊戲檔前，請先匯出進度。": "Tự lưu sau mỗi thao tác. Hãy xuất tiến độ trước khi đổi thiết bị hoặc tệp trò chơi.",
+ "確定": "Xác nhận",
+ "尚無紀錄": "Chưa có dữ liệu",
+ "已儲存至": "Đã lưu vào",
+ "覆寫": "Ghi đè",
+ "儲存": "Lưu",
+ "讀取後會取代目前進度。": "Tải bản lưu sẽ thay thế tiến độ hiện tại.",
+ "讀取": "Tải",
+ "檔案無法讀取，請選擇本遊戲匯出的 JSON。": "Không đọc được tệp. Hãy chọn tệp JSON do trò chơi xuất ra.",
+ "匯出進度": "Xuất tiến độ",
+ "匯入存檔": "Nhập bản lưu",
+ "退出全螢幕": "Thoát toàn màn hình",
+ "全螢幕": "Toàn màn hình",
+ "可使用系統返回鍵離開全螢幕。": "Dùng nút quay lại để thoát toàn màn hình.",
+ "瀏覽器不支援全螢幕，已調整為頁面滿版。": "Trình duyệt không hỗ trợ toàn màn hình. Đã mở rộng vừa trang.",
+ "存檔與讀檔": "Lưu và tải",
+ "自動存檔": "Tự lưu",
+ "存檔": "Bản lưu",
+ "暫停酒局": "Tạm dừng",
+ "選擇場地": "Chọn địa điểm",
+ "酒局規則": "Luật chơi",
+ "成就列表": "Thành tựu",
+ "酒局把戲": "Mẹo đấu rượu",
+ "關閉": "Đóng",
+ "配樂暫時無法播放，點下方音符可重試。": "Không phát được nhạc. Chạm nốt nhạc để thử lại.",
+ "繼續遊戲": "Tiếp tục",
+ "回到標題畫面": "Về trang đầu",
+ "回到封面": "Về trang đầu",
+ "開新局會更新自動存檔，手動存檔會保留。": "Ván mới sẽ ghi đè bản tự lưu. Các bản lưu thủ công vẫn được giữ.",
+ "你的醉意上限為 20，貓貓先醉就算你贏。": "Tửu lượng của bạn là 20. Miêu Miêu say trước thì bạn thắng.",
+ "三杯盲選": "Chọn chén úp",
+ "你和貓貓各選一杯。貓貓先達醉意上限就算你贏，你先達上限就輸，同回合達上限算平手。": "Mỗi người chọn một chén. Ai đạt ngưỡng say trước sẽ thua. Nếu cả hai cùng đạt ngưỡng trong một lượt thì hòa.",
+ "選杯與出牌": "Chọn chén và đánh bài",
+ "更換規則": "Đổi luật",
+ "最多留四張。選牌後回桌確認，才能棄牌。": "Giữ tối đa bốn lá. Chọn lá rồi về bàn xác nhận để bỏ.",
+ "達到門檻即可出牌。": "Đủ độ say là có thể dùng bài.",
+ "開局固定三張，之後依下列機率抽牌。": "Bắt đầu với ba lá cố định. Sau đó rút theo tỉ lệ dưới đây.",
+ "新牌": "Lá mới",
+ "本回合已用": "Đã dùng lượt này",
+ "第一回合結束後會在這裡留下紀錄。": "Lịch sử hiện sau lượt đầu.",
+ "返回選單": "Về menu",
+ "回到酒桌": "Về bàn rượu",
+ "暫停、規則與更換場地": "Tạm dừng, luật và địa điểm",
+ "場地與回合資訊，點擊更換場地": "Địa điểm và lượt chơi. Chạm để đổi nơi.",
+ "查看醉意與成就列表": "Xem độ say và thành tựu",
+ "酒局把戲，查看全部七張手牌": "Xem cả bảy lá bài",
+ "查看全部把戲與抽牌機率": "Xem các lá bài và tỉ lệ rút",
+ "對話與行動": "Hội thoại và thao tác",
+ "點擊更換場地": "Chạm để đổi nơi",
+ "點擊查看成就列表": "Chạm để xem thành tựu",
+ "新抽到的": "Vừa rút",
+ "醉意需達": "Cần độ say",
+ "指定": "Chỉ định",
+ "選擇": "Chọn",
+ "你未飲酒": "Bạn không uống",
+ "你喝": "Bạn uống ",
+ "貓貓喝": "Miêu Miêu uống ",
+ "抽到": "Rút ",
+ "棄掉": "Bỏ ",
+ "成功": "Thành công",
+ "失敗": "Thất bại",
+ "貓貓醉意上限": "Tửu lượng Miêu Miêu",
+ "你的醉意": "Độ say của bạn",
+ "上限": "Giới hạn",
+ "門檻": "Ngưỡng",
+ "醉意": "Độ say",
+ "銀錢": "Bạc",
+ "貓貓": "Miêu Miêu",
+ "你": "Bạn",
+ "酒局紀錄": "Lịch sử",
+ "查看醉意與酒局紀錄": "Xem độ say và lịch sử",
+ "點擊查看酒局紀錄": "Chạm để xem lịch sử",
+ "造紙村與花街": "Làng Giấy",
+ "酒局記錄": "Lịch sử"
+};
+const viRe=new RegExp(Object.keys(viWords).sort((a,b)=>b.length-a.length).join('|'),'g');
+const viSubs=[
+ "Đầu lượt, xem ba chén. Đổi lần đầu miễn phí, sau đó mất 12 đồng bạc mỗi lần. Chốt bộ để xáo chén rồi đánh bài hoặc chọn chén.",
+ "Bạn có Giải chú, Mật / Độc và Thuốc hồi hồn lúc bắt đầu. Cuối lượt rút một lá. Khi có năm lá, phải bỏ một lá.",
+ "Mở Mẹo đấu rượu để xem tác dụng và tỉ lệ rút bài. Có thể đánh nhiều lá mỗi lượt. Dùng bài không trừ độ say.",
+ "Cồn nhân đôi số đang hiển thị, kể cả phần cộng theo luật. Chén +10 thành +20.",
+ "Thuốc hồi hồn giảm 5 độ say, thấp nhất là 0. Tửu lượng giảm 1 trong ván này và trở lại 20 ở ván sau.",
+ "Miêu Miêu từ chối thì vẫn mất Bình rượu. Nếu đồng ý, nàng uống hai chén và bạn không thể dùng Gương lượt này. Cộng cả hai chén rồi mới xét kết quả.",
+ "Cứ uống hết ba chén, Miêu Miêu lại đề xuất luật mới. Đổi luật tốn 15 đồng bạc. Luật có hiệu lực đến lần đổi sau.",
+ "Tửu lượng của bạn là $1, của Miêu Miêu là $2. Chạm bảng điểm để xem thành tựu.",
+ "Cần độ say $1. Hiện có $2.",
+ "Cần độ say $1. Chỉ dùng một lần.",
+ "Miêu Miêu đã uống $1 chén. Bạc còn $2.",
+ "Thay tiến độ hiện tại bằng $1, lượt $2?",
+ "Lượt tới chơi theo luật “$1” nhé?",
+ "Bạn đã dùng “$1”.",
+ "Độ say chén $1 đã tăng gấp đôi.",
+ "Chén $1 là $2 ($3).",
+ "…Khó uống quá.",
+ "Lượt $1",
+ "Chén $1",
+ "Lá $1",
+ "Thuốc hồi hồn · Độ say",
+ "Miêu Miêu ",
+ "Đã lưu vào $1",
+ "Ghi đè $1?"
+];
+const viRules=patterns.map(([re],i)=>[re,viSubs[i]]);
+function viet(raw){
+ if(!/[一-鿿]/.test(raw))return raw;
+ let t=raw.trim(),q=t.startsWith('「')&&t.endsWith('」');
+ if(q)t=t.slice(1,-1);
+ if(/^.+　貓貓醉意上限 /.test(t))return t.split('　')[0].replace(viRe,k=>viWords[k])+'\nTửu lượng Miêu Miêu: '+t.split(' ').pop();
+ if(!viWords[t])for(const [re,sub] of viRules)if(sub)t=t.replace(re,sub);
+ t=t.replace(viRe,k=>viWords[k]).replace(/　·　/g,' · ').replace(/　/g,' · ').replace(/。/g,'.').replace(/[、，]/g,', ').replace(/｜/g,' — ').replace(/（/g,' (').replace(/）/g,')').replace(/ +/g,' ').replace(/！/g,'!').replace(/？/g,'?');
+ return (q?'“'+t+'”':t)+(raw.endsWith(' ')?' ':'');
+}
+if(mark){
+ const v=document.createElementNS('http://www.w3.org/2000/svg','g');
+ v.id='mmViMark';
+ v.innerHTML='<image x="-170" y="518" width="340" height="75" href="data:image/webp;base64,UklGRlI6AABXRUJQVlA4WAoAAAAwAAAAVwEASwAASUNDUMgBAAAAAAHIAAAAAAQwAABtbnRyUkdCIFhZWiAH4AABAAEAAAAAAABhY3NwAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAQAA9tYAAQAAAADTLQAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAlkZXNjAAAA8AAAACRyWFlaAAABFAAAABRnWFlaAAABKAAAABRiWFlaAAABPAAAABR3dHB0AAABUAAAABRyVFJDAAABZAAAAChnVFJDAAABZAAAAChiVFJDAAABZAAAAChjcHJ0AAABjAAAADxtbHVjAAAAAAAAAAEAAAAMZW5VUwAAAAgAAAAcAHMAUgBHAEJYWVogAAAAAAAAb6IAADj1AAADkFhZWiAAAAAAAABimQAAt4UAABjaWFlaIAAAAAAAACSgAAAPhAAAts9YWVogAAAAAAAA9tYAAQAAAADTLXBhcmEAAAAAAAQAAAACZmYAAPKnAAANWQAAE9AAAApbAAAAAAAAAABtbHVjAAAAAAAAAAEAAAAMZW5VUwAAACAAAAAcAEcAbwBvAGcAbABlACAASQBuAGMALgAgADIAMAAxADZBTFBIEh4AAA3wdW3bsrfNtq3rcV6XyBTG4s3wMjP+b4ap+2Euc5s6ie3Etizpuo514jylOL3zvE8nI2IC+COn3D3+OCwYghkQBv3RR9I0waQMSvrjjikIA5OASUDZH3EEBIYCAhFVRvbHG8R05JqwKGpK2R9rTHAbRYJJM5pA/JHWhCEbigCTqknToD84v1L/boagDFlWAkSzatKE7A9GQLbdaAUE9O9aiAwd6kA3JrNqMoP4wxRAE5BbjYCMDPr/HfaNJaDiGI7BEImqOZtMaqOvzxRABqBtrAMigoC+mitXbbRyQ6CN/p654apb3EggoK/khkAb/YG4IRAiqmPokAEwmdVkFjMJg4Bemwm4Tg3vQK2CoKQ7CSC2MohbBQMkAujvjQCCraSVgawDAugOAogESATQ1yaASGyKONShyqCIqhkFRUBGBr0OE1GRgQ1uDyCKKqDsNgExQQjizoIQZAT098MUEBDidrk1Isu2JAVMJDKgpK/HFDCRZK3KcOiYh5ZdVBSTKCAyIoOgr4LYQIaiAgIB5CSoqKBsy0RggIBRJUkDxYBgApH9PRCQVDEwCEzcaBVBtjKFBophFFMo+xoEoYFiGIEIQ9Gre2+df/HpScCEiIIAIiICArqLCQMdOESRtUFkFTWpkiDARBiiAAFRmaKAG9GEyP7wEGMMEIQMIBGEiKJVBibgQDQJImZA9tpMwIEIQgCZijL/g+/Cw3/+y5MACgKCiIyiCAK6DUEcMtQB4ioJC1ozowIyTMCRihhEsSmIBlDljM02upMbrvpqhqigghHbAphRtJbMBBQVRkBUEZBbfTUEFBUNiCATcfwvUOO/+devFjAJIoCACTGhgshuA1XGcLhGBAiZUKyiCRXrBBHXmMSEAkERJIqYQGUSYRAgGCIh+dXWKipKQhQKAgRVREFmMsA1SDQpKrYlX0M4QGWAtCo2x83bu+lwnv/tv9ohgGFAQEFUUQUEbYni0KHDNck6oJhEFTMgMtlQRBDKAgIRBQgqCiiILEvWgoAY0ldTQBwIGJABbkhRRRBkIq5QwgmzAtowpK9iSiqKBhGTWrE8P54Ho2/3+ARFtgMCKqgJNQOyDZQhYzg2EAPDAKL1pCiADG0kg4Gsi4i1DDaoKCiAgglxR2WACUkrAzcAUVFZBwlgGrBiEgEkgIoKEm2TKxOSVgYCCSgMBiZRk6Kg3RfP3k2Af++XB1WURkAQQRXNgiaUAQLqYAwHA0ciJAkBUVEUESZpg4GIhDSdAMLAhICKCiggqjYaODARwDCgAd3iChVXEIGgSTApKghMBBURoGJSECBrw4AGBJggykA2mzQronb/+rs7wHn/45+dNVQ0IYAoismsJswsA1DQoTpcQNZyaxBQBQEBmCIqgkUECQgKWBEFBUQrYoKiuU42EyBwQ0BUkXWQCYIBMSmguHUgqkBBkyIAQzYTIJBtUUGRKOZktqbli6cfJgw+Pjw5YagigBFEUZPmZEZBBiaqjIE3x0UVCESXxQAiCAozEEFFNmNFCAzWYVGQ0UYxnSbgJgiS2QoJkNxAQTKDBDCEgCICMsFEFCSKioBEQDJbIa1MBIYIEVWz23e/ensPkH/6G4ebCAYS2easZhURgCmojuN/8NbLeZwTQJjXL758yX4EYBCbyaaAMKxYhySbAyYQEBAwYTKJSBVFRcLAAAMhTBBDGM4wIAQlIiC2A0xBEnTGJCAUQMLYNhDCBASTwZx0V/LyyfsJdv/N350yGKxMAiFYVbNZTMgATBk55t9yu+ju7MH58ZNf3ZyCJJnE7SbEuDqMUzckTIKuWk4nmElG0K2s3Ua5NYHkrgaS86r9SUkg0VXsTgKQNjA2DfNw1eluAoEkKHdPbjUQSA5XnewmG6yq3WcXewD51otnO0QEhmPRACJqzmpWQWwKoOz+0b2zexfAuLq05eSUk0fffvvHvz4ZIIhhkEA4Da+/8/0n/+Y4ABMgYO7+5t5Pf72HxASjikkTsoEOVHDDICHJWwLI4+nfnv3odzu2s/Efniy//vEeBNzKVU7Jm0f/Pv/syQ5yJSJ3DPmKQdjh/r+/+5eP90eKioq8fvZWAvmtdvtlp1LXl6+ublqWhYCK2awmtZGBIO1/9Hh39tcSLz4fHQ/j7Yf14D+4+VfDoQACSAREePXxn/DG8V+cgIgFxfE/hO/90yc7BijroG0miLcDkgEGhmEQUEH/OXznHz5f0gwPD96Dq093iIKAEBARHE/+C8YH/08gqMJIcBUStmFkzqz8r+C7/+fViIA2nePT8zMAufcGyBhj7JbTi32H509fXHJKRDVrtgbIgATkdDkepsA4iQ7PH598ZPzpG//yBFUEJNYVxfEhN/uPLm+GyGYxd3tu9t/+fAcKCtAtTAxVhogAhmSSJBlEUcfT0fH0g88XwID5Jjf7HoWKImsLIiaH+xx9d/9kByoDxWTbkJAkI4IZx7M558M3f78vA4o4HE8fHbk1iG3dnd97462zy09+194VzVnFDCCITYnBpgIs4zeH93F++/7PTlNE2YzcmLtPznbsLo4ycFXkzeMHC/cEZYACFFFBiCiKIMS6EYBBBkXl5edvyEWYmHM5Z2F3iqIiGusoJnN5evkw7t8MBkNRYADEnQ0yggnTF88ewb0bE4momwdvyx0FbyEIT9799tknvzqeTNqcFVFAUAAiIrfn6W9OH7Twp18+O8EhUQ4gizlr99nLN+l8MKCmOWCOX70xGOcNlMGcMIZMgmKtrDw2YYzBFBCqhgREx6KffSCexMBGnYTsTlBRoViIdbM5x9UvPwJP08FAGc5jMMYgQKBqSACTeWwcfvaRdJqAQJNvn0PeBvNgMMZAkIK3vvfwB5+fxGq2JqAgKNAGAyACgfH4Hcnv/l444lh2J8crw5uJLsvh4OMH3FzsYHp6cebx6sUVYzy/vM/hQaodd2fnOy5fXp2MaVmgIXpzvHd65vHVq6tllxyOjLHb7S6ncDySy/DV8uzmftf3pwgH5wMSd8CyHNNltx+XQPMYYwwvd5/tT14t91IHQ8bNvDg79Xh5dbXskpupY7fbXQYc55Sx8Gr3eLk43Dw8iiLkX0JyZz+/WqJY9rv9fgjVO//RDz/ZF20TEFAEkMKyMYWQ/fN5r8FDL5fdW2dnZ/vdcvnPAx6dnezG5MWvCZ6/BT169xQYu+Xq8ZfDA69296eD4/mHby6wu/Czf3N9csRpAApevftnZxPGjue/fjacbzw6Pd3vWn78ya7O75+cLEx++Wwc+XJ5cEQZb+1PrhHefGPu9s8+e+fi7Ox05/gXXy50/+J0tzDnz18y+eSt8zmGDhzX7/3JWTB2ffnrLwe8+fDk9GRh/OvP9nVx73S/OPvZC4/8/t7Dg4OxOv77zAHOV5cPTm5559nNUvN4uD4cDp7d24tz99//8PE+mlRUAAURIODYCALEl/eg8fCl5++yuT/JefIdNpe5v+D5yYPD+GAHXB72Z8vFm9efPICn74jM998BetXpG9/9zj/69HRiAAJe/e0HwHXLyelbHz7/+Th+l+1z8fDdwea4fhd++XEOaPddtk9PEK6/y/aZ1PfZnsf3uf79dw8DFx0c/uYN4LrdyenbH37+q93xT9i+MA/fle3rjzj89C8OQ0S9+T5zh4fn17vzm4dbLY+eTlFHs5uXL5d7F4w5/qN/My0mURARQAQo6AomGI7Lc4H71149OT0dYOfCzacXpwMcD+9xefX2XN4nD4/bHZZ3lh49iM/u30v6COZ48pmH3Z/Mh//NP/18H2sBr/96yS8/wU4/cjy6ZvnlcnoCuJzW8ptxcgJ49h784P0HR9DRq317gWO0cPb4/HQHdrIPfnN6sgd78AHXP/iz0znU4Tj+Jfn0sc6LjxqPrvHXp6d7wN1JLb8Zp3uQiw85/rM/vXdUhgN27yN8+eLexYkv59mGnT74jHXKGPPFl7w9xnz34lcn05gURGYRkIDKutj2sAzkpI6fX168GXBi4/j7Fw/eSE4ezqfHd+wdGnx6/yE9e/WWnc7fP3h4xN4jlk8P750tz+fZ8ew//UcCJMjhzW/h4Xfv3XN+sTvjeMH4/Mn8cAfsdjWePu29HfAez37xwTs3AI754/bfPk2evRwc3njr0xfjfYD9iPHZF+N9wQ94/Ks/eXQzGsPh8Z0HjevH7587v9ifcrzXePyMjwawW2I8eeoHAh/y6U++9+6NMBQdR+DZzbtjll8+2MBOH3wqd1zGsy/eF977XAqCSCCIW42xiiSkcWAHjOU4lnkEYW+wm9cAN88O9x9yfEjy4uT+Dey/6MyWMWMcH5C+PHxwODqv9mO+d/br09j28B2Oy+X9sxvkxQ73tPPmALAswcLNBHj86fjo3jWAaINFwARdvGG9G9DSIYDffHr+nZOb0VAd80Py6sHugL3YM3a04zBZDWjhJoDfPt59597VAHQoAixNifHqcJEAdvrg8znaElgATo4AQZAR2wGGsplBImEyjGRzwZiyPtxcjNlyhnB1HuvLM+TRF4253Ef48o2pzMuz8L3PBiAYXiCn87CUl3vbB43jaoiFx9WT3f15oMDtwXqEQGPVDiBYzafnF4cjiEPZnyEnc47iag8L61ZjBOGqJ6f3jgenKKoI3L/47GZgvriQTTt78ORmaYN642x13EMGxJ0zQ8gNknWAAAK2Mdhs5ZjRGUDHfUJe74Hd7pXzHOCm08Dx+YOdffqtg5hkTuTk0ecHx3j5hPuPpkErR0DOFR0mBSAOXFwha9lUNlfQgU0ZqsDp/SfH4fjyCx48OtotyroVdIBKVFEEzh+8fHmc7l51uoXt33hyswS1nNxn8+oszPiqZtzdNuSu5oYB5orQeUYy2wXggYU8fSVnhNfLLmhc/eJi/vqv3z4oBtCrE+D+g8uX11NSwLiruTq2jTBkuLCZq9ttw9UxglDReTgFHl5cvrzOGKxdJZtuHGMGJMrAAdDy4PR49eqm5w9vwXZvP325ME7Pd2zK1SkE3mau1hLQFm6EIIS8/sYOYSqbNZDdMXcYh12sx6vHV++/cRgQaPD47aTl4rzrl9eD1z9nFASiuLjxdc6gEBR79mbCcnHW1cubweufRZEgYmMAgidnJ/Fijluw8eZ0kbu+OpuyKQSYIGBAW0pI2GA925WvCwWYg1sQGLOF9Ry0YizjeBAEyXa/W96aQ3J/dnZ4dnRlryOqIJQhC3f3bq6KIECE/W/uP5gD8uTs7PrZ9HUVqwBMxvH6Pre7W3bcVcYFQG45X13MXAmICQgCGcwVIptzv3EzBuDrYuOurSQ3CCAJGABChvzow/uk0Di/9/RaAF9DFRGAwtAN23itBUkg4vzJty5IoXFx8eTGlXcToIggSLQXj/KW15mAbOZl5xMQQAQBQUwKWoncckbmqxPzq3iX/AoChCEwZoYJya0CLTc/e/jGHkBa3nx6XN3dNoiIMEQWvvYAAhNgufrVGw93ANLu0ZMAeY2xUWzvnrw1+Brl7k8u9tNEEBNQBIGA5oYIxuQeIC/Pp6Cr3LhrDcC+wsQ5VrsDdwwTJMyW+enV6cXpAGy5+GKQd8MVETBlCqJ+bUCYyeZy+PTm7OJkALY//XLwVd0giCAIWL7Y3c/X91U/fQMSGCCGCCgY3SmFOc92mC85CxncMe/gPO6SUatwQN4sznbI6c1EMmDMBEKAQ+PkcPnqsL+/Bzm5mXC35PaIMMAW7u7dvA0zNjswTm4uX839vT3I6VWAd7pzTAiCcX39iD/YL+8dAQVBBFFAhJjcZpTHd0j55K0QxwBsZRtJcH0qLB0lnDvWlydwfZ7t9y+WMGDe7AaBrH3H62cMDq+enz0ExnEKYyMB2zIIik032jJc2UZuCBAGsbzN1TMHN69eXNwHlkPgyrZyJQExYQLppx/8gTSezjcOCCiKCCaaEEGrtenVWwvO8ZuL+0cx98A4Ah7HHpOJjZenC7hci9QJ4OHyYvryocgbT1oCfPXmd394Bcjm+Ev41Y1pz85PkyM4F8lxNDmcba0DirBbQghagNFxYPOMtWEYhHP3l/TLSdrT+/tsAi0C4yg2T9mWKGdEtH/86Dz/EOBnHywBKoIIKJLEuq0A5/U7j4jlk1cf3Yg4z4H9fLnU2dusi/D46kFy+srA7kF+em83l8v5KDt969eHRY6Hd7/L09+eBLmiPfuXAxjzeALXcxdz7IGzLxtzvHmylSETiLJlkBxltuRxJ3n+XObuTbYIyIKc7FwuBzCO7eGKpXFcFvL8uczdo7EhJVFRwLh6/L0/iMbLJx9dA4qoCMhaYHJzbJyujteDOPnwjLnwy+d/chBguXw0gHdfvNpfnHLYAcfrRRlP75/mvatXO7p5sDCXFy/ePtD4/cej0f13nry44fz9R3z6/HtXggm0l/2XO+iwPCA/vxh55LzBxfkzTu8xW4ArlgFYkXHkDLh4euB893J4GCfIg/HSs1OOQ+DaRYAgYpHlxQ66ObkgP78nHjxrcG//wtNTJgO4dhlBwYyg/W8/OMk/AH/+7q4VA4URSCYRHt++Pw4z5ORiujs/B8bLH4w/n4U4Xu4fzsHu7T3w9Pq9ZH/y/Abs9++fNN55dgkPLmh59ZuPC8bL3/21c3T6zrmLcPMP/0MTMJAzuP/qyxhnHzB3Ty/fuVGev5Pw8AHQr94/Cd89PD1gQBQenn0wF87f/HJ3z19cL8dXj+aAR6fA4elbI3331ZcHoSzyLB+8eBHj3nvM3WfHt24Gvngz4eEZMD9/a6TvXn9xAKhgQiwvHv/5H0DL80++fw2iKANk0wji+r8bbN9/E1k/+/mn3/n2FWuRX/zNmMCAx88+vIecvXv6iyf7luvfv3eP3TvzuAd8+ttvnxyg9o9/+x+cw2Tsgav/+2/fuRnJ9vHwiHvfvr5h2cH49JPvB+0/O3mPQrn+2ZtvLcj3P57/234KETVPfvCdR8WjB/D4fN/u8wf3AoTrpw9PlfH99774u5PICXk4POLRR68O7AaMTz7//lHZPTl/FIDcfP7wTPH7H7z6/04iqAjo5GfvP8yvC37w7TGBgWu8LXJSfnZ6syyCBR0un352fP+7+1ejFbL/9Bf/4UOAL349vne8sDkPY4Lsbn53+ubpOFtgXj6+/vZyoGCefPaDb314fwBc/urf/MfvX4m5Sv6vB3/2xtnZHrj58pc3fzmmwPJv3vl4CNePf/+de54yjzceTxqQFTQu/+4/elfg6pc334PRr997CHB4fvX27rjUvF7mPiJa/T9vf//R6fkOuP7y5/wljdRfvPP26vDy5du7udS8Xo4nkAFVgP3kb+VrnsvP/fhKAbcGbURMZ3P3f3/ycLeMxbQJ+/tvvrm7Oo5CEDr9zQ/uPdrdPF8+en++/PHxSMvxz986Dll8+tyTvfP61Xz49vFYzHCeXP3oyfLgzKsvLx/87b1rDTEg++mvuXfvhJvLV+PDbx0zzP7lizfO5+WrR9/b9/Nn14ebw/NH/+tRMKiY+yd/t3v7rJdX739vIsvNr7m/58DFI+bjy+tXr66fvf+fXAtBzHHzk0+8d2/PzctXy7c/OmQDl8Mvjw9PmZ29ab+/vLq6vH769n91rQBFBOx/9/Iv5/ha5u75L/78RkIHK1m3Ea2lMiBsDI6HiSFhaCc3v3/O2RuPvBnHZ2M3dmMRUceOm+ub6cn+hOuqCeFc9tdffHk1T+6/ce/6qCDrIE/m8y8uD+zOHtwbVwIk7p88udrdf+vscNx9eXUylmW3SwSIohZ///SwPHj77AYZLOPyVfuz02XCq4PoGBNIJjnHyeH5F5dHducPL7gWYeCye3k5T07PlxlXh5GOAZIBEQFnPzz7/hxfQ8v8R38zjsBAhooIEExqrmZBBBiFYBKYmLkfdDxoLsSE1XC9dHJyc7kcq9mMImMsizYPUyVRCKLpWAQ6HjMSkPYLdJg6d2NipoJb0WQ/ct6kytBlGRx2u5vDwMmsCWQZ0XQsI+hwREAZDHfL4Ljsbg4LTFoLCkRlwP4Hb3wnX1vj8A///OJGkMFQUdko58YsKpKM2w0BIYBCTAIQGAx0OI4fvNXu+S9GzSZNiIQCFBHFsFZEBMjaMHAiDcCJIENUgGISM4gBojoUvn2v5bNPlyMzCBKYBBEFoIGIOmTYh49anv1uzKIUBghEBenyr9/5Vr6mRv/oo7euBfF21gFNms3ZZBYQBrgSEQzCCVBmGCaMBsPhOHzwCMa7x5/uJjWpiLhVFNUGUUUUt0uAsZ2BgOImrmIyKQBBdTDG8XvA+ODzx7sjFCSQMYPidgGVgYuHb53BeOflb3ezMlzjBpMgT/7F29+d4zX5j95775Ug6lBRV8CkWbNZMyokWYuCCBZFBGSSJIIMhgy+xRxzvPm7yQwmMS3awk0UiAmTyW2yNggLSQLEgQMHEjFbE4CKa3bvkXM8+g0UyaYFVbRhpoIyxPExmW/+ZlIgogpQUSTsf/AX51P8KsXu8y8+vlTAW5TtoM05WxOQoYkwQNZBFAUQslaEgdrpLuF4ZRRQBEEhykqEiCYVAQKCBBBAEIKg4pARxoxJRSKgKHJh5uGVK0AQckIxCRAQRDSFs2V1vDQyXDNuKQoY8yd/dQ7lHVLls1/+1Y0k6hAHA9wgJsxmNaOAZC2gaK4oogASCCFBQfE3f74w+Ok7IwwCCmJTBqIixKSK2JS1EBAECAmCAxUtYlYQm4KohyffGyz88OM5cYViTloRmwKCgGC//fPB4EfvG4A4GLJBzSJo/8uffPzuGxdyRzk8e/Krm798a4Kog+FAsVUAxWybiLUkCqgJQREFkCGAIWB09tPP/uP94V+Ov70SJIMscoUMBmJAVBGtBGQ7iHUmgMpAJZnEKggEMOP0n538xXL9Dz/8+HoQiggGBRO6RcDY7OSHr/693c0/v/dnr8RU3C5qMqOgk6uff3Fz9ubD89MBdHz14unTcf7BOx1AHMpQGSDbZZOYRWUkGSIoiBIUFRCQ3Gpsz5N/8YPl8J3/ZCKCrAMKUERFhCpWGZKIZEDQiiRFRBENKmKyjnVm+A9+u8y/+strQWEgAkREEAImBBDQ7h//fHf8/r9/IzDwVoC2Z5RzOenVs2cvbiYS7E4fvH1vORyAgeuhgwG2lQEzqAkFhCCAMEDWQUFEAiQQQATByeXl2b1rFNRkXRLSQFllQEUZgKwlCeKuKTBQJICKCMgMKIjT59dnZ9eCMmDgBlEQa7m9qJxnL16dXVyJyGA1QAhqzmIGFMsyPB4CHIscjnOA4nroQOSOOQFmQQFhYIIIbhitIqCVbEZEUY3RcYhDcUBGBKApqBhUUMSmcnsA0YYAiqwkgq0AgooJHBebiipDFIEgim0xoKgojosdB65x6GgI0Pac0YQAGgJOIjERHTqG4gDvQEYQE4ggWQuimJAUBcTtCRHUXBEog6EDEchIQkElAYImQIAkiBRA3FkQVDajIjMLWlNRIqrDNQpZBARIYkCzmhSlyGqoMgTcmlWzirsmCSAyGA4HQ027CwFBFiSbCQgCAgQEEbmVhFEzmhWAujAGg5FAQEiKgABBQMRakO0MuhOC2C0EBERYRbO5MmWojpUCZBmxls2KZs1JGToYDjdHSLiq2WyjgFaSCaKDoS4MVIyvGCRB3F0w7hpAQFsCBVWzSQUydAwHMtiMtSRy18jYltwCArpFwBBplUQSGBPiGLOahgwcQx04QiCA2HYV1WxWk0B0uBo4ErBcTSZzMplQABmCiMpwqAMHGK8ztrvLVw0gvrIV09msYuV6OBAzXncA8Trjaw4g1uakSbOKKchQhwNNbo27mgWT2awCcD10NGQzy6JZNamCANIQVBwMhuJIvkkzmHmsmkQ2VoOhgvENHuSkZnNFwtCh4kBebwaTJrMZkYjDwcABrsiyGc2oooAAUhBUB24ifpMQQJOaFIHgkAU2+GYPippMChCVoYzktQfMmFQRiDIYOLhjFhRtEgUk2yqKDkTBvlGgoJhMCkDRkcO0b7Ysm8FkskJ0iCPxdWVZMYsCUAYDR+gtZECTW4JYJwgoqqiI8c2aEUUVmDCQYWh8w2dhMwoylAGK2OsiC4qYhIEDcSR2G1lARRREEIIpoqCDb+YMmAVEpuAAMb7xM4IZlImADsB4/RnQDIJEUkdi3DUsiCiKuwqCDAG0byCyACoDkwGg8W/BLIBJBqYCaHydWQCTDEzF0PiKAQERQQSGiTAwkW/sMIIMwAQ0/u0YFpABmCBff1hABmACGq8zIDKIdQIIAsY3ekASmxL/Vg1IYlPiDzMgiU2JrzMgDGJbwPg6AVZQOCBKGgAAUF0AnQEqWAFMAD5tKpJGJCIhoS3yvvCADYlsJwFlq9mcgAD53dHQ8cT85/Zf2k/Ij5s7L/ffxRx+Nf+YlzT/x/8H+aHzp/0/+f9lX6e/5fuBfqX/r/SW/Yf3N/1f/h+oD+h/1T/nf4T3ff+N+wHuW/r/+c/XT/S/IB/Rf75/4vah/3PsSfud7AH8r/0P//9mj/f/97/efBT/WP99+zX/b+Q/9dv+/+f/yAegB/2vUA7VT/G/4DuH/z35GdjP7l9ruWgz+/ZfmF8hP7L/SeG/q29QL1d/k/y84TPXvMC9j/pX+x/uX49fFj9t5neIB+rv+99b/+V4Qn3L1Av5d/V/+/6lX/p5ZfqP/0f674CP5p/ZP+r66XsN/cX//+6p+1X//Uu1lXl4QaIY15wG8JODavPvqRvCxoZ2vvM0dGSVE0yx48qEz1AYmfQlI3X+UjjcgSDMz05Pvc1Gq8+kUsvcgmJCJBp5eBWdqlHDZipu+gX4urbDS7c02kJdRFfvMXbPjkz1so+6qw99z7acuC9ILHOrcUVSK6jBkBd9tlUUkJXp975XcAzpP+WESrkYZxt5tgOd63kj9rO7tlFU18dCE/MxDkxtngP0p0fhhXgWLToSsC2x/e5SLQ4z1Nzwj6zou0eA6Jzzi18Yqy0NSySlx+dmGmHSEwo4V5WrbStv2PfygS406HwIccB01Fw4/EZc+uSddTsDETJMRhJwjfF9DLN24gQo8NNk6Gk8P/B+DmYZZHdVtGzUPJSm4DmXO4OzP28DUYK73sclmJimNR8jxDaCY10EsSnJJzfkuxiLVGtW38ELCo6kwC9krpS1cEGyFsja21gzaRDFLtDA/Fjyc3yesmMh/dWtjhg1rZmIWVOCMR7eLTxX1QNrmeg7aYlwALiCiw8/JcwPKZXP0axGpCRMTfjFkP/FB8ZmoDsHMUZAL9Us+MJUb6W5Sgtry1cbYjPUL54e6MtzxT8Gv7zWdaHpa5uqSY+mTuBgMgiEUt7zvYAA/vZ+B1zqr6jDt7YMfwMGfjcBgQCrrhFA8ngUfefSS4Jfnuw/AVPtr/u0jU1tcDcCju+aix5Q3vMPl8jEosEKJGuvmxjtMlZU+FSIJ7SwbVXdMIID9zc9Sc7pqNL1rD2ZjVEUTd/PAcozWBtsz2gk0rHyGQdj4GXpxezezLQm/zLhof13ALgFauJkkoVszxsjKcmrAWUMv7X40QAjbMNXh5xLPwq5eBjjIty1q5gpRWeVUYQRanpFbvDjPG1Wn+thkONh6WJ1mFXesQwZifuBfwyWJMROjxiuL8flKR2VArMKg1SyVNDXGQloHvdjUg0SBCZLOiPi8kkL5+dWRKZPK3ZkzLZ2KZ+7RV1uuW+dD08fiRBg2kkfbGG+/99+HRgcF86YH7iOyg3fNcTabloD334FIWzSbYnZUVVIr3ZQqojFtVk7/xK3zD2OGEi+Ts8i/WUgk8swm1MZ/VLhT8Q79Q09cj8gQHPQ1vpf5GNpk0NXROLo1xme43tPiZPLQMULoNU7Tn9KvicfbBC+Vnk57oxmR3X3nqX7nPb1+1gJmaxekeTe00ZpniMFgGgXUtQTYdvLYxnbe3MVYwR1pqIbeD1HMxHp2jt3KI07U47EmD578hF8swdK+KdKA89cIc61OXhjfo7OD5eUCYLkFDtuoOCV8VpPHCSZ4qRmX4dYNwoICP0Z1IStvfGNTg7ljC3eToHj0AQs8mY5KnZr3VLYiHYfhJTvjZ2Cb/AZtRVp/+zkMFewQEvTC40PA3qjkDJjFmTdy+Ls/qLUfa/F4AEt8urnOb9d0wcdph9yE4+nAF8C5VOOYk1XtzT4LVD08sjE17K5AhZjyx8U2YugSyyN+nilEBh41JpbiIvn0eXntfpoJs2phYrKRQ34vOtLSkzEv/DD7/p5x22WjpMAh10Z4VOgEY/9AHzwusoPPR/v526FuDj4YrNKAkQBawMatYdhY+DuVF8CwGLLdzj8TPqF6ForDusmoJ693w5LHqXzAY8q2XXVFFx+k7eQ5q1yjrt+OPmmA858nfrYi7ZKedSy06u7ia67ztAON4tznWJfWCq1b4bzN6EGRdwMvkOCsJP9IoKBvLEH6UbABtAswM+XEoNdwvOVfoLqgiRigCWHAK034+YnHNoZsjfBmTjxbrAJhgo0u3jWT98ZATFN+4FU7fsLfaQL7f0u+rRzSByWApyntpo2JxrMC/xWSt5H2nGxdV3gvAb6i+Z/C9f/A3JgW4BVC1aejMskZ0s/G0bb9gIhoGjsOOG/EDsqM2cfaoCJB/wvPgNsuwKJA0Owi0ZDu9WrIsFDKXVz9ugzDGB5BwnHcQMDYW8+UcVCCdRUOuakY0N3t3AajMyXdewrJTFf2fNAuwpWq6sXlF2PKVmadcgMGlLVbQbD5XHLmnrcx3V9xSPY34XmLfqbcAzWXYNfEnjT0U0wrkSP59fy6nDqp/K6wpwA2qt6sndVT+zIi9YvV/adnvFbuGafuA6ZXFLGCrYfQhESsHKh1KCMmB7xDNrTXiLn0vHxyCvOpjzBEugVflogwYdQqgsr1Z0hYDUAnee0FsSYjtzasIrg3hkVildBl4eI49jmuRAzHUea5D8/enE7TBuueg2tMPoktauKzCrlWrzmqIdxeuF3OtLpVXcgraIoL+uIVnt2/RFIPVJB2WmvJdPTawOZJ/9HtBVEQsO/DrB+abJxgSuMR7hO/jo4stRZujzb5hy5VWHzo9Z34t38mTpQLK5lI/EKoBpzTOiElvWnU53Ssp4kVzlyp69/TtDVqx69nqj/Q1jWxsFw+wXOhPE3Gk6T+6wAP/iTUyUV3RsdRvVbXxli+as2PCsE3hRKFiYxAwaubcY0OOmDMXPxuo7RQOpgLXCMTef6lvfErnaqqgM9/tSIt/z1JOpTMtKsn0V/46Bkr0d/Mz5tuxheXarEeCfQOyZSsZpP7nrNg0sEfr63o7sLz6lABVjYV2QrKTQscJZcu6GFX2BEV+/P3V+ky+LKMSicTKf3QBuTqegUePnGiElLKXxn7OV4nnhse3dQ+kizHW9F8TbxSLydk8kYmwk0TdnqDpo0CnxUcZeHf6g8XDjLeEMsDjBHbJt1gcqzAyAheeW5KulLyM/YNlL1Wo2+SxLC0ky0PH6in/n4Eas46zR/qO0n0ZikqjJrev6sub292FA7dm56AFEHAigOfd3jr869yn9x4a2dfEb57sQNzzin7UCoXRlc76CrYyc0rSDMVTMCr6d75K+tRM7tf/wzRTLB9gfjM1W5kZNtLu6DfuVIr6yaPxK+w4Nap5UG5joj/fQMArl7njaW3yWF3OqEoWQ3DdtleJjGAtZ+R7l3uzghTLTCwRB8rvM4cqQ2PxHl+8JXi684eLYiWl2hCj6oVuoPzDVMmArbFz/EKgoCdHd9Oh8PVgxFUpXz7roRIQG05JZ87DYx0u98mmbVT6QOFHca4YeictcG9GppENmRCUIaK7xhh12Ev4COIs6hKzDFDEZ/bi87h+WRhmPyjjrWlj/pjf4uwbxvrM38av2YcJ8k/pTSow08S6jIYdG4Us5tFp2mVECoRFkAkruQeH5g4q74Fnn/1dUivJkiJhqG0o4tWbSMXO76X9O3aFQDhSqAbuWyurctjOVmo5ALEHP67qBinpI985n0hZDb38k6IDcGhIH2S4Ze1umEZCGUMzR95c4lSkDOHtPyI15sa8Y9qajffUB1oXXMBjp4+mxf5+/vXd4NSFefQknekI7uuwYgfkohNB8wO5tXjk5zLOV8I+tKjYLSDF2ejaZkdqT/s/KCJIfNK+ZS243CHYClceWmbJDttd7//8P3s7RYFTPUA3AbY4VSF0hoG6nqp9/Oo/rmXvTsBUmCjaUk1gTn4n/DYP1+7GAEoF8JqIV6pInmnraLIVNQRIP/0egqVFbdfjxIV6k1X2pN41SBx0SMH7uaH+S8dpxCDXkeBzb4r51djZzGu2joy+LIKh7MIYg79zFiA73Fxk6DmenLlRM3DVtNTv+xAsYRHNIXG6cM63+XB8COu60anDyB1nyImZCddVbStULzM237Ro28POyu0cyWzUp4SeFeFeij0X6+k3/wDZpdWwVu4WicnRAGkeur1coTBlobJBg7Uw1YH+D7qDDwd6Nios2EkILGcCp2sq1kegccn+y2tmxVzojsisH/97BA/B61TcEWVqCD/ZGauxoJEtvFiiv99t698Amd4XnTcRP62vw49BFqbEYzYT6nfoMD8Jtlz5YSkjlcZYfeJbEs/NxZD/EebP2896PPOx/l1RkZs6T90rMNu2qY/LUKIcYDuKJDPdctKtq1kXZFZsOPFAczb53ZmB9Yv3kItCOm6acUL6mdsyF0K5+w5E6RnOJnTO06wT6nHRN86Tb0alnwmmUhRB7wKCLHKSDSLFApgh3IXJxTTdM6rhHDz8ZNtHbH5POw46PmelSUyLil6CwmKDrt7WhmWZFptHFLqe4R6PHWtX7B7bazhRE3RnUvYt/NOX/HV3CkcLFwScwBu0y5ZijZh63bs99Vxhj7c7DlyhqpCV1QPNsjhl09f7c6H/Q+GE6SwbC/1vBncNGxedkm9OVrJUuB/N6XxUg1dGq8ihYjhIlkaO+5yudHDWC7au/lgA5fWKreM2oDaX/G+2MMrVOxYLhtOyGOxijUhRzj4eanA9MbqvDrqAQegbvedokFmW1Xoa3ukyrwA9xRKZsUbpVywfzb2DFmccaHjHQNLVR7YDBlGIy1/w2ZgyZfJYuIUpOU6DZ2RdDwOyNkwx0VDPeUwswQSeukv/H+CO/iORz3Tq+VbGdzmXA2RDoBf4lIvXXmn50ZyYnAjcQFaTQN0756bzpwpboL1NkY19eToEOlGKUrJANvyx2R6iBj2piQoLo6pnCn/FFOQSrwpBo9qUL+nTzV0nCih2+G2Bp8RSXdIBfYfPw3KKMIgKQXIAXcWafyW39VMueATCV1JW2cOg95hrBRZGuTZU3xh7Y1T7Mon8TCmiJetvH/fVxsTy0nE1U/MKDrSmQCrRup/76SQ5h/Nv2eYjVSlaMcaSNahFft9IesBTcdPZXGVaQaFRz4nB9Xjl83SnKHj+LS4av8oz78wVgGnWKtQ4zAnwvcZKjbIukD5LY2zRyQJ8+MkUBAgpvaMitBY37FaKvArSbd4sI8hHoytgXs4dx4WgpRF7ACY9dLxHizr19a67VvPWG1ECP8McL4g2t0Sf5OuYi2FbWBxw+/w+M7xsHL/rURZcckKU8DhVxMF9g5taXRHxKLDR8it9fqPz8PUEbr3uWQnIZFNp8sFh4B4Dy0SgfqpVB/5ODD4OxytxMOfUoTcLjvPGmdwrgj35RUut6ohXdWSKS40XbGDq8C+NOFH6eWiOUWozmxm7phEuzMkKjFEho8fb2SY2r6dHk81gd+VzjPOxST8/OKm8b81GOFCPQF1sqVkP6Lx+Q/AE44xQ7fJnldwrjDF4FRgdGhvhSbX/fVWiRymI/SXtsDs+J/qDx6JWMJ0nAl/gDo8fvpOsWvt9lAwLNBQBQjcYRKA2PArJVcvdMaYIvr2/6KNwgCHubS3c9xPn41ja043cK/eOSKQfmq09Ugyc+w/ekwWcMhIAwXpSN/brZkAEC5hMLvH1QR4ntdAsJY6kCaJSuhLHf+6U4TZueeXc87mAlFaKNeYAI6m5sVYMlQNVUbZERl8Ea8LMZulHoXAO4bEPPmXqL+qibd8iExFoT5Mw0RH+HXcqkwAL1ATlOujDQ+uLNB1T7+RHwOpeoq83hv0/TKhtrQANbxlmezEkgzpcLegKui05Esh0QUpujN1lvUOrUuCgmFu+6sXVhtdQLCuG3iZD4HKs6DCuR+hp7OIM3UyL4hOEeGATdEBH/CLSfVQzs93VsCPaD/jTpUHAFzNvhEhVP82D1J+QSEuwSyF/+3URtC1Dk62pQjE+Ka2VkI2LNPlnmrzfAfl+zKbZ88szeb1xn0vA6hIw1eVlCyneioBm13DnPUBWTZW1+8RkjA5vYLgPsE+76M4gXyyht7CqTif/zCPxG9hlM6z7iBF+wocyqE7QAFSEpa5Bjq5K1UhdYxmvKD34mt1CsvDkUhUWrSgd/aLkXCIbbAoZVu1cwVyn/lM6bAH0Z/S8w4mC3G9unBx0z1igtRKZfYXIbB00K9L4eEczwXvzFQ+YgrEew15FnLoHnOyV3Zln++J3A66pwZvimXzSlKrWAF5MRLq66filXooPJHUD4rbpzbxzGvAPargU+cOJI0plkpUH4ficnn/EnkTELJT5zI1hNDnAQmvhxvqVNjn7CsIOK7t37Edqm6ngOEO7ZHM3+HhYnhY1aEVp998qLkpCjWbYTqdhPwmK/92X1Gqbox7r3m2iXwYOI8A0eeOvjEYU17FW25t84eF45dFxPIktMNraRydo9ugJZNpm5jBVYF9nIjWqN63PWAC4RIqU/lXXTYSiR7DY6iw5Go5iIFxZvheSRVDicdqo3bkdmvK1YMP0np+fp9pUvFdEMG9oslN4LGbP5qxRJIdrQTBQ8+PqoexQVhvqZnbYTPuj+VVaL38X7gqMjlwloAaTapSdwG+BlUQXPUzwln9DUhFC3rPfDOqiN4WIYdKU9xFF2UHRt1aBdZ28LXrtfORQrm1IVNs1N88WbWEgj82mr4CCem7aI9ousPOAadhAuiZ5AkgnpTvKcxhB+EtuaQpmldc39cXLFzkduc4eZoWwODpdP3mIKuj+WU8fKK4qOYFYfE4dki1Jq3ZvzhHsrrPo89zHfIGHN4Hi/t+JyS3tD5vjtAGqVyR6YeTdVNQfBFQGx+mcNZv92RUxDR+6omem6Mj3D5L/+unBfhe2pBQVE24IDebLwojXpq5Io12QV9i/2uQsEYlqph3e5+GYk21fCqdOHnqmVLDKiI6L+IjpsrjX/k1P4EQhPbtfCzZ6JC/X7IoEu66EpStJBpwQc9EqTgP3at2IEhKyTJy9Uea3OYMAsDIsruWVh9vTVOKZT72mAwKusd8x2RyEdymB0DdQKwYXRCBsUISocK5zNjWU37X3IdyX6B3EZujhaLOSF681BvOUbXHgYE5yYU/jKK2O3QDQgVtXz6Qbn786zxI/0i2R5Zat6jFFg+719GsxTIRTFZyoweU0YeKj2Z6rrE5Wg3ScE94EQfn+JFYvQgiz5LPcjcEZs3REDnzInscX5j/M7MNR96LbWPPy8Ce3pmNPvV97yh3wsk4ydQ0ovneFqiSgm118Lx4LoGiqWMj95MbHMAv/V4x1qQQ7XwyJgbnWSOIJqAdHTEFgU7/VUIto9wwokNs43ryn/GkLQoWujsR+A9X/zpGVFSpnpmhd9I25OsS9l0V1EKbU43xJby5vlWvheA+HYWL5yzizBjEREgqsprWRg+sb0X+Z95RodfVuiSmiyA2FKscTF8mQrMBNgJhdzk/xo8LGjNBYG3hhHqn/onu1so+kAxbMDnApnLA19d9vKV96HcgGWSG/UNiZN6hsTy63F+rttrMhWa9iPryKo8pZCxUFqfnAjr7HEnBRagm7U2P9KTC/TM5ADFiY2FG0h2cY5MdkuasJulQRVwKamb2pO+hZuANk7/973DvlBRn66evo/hd+qfvXn8Ue43cCAdey3G9TMVZzHjAaRhRLSW9FlEA7gjUhHAbSbZ49vT3sCljI4HqwjZCjD1/5WENtwb+036h57CSsSd2bbejH9iOklfV6iH7pXaMxdchuJ6phnMO4Lgnt5BQLLATOpuIJS0Geg02vCrHoQkxwn301fooeunrh2vNAJknEA3r9uL8rHPV89ERWSIZhZRNmVu7SYj2O2n4ZzMuWJgIJJB2GVzZ9EQjRFoe627jyiCn948YcKAQB8XRKzKHoCLSRwLybhcXwEgBCiflIAoQkbKMkF9JRvxhHAS/jhK/Po/RLMTf41tZirXVuHw3xYa3cCsoDHb/rHrja8ib/2mNd48R7u9GThJw/y4VsIwnwyUSag01XSdeTsMdhU95pitb4Aw+LGsAMXMh9RaRjnYl+DJAIohHvX4Efja4059RDoQPc5l6JmA/CR3SWl7CY+G8+ZULGT90S50EJYXhx+xESRNOQ7aYGUR4InxQu4vtNjEboiLXR8a0AjoZc70u2xxOomfEWjAGkz8KIC3frT7Z3jnVFywDE+BPcLbtJzD9s3DbgbPuJO+pE/5IlyYoHfRvy3BPBOPfIz1SgsJ+JBIPKmk/v8ye/iqtchQWhaqVRa7BL1wWsc/LVa+EaMVCJgrOwgo8ZEXmPlP2snfzkxqRCMVbfBGO6GVcAN/dZnslW9UMbwk21JauYLwzPpYfpJwPIJ+Q/Vs63puzm9Bt2H+1Nq8H0jiXvbGRw8LQd0If3wgF9sO69hr+bhEyK5ogicuH0L+hJLZfBmfblbA1JyAf7ItgAED21BSf1wyzNOA99s4po0UCp7RMSFfd3uC7s+Dnn658W7ayg/H7DgoUZUde77bMxfQjkgQDSjgvK8YRodvD40Ig61FGdCxcHBVf1keD3Qjz7be9f/zSVX1FIf//Y+2NzOhXy2aXhczpyMnSIrWK1v5MO8+uSE+lIy+fU27nHtScLTzjvkGYzPxkfTYKLfcPfzPidfw/BZ6NmkRgF7UQUa+A/D3lYlqrHQsWKJgCTV7vgav9qbK9JlyxhFe5dD+mPM3sc91MDapczsF8deWizjAYAG0ykNnDUHSQTcQvYwm1WG3FccdtESc+LRBj/uic2Z6cUeJbncpvoqveINU0ZUfmbqWv6btEaHqWTrWbO52ZNRLa6dUghWLkjn8QO/X1p75MEgZltWOyZ773qYtfxOa+OXqplI/dd5P9k861DaA5nzYc378WOX1/tzgIgoEJ0VLCvmXLHIXeY68fvtO0Dse5kjuNeuNfmP2IEFSfj/2O7ovG+XHwbs6fCLKYz5R7U3f32Xenoccz/deb/6jYRDWcEWSTlBrlGlFpJ1oq446/TCZDPfZKQO7JAAAAA=="/><text x="0" y="604" text-anchor="middle" fill="#fff2c9" style="font:bold 13px Georgia,serif;letter-spacing:3px;filter:drop-shadow(0 1px 2px #210609)">SHOT TRICK</text>';
+ mark.after(v);
+}
 const picker=document.createElement('dialog');
 picker.id='mmJaPicker';
-const labels={zh:'繁體中文',en:'English',ja:'日本語'};
-const langName=()=>ja?'ja':en?'en':'zh';
+const labels={zh:'繁體中文',en:'English',ja:'日本語',vi:'Tiếng Việt'};
+const langName=()=>vi?'vi':ja?'ja':en?'en':'zh';
 function toggle(){
- picker.setAttribute('aria-label',ja?'言語を選択':en?'Language':'選擇語言');
+ picker.setAttribute('aria-label',vi?'Chọn ngôn ngữ':ja?'言語を選択':en?'Language':'選擇語言');
  picker.querySelectorAll('button').forEach(b=>b.setAttribute('aria-pressed',String(b.value===langName())));
  picker.showModal();
  picker.querySelector('[aria-pressed=true]').focus({preventScroll:true});
@@ -2713,7 +3080,7 @@ for(const [id,name] of Object.entries(labels)){
  const opt=document.createElement('button');
  opt.type='button';opt.value=id;opt.lang=id==='zh'?zh:id;opt.textContent=name;
  opt.onclick=()=>{
-  ja=id==='ja';en=id==='en';
+  vi=id==='vi';ja=id==='ja';en=id==='en';
   try{localStorage.setItem(key,id)}catch{}
   picker.close();sync();
  };
@@ -2726,8 +3093,8 @@ function language(parent,id){
  if(!b){b=document.createElement('button');b.type='button';b.className='mmLang';b.onclick=toggle;b.id=id;parent.append(b)}
  if(b.dataset.lang===langName())return;
  b.dataset.lang=langName();
- b.innerHTML=globe+(parent===cover?'':ja?'言語':en?'Language':'語言');
- b.setAttribute('aria-label',ja?'言語を選択':en?'Choose language':'選擇語言');
+ b.innerHTML=globe+(parent===cover?'':vi?'Ngôn ngữ':ja?'言語':en?'Language':'語言');
+ b.setAttribute('aria-label',vi?'Chọn ngôn ngữ':ja?'言語を選択':en?'Choose language':'選擇語言');
 }
 const saved=new WeakMap();
 function swap(el,attr=''){
@@ -2738,6 +3105,10 @@ function swap(el,attr=''){
  const old=cache[attr];
  const original=old&&v===old.out?old.original:v;
  let out=original;
+ if(vi){
+  out=el.id==='portrait'?'Miêu Miêu':viet(original);
+  if(!attr&&el.parentElement?.matches('#speaker,.cardName'))el.parentElement.classList.toggle('mmLong',out.length>10);
+ }
  if(ja){
    out=(attr==='alt'||attr==='aria-label')&&el.id==='portrait'?'猫猫':japan(original);
    if(!attr&&el.parentElement?.matches('#speech,#detail,#speaker,.cardName'))el.parentElement.classList.remove('mmLong');
@@ -2765,7 +3136,7 @@ const obs=new MutationObserver(sync);
 function sync(){
  obs.disconnect();
  try{
- document.documentElement.lang=ja?'ja':en?'en':zh;
+ document.documentElement.lang=vi?'vi':ja?'ja':en?'en':zh;
  language(cover,'mmLanguage');
  if(panel.dataset.mode==='pause')language(panel,'mmPauseLanguage');
  const walker=document.createTreeWalker(game,NodeFilter.SHOW_TEXT);
@@ -3069,5 +3440,100 @@ html[lang=en] #game #panel.maPanel,html[lang=en] #game #panel.maPanel button,htm
 html[lang=ja] #game #panel.maPanel,html[lang=ja] #game #panel.maPanel button,html[lang=ja] #game #maToast,html[lang=ja] #game #panel .maEntry{font-family:MAJ,MMJ,serif}
 </style>
 
+<style id="mmViCSS">
+html[lang=vi] #game{font-family:Georgia,'Times New Roman',serif}
+html[lang=vi] #game .entry button,html[lang=vi] #game .panel button{letter-spacing:0}
+html[lang=vi] #table::after{content:"Dược sư tự sự · Shot Trick";position:absolute;top:0;left:17%;width:44%;height:3.62%;display:grid;place-items:center;pointer-events:none;color:#ffe3a9;background:linear-gradient(90deg,transparent,#471511 9%,#3b0e0d 55%,#461612 92%,transparent);font:bold 3.05cqw Georgia,serif;text-shadow:0 1px 2px #230600;white-space:nowrap}
+html[lang=vi] #stageInfo{padding:1cqw 1.6cqw;max-width:31%}
+html[lang=vi] #stage,html[lang=vi] #rule{font-size:3cqw;letter-spacing:0}
+html[lang=vi] .stat b{font-size:2.74cqw}
+html[lang=vi] .answer{font-size:3.14cqw;gap:.8cqw;white-space:nowrap}
+html[lang=vi] .answer b{font-size:3.54cqw}
+html[lang=vi] .owner{font-size:3.1cqw;letter-spacing:0}
+html[lang=vi] #panel .tally b{margin-left:.55cqw}
+html[lang=vi] #cardBook span{visibility:visible!important;letter-spacing:0;padding:0;font-weight:bold;font-size:3.87cqw;width:82%}
+html[lang=vi] body[data-venue=palace] #cardBook span{background:radial-gradient(ellipse,#064337 40%,#07372c 90%)}
+html[lang=vi] #handHint{font-size:3.1cqw;letter-spacing:0}
+html[lang=vi] #game .picture .cardName{font:700 12cqw/1 Georgia,serif;white-space:normal;text-align:center;letter-spacing:0;left:8%;right:8%}
+html[lang=vi] #game .picture .cardName.mmLong{font-size:10.3cqw;line-height:1.04}
+html[lang=vi] #hand.five .dealt::before{content:"Mới"}
+html[lang=vi] #hand.five .selected::before{content:"Bỏ"}
+html[lang=vi] #speaker{font-size:3.4cqw;text-align:center;letter-spacing:0;line-height:1}
+html[lang=vi] #speaker.mmLong{font-size:2.85cqw}
+html[lang=vi] #actions button{padding:0 1.45cqw;font-size:3.37cqw}
+html[lang=vi] #dialogue #copy{line-height:1.13;font-size:3.5cqw;overflow-y:auto;justify-content:safe center}
+html[lang=vi] #dialogue #copy.long{font-size:3.29cqw}
+html[lang=vi] #dialogue #copy #detail{font-size:3.02cqw}
+html[lang=vi] #speech{letter-spacing:0}
+html[lang=vi] #panel .tally,html[lang=vi] #panel .wine{font-size:3.15cqw;gap:.5cqw}
+html[lang=vi] #panel .tally b{font-size:4cqw}
+html[lang=vi] #panel .cardInfo b{font-size:3.55cqw}
+html[lang=vi] #panel .stageChoice strong,html[lang=vi] #panel h2{letter-spacing:.025em}
+html[lang=vi] #panel .slot button{padding-inline:1.2cqw}
+html[lang=vi] #cover .herbalWordmark{display:none}
+html[lang=vi] #panel .stageChoice>span:not(.profile){
+  flex:1;
+  min-width:0;
+}
+html[lang=vi] #panel .stageChoice strong{
+  font:normal 4.12cqw/1.14 Georgia,serif;
+  letter-spacing:0;
+  margin:0 0 1.55cqw;
+  white-space:nowrap;
+}
+html[lang=vi] #panel .stageChoice small{
+  display:block;
+  font:normal 3.24cqw/1.32 Georgia,serif;
+  white-space:pre;
+  letter-spacing:0;
+}
+html[lang=vi] #panel .stageChoice .tool{
+  flex:none;
+  width:4cqw;
+}
+html[lang=vi] #game .picture .cardName.mmLong,
+html[lang=vi] #speaker.mmLong{
+  white-space:pre;
+  text-align:center;
+  letter-spacing:0;
+}
+html[lang=vi] #game .picture .cardName.mmLong{
+  font-size:11cqw;
+  line-height:1.03;
+}
+html[lang=vi] #dialogue #copy{
+  right:22%;
+  top:37%;
+  height:59%;
+  line-height:1.14;
+  overflow-y:auto;
+  justify-content:safe center;
+}
+html[lang=vi] #dialogue #copy.long{
+  font-size:3.25cqw;
+}
+html[lang=vi] #dialogue #copy #detail{
+  font-size:3cqw;
+}
+html[lang=vi] #game .maPanel .maRow{font-size:3.7cqw;letter-spacing:0}
+html[lang=vi] #game .maPanel header h2{letter-spacing:.015em;font-size:5.15cqw}
+html[lang=vi] #game .maPanel:before{width:17cqw;height:15cqw}
+html[lang=vi] #game #panel.maPanel,html[lang=vi] #game #panel.maPanel button,html[lang=vi] #game #maToast{font-family:Georgia,MAFont,serif}
+#mmViMark,html[lang=vi] #cover .herbalWordmark{display:none}
+html[lang=vi] #mmViMark{display:inline}
+#mmJaPicker button[lang=vi],html[lang=vi] #game,html[lang=vi] #game button,html[lang=vi] #game #panel.maPanel button,html[lang=vi] #game #panel.maPanel{font-family:Georgia,"Times New Roman",serif}
+html[lang=vi] #panel .stageChoice strong{font-size:4.65cqw;line-height:1.12;letter-spacing:0}
+html[lang=vi] #panel .stageChoice small{display:block;white-space:pre-line;font-size:3.28cqw;line-height:1.24}
+html[lang=vi] #panel .stageChoice{line-height:1.14}
+html[lang=vi] #dialogue #copy{right:23%;width:auto;line-height:1.18;overflow-y:auto}
+html[lang=vi] #game .picture .cardName{line-height:1.09}
+html[lang=vi] #game .picture .cardName.mmLong{font-size:10.3cqw;line-height:1.08}
+html[lang=vi] #game .maPanel .maRow{font-size:3.43cqw;line-height:1.2}
+html[lang=vi] #panel .menuItem{font-size:3.75cqw}
+html[lang=vi] #game #panel .subtle{font-size:3.4cqw}
+html[lang=vi] #actions button{font-size:3.2cqw}
+html[lang=vi] #speaker{font-size:3.1cqw}
+html[lang=vi] #game .stat b{font-size:2.42cqw;white-space:nowrap;letter-spacing:-.04em}
+</style>
 </body>
 </html>
