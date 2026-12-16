@@ -681,6 +681,17 @@ function threshold(key) {
 const mmBook=(()=>{
 const data=[["藥屋的女兒", "The Apothecary’s Daughter", "薬屋の娘", "用解咒發現燒酎 30 次。", "Reveal Shochu 30 times with Lift Curse.", "呪い解きで蒸留酒を30回見つける。", "貓貓從小跟著羅門辨藥。", "Luomen taught Maomao to identify medicines.", "猫猫は幼い頃から羅門に薬を教わった。"], ["這是毒啊！", "It’s Poison!", "これ、毒です！", "用解咒發現燒酎 50 次。", "Reveal Shochu 50 times with Lift Curse.", "呪い解きで蒸留酒を50回見つける。", "園遊會上，嚐到毒的侍女竟笑了。", "The taster smiled at the poisoned soup.", "園遊会で毒を口にした侍女は笑っていた。"], ["銀製的器皿", "Silver Tableware", "銀の器", "翡翠宮單局用解咒至少3次，不喝燒酎並獲勝。", "Win at Jade Pavilion using Lift Curse at least 3 times without drinking Shochu.", "翡翠宮で呪い解きを3回以上使い、蒸留酒を飲まずに勝つ。", "後宮的銀器也藏著線索。", "Even the silver dishes held clues.", "後宮の銀器にも手がかりが残る。"], ["試毒侍女", "The Food Taster", "毒見役", "翡翠宮單局親自喝下至少兩杯經解咒確認的燒酎並獲勝。", "Win at Jade Pavilion after drinking two or more Shochu you inspected.", "翡翠宮で呪い解きで確かめた蒸留酒を二杯以上飲んで勝つ。", "玉葉妃用膳前，總有人先嚐一口。", "Someone tastes Gyokuyou’s meals before she does.", "玉葉妃の食事には毒見役がいる。"], ["梨花的康復", "Lihua’s Recovery", "梨花妃の快復", "在醉意大於 0 時喝下清水，累計 50 杯。", "Drink 50 cups of Water while tipsy.", "酔いがある時に水を計50杯飲む。", "照顧梨花時，貓貓不時餵她喝茶。", "Maomao kept offering Lihua tea as she recovered.", "猫猫は梨花妃に何度も茶を飲ませた。"], ["園遊會的三支髮簪", "Three Hairpins", "園遊会の三本の簪", "同一局累計取得3張髮簪。", "Draw 3 Hairpins in one match.", "一局で簪を計3枚引く。", "三支髮簪，最後都別在腰帶上。", "Maomao tucked all three into her sash.", "三本とも帯に挿すことにした。"], ["李白的髮簪", "Lihaku’s Hairpin", "李白の簪", "翡翠宮最後一回合用髮簪獲勝，下一局前往綠青館。", "Win the final turn at Jade Pavilion with a Hairpin. Start the next match at Verdigris House.", "翡翠宮で最後の手に簪を使って勝ち、次に緑青館で始める。", "李白幫貓貓爭取到返鄉的機會。", "Lihaku helped Maomao visit home.", "李白の助けで猫猫は里帰りした。"], ["小蘭的耳語", "Xiaolan’s Whisper", "小蘭の耳打ち", "翡翠宮同回合先用解咒再用髮簪，累計 5 回。", "At Jade Pavilion, use Lift Curse then Hairpin on the same turn five times.", "翡翠宮で同じ手番に呪い解きの後で簪を使う。計5回。", "髮簪還有另一種用途，小蘭知道。", "Xiaolan knew another use for a hairpin.", "簪の使い道を教えたのは小蘭。"], ["月光仙子", "The Moon Fairy", "月の精", "翡翠宮用鏡子喝兩杯同種的酒，留下燒酎給貓貓，累計 3 回。", "At Jade Pavilion use Mirror to drink matching alcoholic drinks, leaving Shochu to Maomao. Do this three times.", "翡翠宮で鏡を使い、同じ酒を二杯飲んで猫猫に蒸留酒を残す。計3回。", "異國的使節想再見月下的仙子。", "The envoys wished to see the moon fairy again.", "特使たちの願いは月の精との再会。"], ["母親的銅鏡", "Mother’s Bronze Mirror", "母の銅鏡", "在翡翠宮使用鏡子喝下兩杯清水，留下酒給貓貓。", "At Jade Pavilion use Mirror to drink two Waters and leave any alcoholic drink for Maomao.", "翡翠宮で鏡を使い、水を二杯飲んで猫猫に酒を残す。", "里樹在母親的遺物裡見到了熟悉的面容。", "Lishu saw a familiar face in her mother’s keepsake.", "母の形見に懐かしい顔が映る。"], ["風明之蜜", "Fengming’s Honey", "風明の蜂蜜", "用蜜／毒將清水變成燒酎，讓貓貓喝下 10 杯。", "Use Honey / Poison to turn Water into Shochu for Maomao to drink. Ten cups total.", "蜜か毒かで水を蒸留酒に変え、猫猫に計10杯飲ませる。", "風明的娘家以養蜂為業。", "Fengming came from a family of beekeepers.", "風明の実家は養蜂を営んでいた。"], ["里樹的忌口", "Lishu’s Forbidden Bite", "里樹の苦手なもの", "用蜜／毒將燒酎變成清水，自己喝下 10 杯。", "Turn Shochu into Water with Honey / Poison and drink it ten times.", "蜜か毒かで蒸留酒を水に変え、自分で計10杯飲む。", "里樹不吃某些食物，自有她的原因。", "Lishu had a reason to avoid certain foods.", "里樹が口にできない物には理由がある。"], ["阿多的酒壺", "Ah-Duo’s Flask", "阿多の瓢箪", "翡翠宮用酒壺成功，雙方都喝到濁酒，累計3回。", "At Jade Pavilion succeed with Wine Flask and both drink Nigori. Do this 3 times.", "翡翠宮で酒瓶を成功させ、二人とも濁り酒を飲む。計3回。", "城牆上，阿多與貓貓共飲。", "Ah-Duo and Maomao shared a drink on the wall.", "外壁の上で阿多と猫猫が酌み交わす。"], ["翠苓的假死", "Suirei’s Ruse", "翠苓の仮死", "距上限僅1點時使用回魂藥並獲勝，累計3局。", "Win 3 matches after using Resurrection Medicine one point below your limit.", "上限まであと1で蘇りの薬を使って勝つ。計3勝。", "翠苓曾以假死脫身。", "Suirei escaped by feigning death.", "翠苓は死を装って逃れた。"], ["樓蘭的髮簪", "Loulan’s Hairpin", "楼蘭の簪", "距上限僅 1 點時使用髮簪，並贏得該局。", "Use Hairpin one point below your limit, then win the match.", "上限まであと1の時に簪を使い、その勝負に勝つ。", "一支髮簪在危急時刻護住了樓蘭。", "A hairpin saved Loulan in her hour of need.", "一本の簪が楼蘭を守った。"], ["深綠的創傷", "Shenlü’s Scars", "深緑の傷跡", "翡翠宮對同一杯酒連用兩次酒精，自己喝下並在該回合落敗。", "At Jade Pavilion play Alcohol twice in succession on one drink, drink it and lose that turn.", "翡翠宮で同じ酒に続けて二度酒精を使い、自分で飲んでその手に負ける。", "廊下盡頭，殘留著酒精的氣味。", "The scent of alcohol lingered at the end of the hall.", "廊下の先に酒精の匂いが残る。"], ["杏的妒忌", "Shin’s Envy", "杏の嫉妬", "翡翠宮解咒確認清水，用蜜／毒變成燒酎，加酒精再讓貓貓喝下。", "At Jade Pavilion reveal Water with Lift Curse, turn it into Shochu with Honey / Poison, add Alcohol and have Maomao drink it.", "翡翠宮で呪い解きで水を確認し、蜜か毒かで蒸留酒に変え、酒精を加えて猫猫に飲ませる。", "杏始終放不下與梨花的境遇之別。", "Shin resented how differently life had treated Lihua.", "杏は梨花との境遇の違いを恨んだ。"], ["十年份的白米", "Ten Years of Rice", "十年分の米", "在造紙村累計賺取 4,800 銀錢。", "Earn 4,800 coins in total at The Paper Village.", "紙の村で銀貨を計4,800枚稼ぐ。", "貓貓把賭金換成了供應綠青館的米。", "Maomao traded her winnings for rice for Verdigris House.", "猫猫は賭けの取り分を緑青館の米に替えた。"], ["私釀的秘密", "The Secret Brewery", "密造酒の秘密", "造紙村同回合用解咒分別發現濁酒和燒酎，並贏得該局。", "Reveal both Nigori and Shochu on one turn in The Paper Village, then win the match.", "紙の村で同じ手番に呪い解きで濁り酒と蒸留酒を見つけ、その勝負に勝つ。", "地主偏偏不喝當地的濁酒。", "Why did the landlord avoid the local brew?", "地主はなぜ地元の濁り酒を飲まないのか。"], ["消毒酒精", "Disinfectant", "消毒用の酒精", "造紙村讓貓貓喝下醉意值至少 32 的燒酎，在該回合獲勝。", "In The Paper Village win the turn Maomao drinks Shochu worth 32 or more.", "紙の村で猫猫が酔い32以上の蒸留酒を飲んだ手に勝つ。", "地主把小瓶裡剩下的酒精全倒進杯中。", "The landlord emptied the little bottle into his cup.", "地主は小瓶の残りを全部入れた。"], ["地主的賭局", "The Landlord’s Wager", "地主との賭け", "在造紙村以至少 300 銀錢獲勝。", "Win at The Paper Village with at least 300 coins.", "紙の村で銀貨300枚以上を持って勝つ。", "貓貓起初開價銀三百枚。", "Maomao’s opening price was three hundred silver coins.", "猫猫の言い値は銀三百枚。"], ["五十年的房租", "Fifty Years’ Rent", "五十年分の家賃", "綠青館累計獲勝 50 局。", "Win 50 matches at Verdigris House.", "緑青館で計50勝する。", "貓貓盤算這筆人情能抵多少房租。", "How much rent would that favor cover?", "この貸しで何年分の店賃が浮くやら。"], ["梅梅的成全", "Meimei Steps Aside", "梅梅の計らい", "綠青館用鏡子喝兩杯燒酎，貓貓喝清水並在當回合獲勝。", "At Verdigris House use Mirror to drink two Shochu. Maomao must drink Water and win that turn.", "緑青館で鏡を使い蒸留酒を二杯飲む。猫猫が水を飲み、その手で猫猫が勝つ。", "梅梅推開門，歌聲傳了出來。", "Meimei opened the door and a song drifted out.", "梅梅が扉を開けると歌声が聞こえた。"], ["盞中藏機", "A Trick in Each Cup", "盃の仕掛け", "同一回合以蜜／毒或酒精分別改動三杯。", "Use Honey / Poison or Alcohol on each of the three cups in one turn.", "同じ手番に蜜か毒か、または酒精で三杯すべてに手を加える。", "五盞酒裡，三盞另有玄機。", "Of five cups, three held a secret.", "五つの盃のうち三つに仕掛けがあった。"], ["酢醬草", "Wood Sorrel", "片喰", "綠青館回合開始時醉意不超過5，僅喝一杯便落敗。", "At Verdigris House start a turn at 5 or less and lose it after one cup.", "緑青館で手番開始時の酔いが5以下の時、一杯で負ける。", "羅漢擅長算棋，偏偏不勝酒力。", "Lakan could read a board but could not hold his liquor.", "盤上では強い羅漢も酒には弱い。"], ["鳳仙花開", "Balsam in Bloom", "鳳仙花咲く頃", "在綠青館讓貓貓先喝下兩杯燒酎，自己隨後喝下正中央的燒酎並落敗。", "At Verdigris House let Maomao drink two Shochu first. Later lose by drinking the center Shochu.", "緑青館で猫猫が先に蒸留酒を二杯飲んだ後、自分が中央の蒸留酒を飲んで負ける。", "羅漢選中了中間的那一盞。", "Lakan reached for the middle cup.", "羅漢が取ったのは真ん中の盃。"], ["大…青蛙？", "A Big… Frog?", "大きな…蛙？", "酒壺成功，讓貓貓喝下兩杯合計至少 32 點的燒酎，當回合獲勝。", "Succeed with Wine Flask. Win that turn as Maomao drinks two Shochu totaling at least 32.", "酒瓶を成功させ、猫猫に合計32以上の蒸留酒を二杯飲ませてその手で勝つ。", "洞裡的那場誤會，貓貓只想帶過。", "Maomao would rather forget that moment in the cave.", "洞窟での一件は蛙ということにしておこう。"], ["藍色玫瑰", "Blue Roses", "青い薔薇", "同回合用兩張蜜／毒將兩杯清水變成燒酎，讓貓貓喝下其中至少一杯。", "In one turn turn two Waters into Shochu with Honey / Poison and have Maomao drink at least one.", "同じ手番に蜜か毒かで水二杯を蒸留酒に変え、猫猫に一杯以上飲ませる。", "為了園遊會，貓貓讓白花染上了藍色。", "Maomao tinted white roses blue for the garden party.", "園遊会のために猫猫は白い薔薇を青く染めた。"], ["響迂的記憶", "Chou-u’s Memories", "趙迂の記憶", "單局第二次使用回魂藥時醉意歸零，此後不用解咒並獲勝。", "Reach zero on your second Resurrection Medicine and win without using Lift Curse again.", "二度目の蘇りの薬で酔いを0にし、以後呪い解きを使わずに勝つ。", "醒來之後，過去的事卻想不起來了。", "He awoke without his memories.", "目覚めた時、かつての記憶は失われていた。"], ["老鴇的算盤", "The Madam’s Abacus", "やり手婆の算盤", "在綠青館獲勝，且最後一回合發放銀錢前持有 0 銀錢。", "Win at Verdigris House with no coins before the final payout.", "緑青館で最後の報酬を受け取る直前に銀貨0枚で勝つ。", "老鴇連最後一文也記得清清楚楚。", "The madam keeps track of every last coin.", "やり手婆は一文たりとも忘れない。"]];
 const key='maomao.achievements.v1', goal={1:30,2:50,5:50,6:3,8:5,9:3,11:10,12:10,13:3,14:3,18:4800,22:50,24:3};
+
+Object.assign(goal,{
+ 6:1,
+ 8:5,
+ 9:1,
+ 22:50,
+ 24:5
+});
+
+function retired(){}
+
 const target=i=>goal[i]||1;
 const maVi={
  "成就列表": "Thành tựu",
@@ -954,13 +965,59 @@ const maKo={
  "兩杯清水染了色，至少一杯留給她。": "물 두 잔을 물들이고 한 잔 이상 그녀에게 남기자.",
  "第二次服藥歸零，此後不再探看。": "두 번째 약으로 0이 된 뒤에는 엿보지 말자."
 };
-const tr=t=>document.documentElement.lang==='ko'?(maKo[t[0]]||t[1]):document.documentElement.lang==='vi'?(maVi[t[0]]||t[1]):t[document.documentElement.lang==='ja'?2:document.documentElement.lang==='en'?1:0];
+
+const revised=new Map();
+
+for(const row of [[4, 3, "翡翠宮單局讓貓貓喝下至少兩杯經解咒確認的燒酎並獲勝。", "Win at Jade Pavilion after Maomao drinks at least two Shochu revealed by Lift Curse in one match.", "翡翠宮で呪い解きで確認した蒸留酒を猫猫に二杯以上飲ませ、その勝負に勝利する。", "Thắng tại Cung Phỉ Thúy sau khi để Miêu Miêu uống ít nhất hai chén Shōchū đã xác định bằng Giải chú trong một ván.", "비취궁에서 해주로 확인한 소주를 마오마오에게 두 잔 이상 마시게 하고 그 판에서 승리한다."], [6, 0, "三隻髮簪", "Three Hairpins", "三本の簪", "Ba chiếc trâm", "비녀 세 개"], [6, 3, "手牌同時持有三隻髮簪並獲勝。", "Win while holding three Hairpins.", "簪を手札に三枚以上持ったまま勝利する。", "Thắng khi đang giữ ít nhất ba lá Trâm cài.", "비녀 카드 세 장 이상을 손에 든 채 승리한다."], [8, 3, "同一回合使用蜜／毒、酒精或酒壺後，再使用髮簪，累計5回。", "Play Hairpin after Honey / Poison, Alcohol or Flask in the same round, five times.", "同じ回に蜜か毒か、アルコール、酒瓶のいずれかを使った後に簪を使う。累計5回。", "Dùng Trâm cài sau Mật / Độc, Cồn hoặc Bình rượu trong cùng một lượt, tổng cộng 5 lần.", "같은 턴에 꿀 / 독, 알코올 또는 술병을 쓴 뒤 비녀를 사용한다. 총 5회."], [9, 3, "使用鏡子喝下兩杯同種的酒。", "Use Mirror to drink two cups of the same alcoholic drink.", "鏡を使い、同じ種類の酒を二杯飲む。", "Dùng Gương uống hai chén rượu cùng loại.", "거울을 사용해 같은 종류의 술 두 잔을 마신다."], [22, 3, "完成「十年份的白米」後，在綠青館連續獲勝50局。", "After unlocking Ten Years of Rice, win 50 consecutive matches at Verdigris House.", "「十年分の白米」を達成後、緑青館で50連勝する。", "Sau khi mở khóa Gạo trắng mười năm, thắng liên tiếp 50 ván tại Lục Thanh Quán.", "십 년 치 흰쌀을 달성한 뒤 녹청관에서 50연승한다."], [24, 3, "同一回合以酒精分別改動三杯，累計5回。", "Use Alcohol on all three cups in the same round, five times.", "同じ回に三杯すべてにアルコールを使う。累計5回。", "Dùng Cồn lên cả ba chén trong cùng một lượt, tổng cộng 5 lần.", "같은 턴에 세 잔 모두에 알코올을 사용한다. 총 5회."]]){
+ const [id,start,...values]=row;
+ revised.set(data[id-1][start],values);
+}
+
+const tr=t=>{
+ const values=revised.get(t[0]);
+ if(values){
+  const lang=document.documentElement.lang.slice(0,2);
+  const index=['zh','en','ja','vi','ko'].indexOf(lang);
+  return values[index]||values[0];
+ }
+ return legacyText(t);
+};
+
+const legacyText=t=>document.documentElement.lang==='ko'?(maKo[t[0]]||t[1]):document.documentElement.lang==='vi'?(maVi[t[0]]||t[1]):t[document.documentElement.lang==='ja'?2:document.documentElement.lang==='en'?1:0];
 const title=i=>tr(data[i-1]);
 const valid=x=>typeof x==='string'&&/^[a-z0-9-]{6,55}$/.test(x);
 const num=x=>Number.isSafeInteger(x)&&x>=0?x:0;
 const newId=()=>Date.now().toString(36)+'-'+Array.from(crypto.getRandomValues(new Uint32Array(3)),x=>x.toString(36)).join('-');
 let book={p:[],marks:{},li:''},dirty=false,volatile=false;
-book.rev=2; function merge(b){
+book.rev=2; 
+book.sixRules=1;
+
+function merge(b){
+ if(Array.isArray(b?.p)){
+  b={...b,p:b.p.slice()};
+  if(b.p[22]<50&&(
+   !b.sixRules||
+   book.p[22]!=null||
+   !(b.p[18]>=4800)
+  ))b.p[22]=0;
+ }
+
+ if(Array.isArray(b?.p)&&!b.sixRules){
+  b={
+   ...b,
+   p:b.p.slice(),
+   marks:{...b.marks}
+  };
+
+  b.p[6]=b.p[6]>=3?1:0;
+  b.p[24]=b.p[24]>=3?5:0;
+  b.p[8]=b.p[8]>=5?5:0;
+
+  for(const k in b.marks)
+   if(/:(6|8|22|24)$/.test(k))
+    delete b.marks[k];
+ }
+
  if(!Array.isArray(b?.p))return;
  for(let i=1;i<=30;i++)book.p[i]=Math.min(target(i),Math.max(book.p[i]||0,(!b.rev&&[13,14].includes(i)&&b.p[i]===1?3:num(b.p[i]))));
  for(const [k,v] of Object.entries(b.marks||{}))if(/^r[a-z0-9-]{6,55}:[0-9]+:[0-9]+$/.test(k)&&num(v))
@@ -1008,7 +1065,22 @@ function startMatch(){
  state.ma=fresh();
  if(book.li){if(state.stage===0)put(7);book.li='';dirty=true;save()}
 }
+
 function card(k,j){
+ const r=ensure().t;
+
+ if(k==='alcohol'){
+  r.alcMask=(r.alcMask||0)|(1<<j);
+ }
+
+ if(r.alcMask===7)add(24,1);
+
+ if(['exchange','alcohol','urge'].includes(k)){
+  r.combo=true;
+ }
+
+ if(k==='skip'&&r.combo)add(8,1);
+
  const m=ensure(),t=m.t,d=t.c[j],v=state.cups[j]?.v;
  if(k==='inspect'){
    m.inspect++;m.memory=false;t.checks++;
@@ -1032,28 +1104,77 @@ function card(k,j){
  }
  if(k==='skip'){
    t.skip=true;
-   if(t.checks&&state.stage===2)add(8,1);
+   if(t.checks&&state.stage===2)retired(8,1);
    if(state.player===state.playerLimit-1)m.hair=true;
  }
  if(k==='mirror')t.mirror=true;
- put(24,t.c.filter(x=>x.mut).length);
+ retired(24,t.c.filter(x=>x.mut).length);
  save();
 }
+
 function finish(own,theirs,before,cash){
+
+ const z=ensure();
+ const cups=state.cups;
+
+ // 五十年的房租
+ if(state.stage===0&&
+    state.result&&
+    done(18)&&
+    !done(22)){
+
+  const tag='r'+z.id+':0:22';
+
+  if(!book.marks[tag]){
+   book.marks[tag]=1;
+   dirty=true;
+
+   if(state.result==='win'){
+    put(22,(book.p[22]||0)+1);
+   }else{
+    book.p[22]=0;
+   }
+  }
+ }
+
+ // 試毒侍女
+ z.tested=(z.tested||0)+
+  theirs.filter(i=>
+   z.t.c[i].seen&&cups[i].v===8
+  ).length;
+
+ if(state.result==='win'){
+
+  if(state.stage===2&&z.tested>=2)
+   put(4);
+
+  // 三隻髮簪
+  if(state.hand.filter(
+   k=>k==='skip'
+  ).length>=3)
+   put(6);
+ }
+
+ // 月光仙子
+ if(own.length===2&&
+    cups[own[0]].v>0&&
+    cups[own[0]].n===cups[own[1]].n)
+  put(9);
+
  const s=state,m=ensure(),t=m.t,p=s.stage===2,h=s.stage===0,v=s.stage===1,
  a=i=>s.cups[i].v,d=i=>t.c[i],win=s.result==='win',lose=s.result==='lose',
  water=i=>a(i)===-3,hot=i=>a(i)===8,changed=i=>hot(i)&&d(i).from===-3;
  const mine=own.filter(hot), enemy=theirs.filter(hot);
  if(before>0)add(5,own.filter(water).length);
- put(6,s.hand.filter(k=>k==='skip').length);
+ retired(6,s.hand.filter(k=>k==='skip').length);
  m.shots+=mine.length;m.tasted+=mine.filter(i=>d(i).seen).length;
  if(p&&win){
    if(m.inspect>=3&&!m.shots)put(3);
-   if(m.tasted>=2)put(4);
+   if(m.tasted>=2)retired(4);
    if(t.skip&&!done(7)){book.li=m.id;dirty=true}
  }
  if(p&&t.mirror&&enemy.length){
-   if(a(own[0])>0&&a(own[0])===a(own[1]))add(9,1);
+   if(a(own[0])>0&&a(own[0])===a(own[1]))retired(9,1);
    
  }
  if(p&&t.mirror&&own.length===2&&own.every(water)&&theirs.some(i=>a(i)>0))put(10);
@@ -1071,7 +1192,7 @@ function finish(own,theirs,before,cash){
    if(win&&s.coins>=300)put(21);
  }
  if(h){
-   if(win){add(22,1);if(cash===0)put(30)}
+   if(win){retired(22,1);if(cash===0)put(30)}
    if(lose&&t.mirror&&mine.length===2&&theirs.every(water))put(23);
    if(lose&&t.open<=5&&own.length===1)put(25);
    if(lose&&m.enemyShots>=2&&mine.includes(1))put(26);
@@ -1089,7 +1210,7 @@ function resume(entry){
  }
  const m=ensure();
  if(m.t.open===undefined)m.t.open=state.player;
- m.pins=Math.max(num(m.pins),state.hand.filter(k=>k==='skip').length);put(6,m.pins);save();
+ m.pins=Math.max(num(m.pins),state.hand.filter(k=>k==='skip').length);retired(6,m.pins);save();
 }
 const pages=[
  [[1,2,3,4,5],'翡翠宮','Jade Pavilion','翡翠宮'],
@@ -1158,7 +1279,7 @@ function renderBook(head,content,opts,details=0){
  opts.innerHTML='<div class="maDots">'+pages.map((_,k)=>k===page?'◆':'◇').join(' ')+'</div><button class="subtle">←　'+(details?tr(['返回列表','Back to list','一覧へ']):backToPause?tr(['返回選單','Back to menu','メニューへ']):tr(['返回','Back','戻る']))+'</button>';
  opts.querySelector('button').onclick=details?()=>draw(0):backPanel;
 }
-return {pin(){const m=ensure();m.pins=(m.pins||0)+1;put(6,m.pins);save()},startMatch,card,finish,resume,renderBook,label,book,begin(){ensure().t.open=state.player}};
+return {pin(){const m=ensure();m.pins=(m.pins||0)+1;retired(6,m.pins);save()},startMatch,card,finish,resume,renderBook,label,book,begin(){ensure().t.open=state.player}};
 })();
 
 const mmHiddenTalk=(()=>{
