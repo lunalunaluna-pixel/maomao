@@ -552,7 +552,7 @@ body.expanded.front #game{height:min(230vw,var(--room))}
       <span class="track"><i id="playerBar"></i></span>
     </button>
     <div id="cups" role="group" aria-label="三杯盲選"></div>
-    <button id="cardBook" aria-label="酒局把戲，查看全部七張手牌" title="查看全部把戲與抽牌機率"><span>酒局把戲</span></button>
+    <button id="cardBook" aria-label="酒局把戲，查看全部八張手牌" title="查看全部把戲與抽牌機率"><span>酒局把戲</span></button>
     <span id="handSize"></span><button id="handHint"></button>
     <div id="hand" role="group" aria-label="酒局把戲"></div>
     <section id="dialogue" aria-label="對話與行動">
@@ -614,6 +614,76 @@ const cards = {
   alcohol: { weight:15, name:'酒精', min:3, desc:'指定一杯，將當前醉意值翻倍', target:true, image:'var(--alcohol)' }
 };
 // The three opening cards stay fixed. Each later draw is independent.
+
+/* mmStrawV1 */
+
+let strawReady=()=>false;
+
+cards.exchange.weight=15;
+cards.alcohol.weight=20;
+
+Object.defineProperty(cards.mirror,'weight',{
+  configurable:true,
+  enumerable:true,
+  get(){return strawReady()?17:18}
+});
+
+cards.straw={
+  name:'麥稈',
+  min:10,
+  target:false,
+  blankLabel:true,
+  image:'url("data:image/svg+xml;base64,PHN2ZyB4bWxucz0iaHR0cDovL3d3dy53My5vcmcvMjAwMC9zdmciIHZpZXdCb3g9IjAgMCAxODAgMjA0IiBwcmVzZXJ2ZUFzcGVjdFJhdGlvPSJub25lIj48ZGVmcz48bGluZWFyR3JhZGllbnQgaWQ9Im0iPjxzdG9wIG9mZnNldD0iMC4wIiBzdG9wLWNvbG9yPSIjMzUxODIxIi8+PHN0b3Agb2Zmc2V0PSIwLjE2NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjODc0NTM0Ii8+PHN0b3Agb2Zmc2V0PSIwLjMzMzMzMzMzMzMzMzMzMzMiIHN0b3AtY29sb3I9IiNmNGFmNzciLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iIzg1NDczNiIvPjxzdG9wIG9mZnNldD0iMC42NjY2NjY2NjY2NjY2NjY2IiBzdG9wLWNvbG9yPSIjNTIyNTIwIi8+PHN0b3Agb2Zmc2V0PSIwLjgzMzMzMzMzMzMzMzMzMzQiIHN0b3AtY29sb3I9IiMyYjE1MTkiLz48c3RvcCBvZmZzZXQ9IjEuMCIgc3RvcC1jb2xvcj0iIzY1MzMyNiIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJnIj48c3RvcCBvZmZzZXQ9IjAuMCIgc3RvcC1jb2xvcj0iI2FmNjg1MSIvPjxzdG9wIG9mZnNldD0iMC4yNSIgc3RvcC1jb2xvcj0iI2ZmZmRmNSIvPjxzdG9wIG9mZnNldD0iMC41IiBzdG9wLWNvbG9yPSIjZmZkYWJhIi8+PHN0b3Agb2Zmc2V0PSIwLjc1IiBzdG9wLWNvbG9yPSIjZmZmN2RmIi8+PHN0b3Agb2Zmc2V0PSIxLjAiIHN0b3AtY29sb3I9IiNhMjU5NDAiLz48L2xpbmVhckdyYWRpZW50PjxsaW5lYXJHcmFkaWVudCBpZD0iciI+PHN0b3Agb2Zmc2V0PSIwLjAiIHN0b3AtY29sb3I9IiM5OTEwMjUiLz48c3RvcCBvZmZzZXQ9IjAuMjUiIHN0b3AtY29sb3I9IiNlMjJlMzUiLz48c3RvcCBvZmZzZXQ9IjAuNSIgc3RvcC1jb2xvcj0iI2ZjNTE0MSIvPjxzdG9wIG9mZnNldD0iMC43NSIgc3RvcC1jb2xvcj0iI2Q2MjEyOCIvPjxzdG9wIG9mZnNldD0iMS4wIiBzdG9wLWNvbG9yPSIjODcxMDIyIi8+PC9saW5lYXJHcmFkaWVudD48bGluZWFyR3JhZGllbnQgaWQ9Im8iPjxzdG9wIG9mZnNldD0iMC4wIiBzdG9wLWNvbG9yPSIjYTUzMTBkIi8+PHN0b3Agb2Zmc2V0PSIwLjI1IiBzdG9wLWNvbG9yPSIjZjY3YzFkIi8+PHN0b3Agb2Zmc2V0PSIwLjUiIHN0b3AtY29sb3I9IiNmZmIwMmMiLz48c3RvcCBvZmZzZXQ9IjAuNzUiIHN0b3AtY29sb3I9IiNlOTY4MTIiLz48c3RvcCBvZmZzZXQ9IjEuMCIgc3RvcC1jb2xvcj0iI2E3MmYwOCIvPjwvbGluZWFyR3JhZGllbnQ+PGxpbmVhckdyYWRpZW50IGlkPSJwIj48c3RvcCBvZmZzZXQ9IjAuMCIgc3RvcC1jb2xvcj0iI2Y1ZDU5YiIvPjxzdG9wIG9mZnNldD0iMC4zMzMzMzMzMzMzMzMzMzMzIiBzdG9wLWNvbG9yPSIjZmZmM2Q3Ii8+PHN0b3Agb2Zmc2V0PSIwLjY2NjY2NjY2NjY2NjY2NjYiIHN0b3AtY29sb3I9IiNmZmVhYzQiLz48c3RvcCBvZmZzZXQ9IjEuMCIgc3RvcC1jb2xvcj0iI2Y2ZDY5YyIvPjwvbGluZWFyR3JhZGllbnQ+PC9kZWZzPgo8cmVjdCB4PSIyIiB5PSIyIiB3aWR0aD0iMTc2IiBoZWlnaHQ9IjIwMCIgcng9IjEwIgogZmlsbD0idXJsKCNwKSIgc3Ryb2tlPSIjYTY2NTJmIiBzdHJva2Utd2lkdGg9IjIiLz4KPHBhdGggZD0iTTE4IDhIMTYyUTE2MiAxOCAxNzIgMThWMTg2UTE2MiAxODYgMTYyIDE5NkgxOFExOCAxODYgOCAxODZWMThRMTggMTggMTggOFoiCiBmaWxsPSJub25lIiBzdHJva2U9IiNiYzg1NDAiLz4KPGVsbGlwc2UgY3g9IjkxIiBjeT0iMTM2IiByeD0iNDAiIHJ5PSI1IgogZmlsbD0iIzc2MzQxMyIgb3BhY2l0eT0iLjE4Ii8+Cgo8cGF0aCBkPSJNNDAgNDRROTAgMzggMTQwIDQ0QzEyOCA3MSAxMzkgOTEgMTExIDExNEg2OUM0MSA5MSA1MiA3MSA0MCA0NFoiCiBmaWxsPSJ1cmwoI2cpIiBmaWxsLW9wYWNpdHk9Ii40MiIKIHN0cm9rZT0iIzg1NTAzOSIgc3Ryb2tlLXdpZHRoPSIxLjgiLz4KCjxwYXRoIGZpbGw9InVybCgjcikiCiBkPSJNNDggNjlROTAgNjUgMTMyIDY5TDEyOCA5M0g1MloiLz4KPHBhdGggZmlsbD0idXJsKCNvKSIKIGQ9Ik01MiA5MVE5MCA5NCAxMjggOTFRMTIyIDEwNCAxMTAgMTE0SDcwUTU4IDEwNCA1MiA5MSIvPgoKPGVsbGlwc2UgY3g9IjkwIiBjeT0iNjkiIHJ4PSI0MSIgcnk9IjIuOCIKIGZpbGw9IiNmZjg4NzEiIG9wYWNpdHk9Ii43Ii8+Cgo8cGF0aCBkPSJNNDEgNDRROTAgNDkgMTM5IDQ0Igogc3Ryb2tlPSIjYWI3MjU3IiBmaWxsPSJub25lIi8+Cgo8cGF0aCBkPSJNODcgMTA1TDExNSAxMyIKIHN0cm9rZT0iIzdjNDMxZCIgc3Ryb2tlLXdpZHRoPSI1Ii8+CjxwYXRoIGQ9Ik04Ni41IDEwNEwxMTQuNSAxMyIKIHN0cm9rZT0iI2VmYjk1NSIgc3Ryb2tlLXdpZHRoPSIyLjYiLz4KPHBhdGggZD0iTTg2IDEwNEw5NiA3MCIKIHN0cm9rZT0iI2NlNDMxOCIgc3Ryb2tlLXdpZHRoPSI1IiBvcGFjaXR5PSIuNTUiLz4KCjxwYXRoIGQ9Ik01MyA0NkM2MCA2MiA1NCA4NSA3MiAxMDlNMTMzIDQ3TDEyNiA3NiIKIHN0cm9rZT0id2hpdGUiIHN0cm9rZS13aWR0aD0iNCIKIG9wYWNpdHk9Ii42NSIgZmlsbD0ibm9uZSIvPgoKPGcgZmlsbD0idXJsKCNtKSIgc3Ryb2tlPSIjNDkyMjFjIiBzdHJva2Utd2lkdGg9IjEuNSI+CjxwYXRoIGQ9Ik04NSAxMTlRODUgMTMyIDY2IDEzM1E1NSAxMzggOTAgMTM4VDExNCAxMzNROTUgMTMyIDk1IDExOVoiLz4KPHBhdGggZD0iTTY2IDExMlE5MCAxMDkgMTE0IDExMlExMDcgMTIyIDkwIDEyMlQ2NiAxMTJaIi8+CjwvZz4KCjxwYXRoIGQ9Ik02OSAxMTNRODggMTExIDExMCAxMTNNNzAgMTMzUTg5IDEzMCAxMDggMTMzIgogZmlsbD0ibm9uZSIgc3Ryb2tlPSIjZWZhZDczIi8+Cjwvc3ZnPg==")',
+  get weight(){return strawReady()?1:0},
+  get desc(){
+    return strawReady()
+      ?'本回合你所飲用的酒，其醉意值全部由貓貓承受'
+      :'達成「藥屋的女兒」後解鎖'
+  }
+};
+
+const strawWords=[
+ ['麥稈','Wheat Straw','麦わら','Ống rơm','밀짚'],
+ ['本回合你所飲用的酒，其醉意值全部由貓貓承受',
+  'Maomao takes all the intoxication from your drinks this round',
+  'この回にあなたが飲んだ分の酔いを、すべて猫猫が引き受ける',
+  'Miêu Miêu chịu toàn bộ độ say từ những chén bạn uống trong lượt này',
+  '이번 턴에 당신이 마신 술의 취기를 마오마오가 모두 떠안습니다'],
+ ['達成「藥屋的女兒」後解鎖',
+  'Unlock The Apothecary’s Daughter',
+  '「薬屋の娘」達成で解放',
+  'Mở khóa khi đạt thành tựu Con gái nhà thuốc',
+  '「약사의 딸」 달성 시 해금'],
+ ['麥稈已經生效。',
+  'The straw is already active.',
+  '麦わらはすでに使用中です。',
+  'Ống rơm đã có hiệu lực.',
+  '이미 밀짚을 사용했습니다.'],
+ ['使用麥稈後不能使用髮簪。',
+  'You cannot use a Hairpin after the straw.',
+  '麦わらを使った後は簪を使えません。',
+  'Không thể dùng trâm sau khi dùng ống rơm.',
+  '밀짚을 사용한 뒤에는 비녀를 쓸 수 없습니다.']
+];
+
+function strawTranslate(original,out){
+  const i=({en:1,ja:2,vi:3,ko:4})[
+    document.documentElement.lang
+  ]||0;
+  if(!i||typeof original!=='string')return out;
+  for(const row of strawWords){
+    if(original===row[0])return row[i];
+    if(original===row[0]+'。')
+      return row[i]+(i===2?'。':'.');
+  }
+  if(typeof out==='string'){
+    for(const row of strawWords.slice(1))
+      out=out.split(row[0]).join(row[i]);
+    out=out.split('麥稈').join(strawWords[0][i]);
+  }
+  return out;
+}
+
 const pool = Object.keys(cards).sort((a,b) => cards[b].weight - cards[a].weight);
 const poolTotal = pool.reduce((total,key)=>total+cards[key].weight,0);
 function drawCard() {
@@ -1355,6 +1425,31 @@ const mmHiddenTalk=(()=>{
   "……우리 대체 뭘 겨루고 있는 거죠?"
  ]
 ]];
+ 
+ lines[19]=[
+  '……這招，我好像在哪裡見過。',
+  '…I feel like I’ve seen this trick somewhere before.',
+  '……この手、どこかで見たような。',
+  '…Hình như ta từng thấy chiêu này ở đâu rồi.',
+  '……이 수법, 어디선가 본 것 같은데요.'
+ ];
+
+ lines[20]=[
+  '等等，怎麼三杯都是我喝？',
+  'Wait. Why am I drinking all three?',
+  'ちょっと、どうして三杯とも私が飲むんですか？',
+  'Khoan đã, sao cả ba chén đều đến lượt ta uống vậy?',
+  '잠깐만요. 왜 세 잔 다 제가 마시는 거죠?'
+ ];
+
+ lines[21]=[
+  '多謝款待。正好有些口渴了。',
+  'Thank you. I was getting a little thirsty.',
+  'ごちそうさまです。ちょうど喉が渇いていたので。',
+  'Đa tạ. Ta cũng đang hơi khát.',
+  '잘 마셨습니다. 마침 목이 좀 말랐거든요.'
+ ];
+
  function get(){
   let m=state.hiddenTalk;
   if(!m||m.version!==1||!['seen','water','pins','med','found','spent','changed','id'].every(k=>Number.isSafeInteger(m[k])&&m[k]>=0&&m[k]<1000000))
@@ -1470,6 +1565,8 @@ const mmHiddenTalk=(()=>{
  return {get,begin,spend,card,mixed,flask,finish,verdict,visible,text};
 })();
 
+strawReady=()=>Number(mmBook.book.p[1]||0)>=30;
+
 function start(stage) {
   $('message').hidden=true;
   hideCover();
@@ -1498,6 +1595,7 @@ function startPreview(s,group) {
   s.notice='選定酒組後會打亂順序，再出牌或選杯。';
 }
 function beginRound() {
+  state.straw=false;
   mmHiddenTalk.begin();
   Object.assign(state, {
     discardIndex:null, drawn:null, round:state.round + 1,
@@ -1535,6 +1633,12 @@ function lockGroup() {
 }
 
 function cardBlock(key) {
+  if(key==='straw'&&!strawReady())
+    return '達成「藥屋的女兒」後解鎖';
+  if(key==='straw'&&state.straw)
+    return '麥稈已經生效。';
+  if(key==='skip'&&state.straw)
+    return '使用麥稈後不能使用髮簪。';
   const needed = threshold(key);
   if (state.player < needed) return '醉意達 ' + needed + ' 才能使用，目前為 ' + state.player + '。';
   if (key === 'urge' && state.urge) return '貓貓已答應多喝一杯。';
@@ -1575,6 +1679,14 @@ function playCard(cupIndex) {
   state.notice = '';
   state.mood = 'standing';
   switch (key) {
+    case 'straw':
+      state.straw=true;
+      state.mood='glare';
+      state.line='……這招，我好像在哪裡見過。';
+      state.notice='';
+      mmHiddenTalk.get().id=19;
+      break;
+
     case 'exchange':
     case 'inspect': {
       
@@ -1682,8 +1794,8 @@ function settle(mine) {
   const ownDrinks = own.map(i => state.cups[i]);
   // Sum the two cups before applying the floor, independent of tap order.
   const total = cups => cups.reduce((sum, cup) => sum + valueOfDrink(cup), 0);
-  state.player = Math.min(99, Math.max(0, playerBefore + total(ownDrinks)));
-  state.enemy = Math.min(99, Math.max(0, enemyBefore + total(drunk)));
+  state.player = Math.min(99, Math.max(0, playerBefore + (state.straw?0:total(ownDrinks))));
+  state.enemy = Math.min(99, Math.max(0, enemyBefore + total(drunk) + (state.straw?total(ownDrinks):0)));
   state.enemyDrinks += theirs.length;
   const bonus = state.cups.filter(cup => cup.v * (cup.factor ?? 1) >= 5).length * 3;
   const rewardBase = (5 + bonus) * (state.rule.id === 'fee' ? 2 : 1);
@@ -1710,6 +1822,15 @@ function settle(mine) {
   state.notice = change + '　' + reward;
   mmBook.finish(own,theirs,playerBefore,maCash);
   mmHiddenTalk.finish(own,theirs);
+  if(state.straw){
+    if(own.length===2){
+      mmHiddenTalk.get().id=20;
+      state.mood='shock';
+    }else if(ownDrinks.some(c=>c.n===drinks[0].n)){
+      mmHiddenTalk.get().id=21;
+      state.mood='grin';
+    }
+  }
   state.history.unshift({
     round:state.round, rule:state.rule.name,
     plays:state.plays.join('、'),
@@ -3020,7 +3141,7 @@ const words=Object.fromEntries(`
 暫停、規則與更換場地|Pause, rules and venues
 場地與回合資訊，點擊更換場地|Round details and venues
 查看醉意與成就列表|View achievements
-酒局把戲，查看全部七張手牌|Shot Tricks: all seven cards
+酒局把戲，查看全部八張手牌|Shot Tricks: all eight cards
 查看全部把戲與抽牌機率|View card effects and draw odds
 對話與行動|Dialogue and actions
 點擊更換場地|change venue
@@ -3235,7 +3356,7 @@ const jp=Object.fromEntries(`
 暫停、規則與更換場地|一時停止・遊び方・場所の変更
 場地與回合資訊，點擊更換場地|場所と手番の情報。押して場所を変更
 查看醉意與成就列表|酔いと実績一覧を見る
-酒局把戲，查看全部七張手牌|酒の仕掛け。七種類の札を見る
+酒局把戲，查看全部八張手牌|酒の仕掛け。八種類の札を見る
 查看全部把戲與抽牌機率|札の効果と引く確率を見る
 對話與行動|会話と操作
 點擊更換場地|押して場所を変更
@@ -3462,7 +3583,7 @@ const viWords={
  "暫停、規則與更換場地": "Tạm dừng, luật và địa điểm",
  "場地與回合資訊，點擊更換場地": "Địa điểm và lượt chơi. Chạm để đổi nơi.",
  "查看醉意與成就列表": "Xem độ say và thành tựu",
- "酒局把戲，查看全部七張手牌": "Xem cả bảy lá bài",
+ "酒局把戲，查看全部八張手牌": "Xem cả tám lá bài",
  "查看全部把戲與抽牌機率": "Xem các lá bài và tỉ lệ rút",
  "對話與行動": "Hội thoại và thao tác",
  "點擊更換場地": "Chạm để đổi nơi",
@@ -3705,7 +3826,7 @@ const koWords={
  "暫停、規則與更換場地": "일시 정지, 규칙 및 장소 변경",
  "場地與回合資訊，點擊更換場地": "장소와 턴 정보. 눌러서 장소 변경",
  "查看醉意與成就列表": "취기 및 업적 목록 보기",
- "酒局把戲，查看全部七張手牌": "샷 트릭 카드 일곱 장 보기",
+ "酒局把戲，查看全部八張手牌": "샷 트릭 카드 여덟 장 보기",
  "查看全部把戲與抽牌機率": "모든 트릭과 뽑기 확률 보기",
  "對話與行動": "대화와 행동",
  "點擊更換場地": "눌러서 장소 변경",
@@ -3863,6 +3984,7 @@ if(!attr){
  }
  if(!attr&&el.parentElement?.id==='speech'&&+el.parentElement.dataset.aside)
    out=mmHiddenTalk.text(+el.parentElement.dataset.aside,document.documentElement.lang);
+ out=strawTranslate(original,out);
  cache[attr]={original,out};
  if(v!==out){if(attr)el.setAttribute(attr,out);else el.data=out}
 }
