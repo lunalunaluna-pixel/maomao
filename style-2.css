@@ -1,0 +1,47 @@
+
+#table::before{
+  content:"";
+  position:absolute;
+  inset:0 7.6% 0 0;
+  background:var(--board) center/100% 100%;
+  clip-path:inset(0 8% 96.35% 0);
+  filter:saturate(.83) brightness(.97);
+  pointer-events:none;
+}
+
+#coins{
+  left:65.5%;
+  width:9.3%;
+}
+
+#music{
+  right:15.3%;
+  width:7.2%;
+}
+
+#gameFull{
+  right:8.1%;
+  width:7.2%;
+  background:linear-gradient(
+    #411611,#581c10,#38110c
+  ) top/100% 66.4% no-repeat;
+}
+
+#gameFull span{
+  display:none;
+}
+
+#gameFull .tool{
+  position:absolute;
+  top:32%;
+  left:50%;
+  transform:translate(-50%,-50%);
+  width:5.65cqw;
+  height:5.65cqw;
+  padding:.75cqw;
+  background:linear-gradient(#42130c,#671e0c);
+  color:#ffdc90;
+  border:1px solid #ac6931;
+  border-radius:50%;
+  stroke-width:2.4;
+}

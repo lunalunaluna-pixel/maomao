@@ -1,0 +1,10 @@
+
+html #game #dialogue #copy.mmAside #speech.extraLine{
+ font-family:"Noto Serif CJK TC","Songti TC","Yu Mincho","AppleMyungjo",serif;
+}
+html[lang=ja] #game #dialogue #copy.mmAside #speech.extraLine{
+ font-family:"Yu Mincho","Noto Serif CJK JP",serif;
+}
+html[lang=ko] #game #dialogue #copy.mmAside #speech.extraLine{
+ font-family:"AppleMyungjo","Noto Serif CJK KR",serif;
+}

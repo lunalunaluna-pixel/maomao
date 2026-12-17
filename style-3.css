@@ -1,0 +1,14 @@
+
+.panel[data-mode="pause"] .subtle.fullToggle{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  font-size:3.55cqw;
+  color:#ecd7ad;
+}
+.panel[data-mode="pause"] .subtle.fullToggle .tool{
+  background:transparent !important;
+  border:none !important;
+  box-shadow:none !important;
+  color:inherit;
+}

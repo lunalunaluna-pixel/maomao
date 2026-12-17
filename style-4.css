@@ -1,0 +1,6 @@
+
+#cover #mmLanguage{left:16.5cqw;right:auto;top:3.5cqw;width:10.8cqw;height:10.8cqw;padding:0;display:grid;place-items:center;gap:0;border-radius:50%;background:#111b29bc;border:1px solid #f3d7a788;color:#ffe9bd;box-shadow:0 .4cqw 1cqw #0c061639;font-size:0}
+#cover #mmLanguage svg{width:6cqw;height:6cqw;position:absolute;inset:0;margin:auto}
+#cover #mmLanguage:is(:hover,:active){background:#422131df}
+#cover #mmEnglishMark,html[lang=en] #cover .herbalWordmark{display:none}
+html[lang=en] #cover #mmEnglishMark{display:inline;filter:drop-shadow(0 0 .85px #aa112e) drop-shadow(0 0 2px #bd1738) drop-shadow(0 0 5px #c62042) drop-shadow(0 0 9px #9b0c2c)}
