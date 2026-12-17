@@ -2208,9 +2208,15 @@ function musicStatus(){
     if(b.id==='pauseMusic') b.querySelector('span').textContent=playing?'配樂開啟':'配樂關閉';
   }
 }
+let musicPageAway=false;
 function playWhenAllowed(){
+  if(document.hidden || musicPageAway) return;
   if(!musicEnabled || !audio.paused) return;
   audio.play().then(()=>{
+    if(document.hidden || musicPageAway){
+      audio.pause();
+      return;
+    }
     audioFailed=false;
     musicStatus();
   }).catch(err=>{
@@ -2229,7 +2235,11 @@ function toggleMusic(){
 }
 function startMusic(){
   audio.volume=.42;
-  audio.onplaying=audio.onplay=audio.onpause=musicStatus;
+  audio.onplaying=audio.onplay=()=>{
+    if(document.hidden || musicPageAway) audio.pause();
+    musicStatus();
+  };
+  audio.onpause=musicStatus;
   $('music').onclick=$('coverMusic').onclick=toggleMusic;
   const gesture=e=>{
     if(!e.target.closest?.('[data-music]')) playWhenAllowed();
@@ -2238,9 +2248,17 @@ function startMusic(){
   document.addEventListener('pointerup',gesture,true);
   document.addEventListener('keydown',gesture,true);
   document.addEventListener('visibilitychange',()=>{
-    if(!document.hidden) playWhenAllowed();
+    if(document.hidden) audio.pause();
+    else playWhenAllowed();
   });
-  window.addEventListener('pageshow',playWhenAllowed);
+  window.addEventListener('pagehide',()=>{
+    musicPageAway=true;
+    audio.pause();
+  });
+  window.addEventListener('pageshow',()=>{
+    musicPageAway=false;
+    playWhenAllowed();
+  });
   window.addEventListener('focus',playWhenAllowed);
   musicStatus();
   playWhenAllowed();
