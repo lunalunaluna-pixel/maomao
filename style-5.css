@@ -91,3 +91,18 @@ html[lang=ko] #game #dialogue #copy.mmAside #speech.extraLine{
     background: #b49560;
     border-radius: 8px;
 }
+
+/* fix-cheng-glyph */
+@font-face {
+    font-family: "ChengFix";
+    src: local("Noto Serif CJK TC"),
+         local("Noto Serif TC"),
+         local("Songti TC"),
+         local("PMingLiU");
+    font-weight: 400 900;
+    unicode-range: U+627F;
+}
+
+#game #panel > .info {
+    font-family: "ChengFix", var(--serif, serif);
+}
