@@ -11,7 +11,7 @@ const cards = {
   mirror: { weight:18, name:'鏡子', min:0, desc:'你選兩杯一起喝，剩下一杯給貓貓', target:true, image:'var(--tokens)', column:2 },
   alcohol: { weight:15, name:'酒精', min:3, desc:'指定一杯，將當前醉意值翻倍', target:true, image:'var(--alcohol)' }
 };
-// The three opening cards stay fixed. Each later draw is independent.
+// The opening card and later draws use the same weighted pool.
 
 /* mmStrawV1 */
 
@@ -23,16 +23,16 @@ cards.alcohol.weight=20;
 Object.defineProperty(cards.mirror,'weight',{
   configurable:true,
   enumerable:true,
-  get(){return strawReady()?17:18}
+  get(){return strawReady()?15:18}
 });
 
 cards.straw={
   name:'麥稈',
-  min:10,
+  min:9,
   target:false,
   blankLabel:true,
   image:'url("assets/image/0fb18ad8d74b1bb7f350.svg")',
-  get weight(){return strawReady()?1:0},
+  get weight(){return strawReady()?3:0},
   get desc(){
     return strawReady()
       ?'本回合你所飲用的酒，其醉意值全部由貓貓承受'

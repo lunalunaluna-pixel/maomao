@@ -154,7 +154,7 @@ const words=Object.fromEntries(`
 更換規則|Rule Changes
 最多留四張。選牌後回桌確認，才能棄牌。|Keep up to four cards. Choose one here and confirm at the table.
 達到門檻即可出牌。|Meet a card’s requirement to play it.
-開局固定三張，之後依下列機率抽牌。|Your first three cards are fixed. Later draws use these odds.
+開局隨機抽一張，之後依下列機率抽牌。|Draw one random card at the start. All draws use these odds.
 新牌|New
 本回合已用|Played this round:
 第一回合結束後會在這裡留下紀錄。|Your history begins after the first round.
@@ -192,7 +192,7 @@ const keys=Object.keys(words).sort((a,b)=>b.length-a.length);
 const match=new RegExp(keys.join('|'),'g');
 const patterns=[
  [/^每回合開始時自動.*$/,'Preview three drinks each round. The first reroll is free, then each costs 12 coins. Keep a set to shuffle the cups, then play cards or pick a cup.'],
- [/^開局有解咒.*$/,'Start with Lift Curse, Honey / Poison and Resurrection Medicine. Draw one card after each round. If you have five, choose one to discard.'],
+ [/^開局隨機抽一張牌.*$/,'Start with one randomly drawn card. Draw one card after each round. If you have five, choose one to discard.'],
  [/^點「酒局把戲」.*$/,'See Shot Tricks for effects and draw odds. You can play several cards per round. Meeting a requirement does not spend tipsiness.'],
  [/^酒精會將.*$/,'Alcohol doubles the displayed value, including rule bonuses. A +10 cup becomes +20.'],
  [/^回魂藥一次.*$/,'Resurrection Medicine reduces tipsiness by 5, down to zero. Your tolerance drops by 1 for this match and resets to 20 next match.'],
@@ -369,7 +369,7 @@ const jp=Object.fromEntries(`
 更換規則|決まりの変更
 最多留四張。選牌後回桌確認，才能棄牌。|手札は四枚まで。捨てる札を選び、卓に戻って確定します。
 達到門檻即可出牌。|条件を満たした札を使えます。
-開局固定三張，之後依下列機率抽牌。|最初の三枚は固定です。その後は下の確率で札を引きます。
+開局隨機抽一張，之後依下列機率抽牌。|最初に一枚、以降も下の確率で札を引きます。
 新牌|新札
 本回合已用|この手番で使った札
 第一回合結束後會在這裡留下紀錄。|最初の手番が終わると、ここに記録が残ります。
@@ -412,7 +412,7 @@ function japan(raw){
  if(exact)t=exact;
  else if(t.endsWith('。')&&jp[t.slice(0,-1)])t=jp[t.slice(0,-1)]+'。';
  else if(/^每回合開始時自動/.test(t))t='手番の初めに三杯の中身と酔いの値がわかります。交換は初回無料、二回目からは銀貨12枚。「これで決定」を押すと杯が混ざります。札を使うか、一杯選んでください。';
- else if(/^開局有解咒/.test(t))t='最初の手札は「呪い解き」「蜜か毒か」「蘇りの薬」が一枚ずつ。手番を終えると一枚引きます。手札は四枚まで。五枚目を見てから捨てる札を選べます。';
+ else if(/^開局隨機抽一張牌/.test(t))t='最初の手札はランダムに引いた一枚です。手番を終えると一枚引きます。手札は四枚まで。五枚目を見てから捨てる札を選べます。';
  else if(/^點「酒局把戲」/.test(t))t='「酒の仕掛け」で札の効果と引く確率を確認できます。必要な酔いに達していれば、一度に何枚でも使えます。札を使っても酔いは消費しません。';
  else if(/^酒精會將/.test(t))t='酒精は、その場の決まりを反映した値を倍にします。たとえば濃い酒の宴で蒸留酒が＋10なら、酒精を加えると＋20です。';
  else if(/^回魂藥一次/.test(t))t='蘇りの薬を使うと酔いが5下がります。最低は0です。酒量の上限も1下がり、次の勝負で20に戻ります。';
@@ -596,7 +596,7 @@ const viWords={
  "更換規則": "Đổi luật",
  "最多留四張。選牌後回桌確認，才能棄牌。": "Giữ tối đa bốn lá. Chọn lá rồi về bàn xác nhận để bỏ.",
  "達到門檻即可出牌。": "Đủ độ say là có thể dùng bài.",
- "開局固定三張，之後依下列機率抽牌。": "Bắt đầu với ba lá cố định. Sau đó rút theo tỉ lệ dưới đây.",
+ "開局隨機抽一張，之後依下列機率抽牌。": "Rút ngẫu nhiên một lá lúc bắt đầu. Mọi lần rút theo tỉ lệ dưới đây.",
  "新牌": "Lá mới",
  "本回合已用": "Đã dùng lượt này",
  "第一回合結束後會在這裡留下紀錄。": "Lịch sử hiện sau lượt đầu.",
@@ -638,7 +638,7 @@ const viWords={
 const viRe=new RegExp(Object.keys(viWords).sort((a,b)=>b.length-a.length).join('|'),'g');
 const viSubs=[
  "Đầu lượt, xem ba chén. Đổi lần đầu miễn phí, sau đó mất 12 đồng bạc mỗi lần. Chốt bộ để xáo chén rồi đánh bài hoặc chọn chén.",
- "Bạn có Giải chú, Mật / Độc và Thuốc hồi hồn lúc bắt đầu. Cuối lượt rút một lá. Khi có năm lá, phải bỏ một lá.",
+ "Bắt đầu với một lá bài ngẫu nhiên. Cuối lượt rút một lá. Khi có năm lá, phải bỏ một lá.",
  "Mở Mẹo đấu rượu để xem tác dụng và tỉ lệ rút bài. Có thể đánh nhiều lá mỗi lượt. Dùng bài không trừ độ say.",
  "Cồn nhân đôi số đang hiển thị, kể cả phần cộng theo luật. Chén +10 thành +20.",
  "Thuốc hồi hồn giảm 5 độ say, thấp nhất là 0. Tửu lượng giảm 1 trong ván này và trở lại 20 ở ván sau.",
@@ -839,7 +839,7 @@ const koWords={
  "更換規則": "규칙 변경",
  "最多留四張。選牌後回桌確認，才能棄牌。": "최대 네 장까지 보유합니다. 버릴 카드를 고른 뒤 탁자에서 확정하세요.",
  "達到門檻即可出牌。": "취기 조건을 충족하면 카드를 쓸 수 있습니다.",
- "開局固定三張，之後依下列機率抽牌。": "처음 세 장은 고정이며 이후에는 아래 확률에 따라 뽑습니다.",
+ "開局隨機抽一張，之後依下列機率抽牌。": "처음 한 장을 무작위로 뽑으며 이후에도 아래 확률을 따릅니다.",
  "新牌": "새 카드",
  "本回合已用": "이번 턴에 사용함",
  "第一回合結束後會在這裡留下紀錄。": "첫 턴이 끝나면 기록이 표시됩니다.",
@@ -881,7 +881,7 @@ const koWords={
 const koRe=new RegExp(Object.keys(koWords).sort((a,b)=>b.length-a.length).join('|'),'g');
 const koSubs=[
  "턴마다 세 잔을 미리 봅니다. 첫 교환은 무료이며 이후에는 은화 12개가 듭니다. 확정하면 잔을 섞습니다. 카드를 내거나 잔을 고르세요.",
- "해주, 꿀 / 독, 소생약으로 시작합니다. 매 턴이 끝나면 한 장 뽑고, 다섯 장이 되면 한 장을 버립니다.",
+ "무작위 카드 한 장으로 시작합니다. 매 턴이 끝나면 한 장 뽑고, 다섯 장이 되면 한 장을 버립니다.",
  "샷 트릭에서 효과와 뽑기 확률을 확인하세요. 한 턴에 여러 장을 쓸 수 있으며 사용 조건만큼 취기가 줄지는 않습니다.",
  "알코올은 규칙 효과를 포함해 표시된 취기를 두 배로 만듭니다. 예를 들어 +10은 +20이 됩니다.",
  "소생약은 취기를 5 낮춥니다. 0 아래로는 내려가지 않습니다. 이번 판의 주량도 1 줄며 다음 판에는 20으로 돌아옵니다.",
