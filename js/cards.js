@@ -93,6 +93,14 @@ function drawCard() {
   return pool[pool.length-1];
 }
 
+function openingHand() {
+  const hand = [drawCard(), drawCard(), drawCard()];
+  if (!hand.includes('inspect')) {
+    hand[Math.floor(Math.random() * hand.length)] = 'inspect';
+  }
+  return hand;
+}
+
 function threshold(key) {
   return cards[key].min + (state.rule.id === 'fog' ? 2 : 0);
 }

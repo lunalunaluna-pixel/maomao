@@ -103,3 +103,17 @@ html[lang=ko] #game #dialogue #copy.mmAside #speech.extraLine{
     font-display: swap;
     unicode-range: U+627F;
 }
+
+
+/* First-round opening hand redraw */
+#game #actions.mmOpeningHand {
+    gap: .8cqw;
+}
+#game #actions.mmOpeningHand .action {
+    flex: 1 1 0;
+    min-width: 0;
+    padding: 0 .5cqw;
+    font-size: 3.05cqw;
+    line-height: 1.12;
+    white-space: normal;
+}
