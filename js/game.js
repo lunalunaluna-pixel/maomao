@@ -315,7 +315,7 @@ function start(stage) {
   $('table').setAttribute('aria-label', stages[stage].name);
   state = {
     stage, round:0, player:0, playerLimit:initialLimit, enemy:0, coins:100,
-    hand:[drawCard()], rule:rules[0],
+    hand:[drawCard(),drawCard(),drawCard()], rule:rules[0],
     enemyDrinks:0, ruleMark:0, history:[], result:null
   };
   mmBook.startMatch();
@@ -1153,7 +1153,7 @@ function openPanel(mode) {
       '<p>你的上限為 '+state.playerLimit+'，貓貓的上限為 '+stage.limit+'。點醉意表可查看成就列表。</p>'+
       '<div class="wine">'+drinks.map(d=>'<span>'+d.n+'<b>'+amount(d.v)+'</b></span>').join('')+'</div>'+
       '<h3>選杯與出牌</h3><p>每回合開始時自動顯示三杯的酒種與醉意。第一次換酒免費，之後每次 12 錢。點「就用這組」打亂順序後，就能出牌或選杯。</p>'+
-      '<p>開局隨機抽一張牌。每回合結束抽一張，最多保留四張。若抽到第五張，你可以看過新牌再決定棄哪張。</p>'+
+      '<p>開局隨機抽三張牌。每回合結束抽一張，最多保留四張。若抽到第五張，你可以看過新牌再決定棄哪張。</p>'+
       '<p>點「酒局把戲」可查閱效果和抽牌機率。出牌需要醉意達到門檻，門檻不扣醉意，同一回合可用多張。</p>'+
       '<p>酒精會將當前醉意值翻倍，包含酒局加成。例如濃酒之局的燒酎為 +10，使用酒精後變成 +20。</p>'+
       '<p>回魂藥一次減 5 點醉意，最低為 0。本局上限同時減 1，新局恢復為 20。</p>'+
@@ -1162,7 +1162,7 @@ function openPanel(mode) {
   } else if (mode==='book' || mode==='discard') {
     const discard = mode==='discard';
     content.innerHTML=discard?'<p class="note">最多留四張。選牌後回桌確認，才能棄牌。</p>':
-      '<p class="note">醉意 '+state.player+' / '+state.playerLimit+'　達到門檻即可出牌。<br>開局隨機抽一張，之後依下列機率抽牌。</p>';
+      '<p class="note">醉意 '+state.player+' / '+state.playerLimit+'　達到門檻即可出牌。<br>開局隨機抽三張，之後依下列機率抽牌。</p>';
     const entries=discard?state.hand:pool;
     entries.forEach((key,index)=>{
       const card=cards[key];

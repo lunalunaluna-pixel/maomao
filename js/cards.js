@@ -11,7 +11,7 @@ const cards = {
   mirror: { weight:18, name:'鏡子', min:0, desc:'你選兩杯一起喝，剩下一杯給貓貓', target:true, image:'var(--tokens)', column:2 },
   alcohol: { weight:15, name:'酒精', min:3, desc:'指定一杯，將當前醉意值翻倍', target:true, image:'var(--alcohol)' }
 };
-// The opening card and later draws use the same weighted pool.
+// The three opening cards and later draws use the same weighted pool.
 
 /* mmStrawV1 */
 
