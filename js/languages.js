@@ -1016,18 +1016,58 @@ if(!attr){
 }
 const attrs=['title','aria-label','alt'];
 const obs=new MutationObserver(sync);
-function sync(){
+function sync(records){
  obs.disconnect();
  try{
- document.documentElement.lang=ko?'ko':vi?'vi':ja?'ja':en?'en':zh;
+ const lang=ko?'ko':vi?'vi':ja?'ja':en?'en':zh;
+ if(document.documentElement.lang!==lang) document.documentElement.lang=lang;
  language(cover,'mmLanguage');
  if(panel.dataset.mode==='pause')language(panel,'mmPauseLanguage');
- const walker=document.createTreeWalker(game,NodeFilter.SHOW_TEXT);
- for(let n=walker.nextNode();n;n=walker.nextNode()){
-   if(!n.parentElement.closest('style,script,.mmLang,#mmJaMark,#mmJaPicker,.maPanel,#maToast'))swap(n);
- }
- for(const el of game.querySelectorAll('[title],[aria-label],[alt]')){
-   if(!el.closest('.mmLang,#mmJaPicker,#mmJaMark,.maPanel,#maToast'))for(const attr of attrs)if(el.hasAttribute(attr))swap(el,attr);
+ const excluded='.mmLang,#mmJaPicker,#mmJaMark,.maPanel,#maToast';
+ const textExcluded='style,script,'+excluded;
+ const textNode=n=>{
+   if(n.parentElement && !n.parentElement.closest(textExcluded)) swap(n);
+ };
+ const attrNode=(el,attr)=>{
+   if(!el.closest(excluded) && el.hasAttribute(attr)) swap(el,attr);
+ };
+ const scan=root=>{
+   if(root.nodeType===3){textNode(root);return;}
+   if(root.nodeType!==1) return;
+   const walker=document.createTreeWalker(root,NodeFilter.SHOW_TEXT);
+   for(let n=walker.nextNode();n;n=walker.nextNode()) textNode(n);
+   if(root!==game) for(const attr of attrs) attrNode(root,attr);
+   for(const el of root.querySelectorAll('[title],[aria-label],[alt]'))
+     for(const attr of attrs) attrNode(el,attr);
+ };
+
+ // A language selection still refreshes the entire interface.
+ if(!Array.isArray(records)) scan(game);
+ else{
+   const roots=new Set();
+   const changed=new Map();
+
+   for(const r of records){
+     if(r.type==='childList'){
+       for(const n of r.addedNodes) if(game.contains(n)) roots.add(n);
+     }else if(r.type==='characterData' && game.contains(r.target)){
+       roots.add(r.target);
+     }else if(r.type==='attributes' && game.contains(r.target)){
+       if(!changed.has(r.target)) changed.set(r.target,new Set());
+       changed.get(r.target).add(r.attributeName);
+     }
+   }
+
+   const covered=n=>{
+     for(let p=n.parentNode;p && p!==game;p=p.parentNode)
+       if(roots.has(p)) return true;
+     return false;
+   };
+
+   for(const n of roots) if(!covered(n)) scan(n);
+   for(const [el,names] of changed)
+     if(!roots.has(el) && !covered(el))
+       for(const attr of names) attrNode(el,attr);
  }
  const title=document.querySelector('title');
  if(title?.firstChild)swap(title.firstChild);

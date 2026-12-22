@@ -504,7 +504,12 @@ function mmLoadSheet(src) {
   else {
     job = new Promise((resolve,reject)=>{
       const img = new Image();
-      img.onload = ()=>resolve(img);
+      img.decoding = 'async';
+      img.onload = ()=>{
+        Promise.resolve().then(()=>{
+          if(typeof img.decode==='function') return img.decode();
+        }).catch(()=>{}).then(()=>resolve(img));
+      };
       img.onerror = ()=>reject(new Error('Portrait load failed'));
       img.src = src;
     });
@@ -514,12 +519,35 @@ function mmLoadSheet(src) {
   if(mmFrames.size>3) mmFrames.delete(mmFrames.keys().next().value);
   return job;
 }
+// Only the active venue is warmed, one sheet at a time.
+let mmWarmState=null;
+function mmWarmStage(){
+  if(!state || mmWarmState===state || !$('cover').hidden || document.hidden) return;
+  const match=state, costume=looks[match.stage];
+  mmWarmState=match;
+  const idle=fn=>typeof window.requestIdleCallback==='function'
+    ?window.requestIdleCallback(fn,{timeout:700}):setTimeout(fn,120);
+  const valid=()=>state===match && $('cover').hidden && !document.hidden;
+  const urls=[costume.poses,match.stage===2?costume.closeups:strongPoses];
+  const next=()=>{
+    if(!valid()){
+      if(mmWarmState===match) mmWarmState=null;
+      return;
+    }
+    const src=urls.shift();
+    if(src) mmLoadSheet(src).catch(()=>{}).then(()=>{
+      if(urls.length) idle(next);
+    });
+  };
+  idle(next);
+}
 function mmCrop(canvas,img,box) {
   const [x,y,w,h]=box || [0,0,img.naturalWidth,img.naturalHeight];
-  canvas.width=w;
-  canvas.height=h;
+  if(canvas.width!==w) canvas.width=w;
+  if(canvas.height!==h) canvas.height=h;
   const ctx=canvas.getContext('2d');
   if(!ctx || ctx.isContextLost?.()) throw new Error('Portrait canvas unavailable');
+  ctx.clearRect(0,0,w,h);
   ctx.drawImage(img,x,y,w,h,0,0,w,h);
 }
 let mmTicket=0, mmLast='';
@@ -744,6 +772,7 @@ function render() {
   renderCups();
   renderHand();
   renderDialogue();
+  mmWarmStage();
   writeSlot(0);
 }
 
@@ -819,6 +848,10 @@ function startMusic(){
 const saveKey='maomao.jade.1.';
 const fileTag='maomao.jade';
 let storageWarning=false;
+let mmLastAuto=null;
+window.addEventListener('storage',e=>{
+  if(e.key===null || e.key===saveKey+0) mmLastAuto=null;
+});
 let messageTimer;
 function flash(message) {
   $('message').textContent=message;
@@ -911,8 +944,12 @@ function writeSlot(id){
   if(!state) return false;
   try{
     const raw=JSON.stringify(snapshot());
+    const signature=id===0?raw.replace(/"time":\d+,/,''):null;
+    // Keep real gameplay checkpoints synchronous.
+    if(id===0 && !storageWarning && mmLastAuto===signature) return true;
     localStorage.setItem(saveKey+id,raw);
     if(localStorage.getItem(saveKey+id)!==raw)throw Error();
+    if(id===0) mmLastAuto=signature;
     storageWarning=false;
     return true;
   }catch{

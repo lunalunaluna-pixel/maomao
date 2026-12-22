@@ -279,32 +279,51 @@ function cardImage(card) {
 
 function renderHand() {
   const hand = $('hand');
-  hand.replaceChildren();
+  const reuse=hand.children.length===state.hand.length &&
+    state.hand.every((key,index)=>hand.children[index].dataset.mmCard===key);
   const picking = overLimit();
   hand.classList.toggle('four', state.hand.length === handLimit);
   hand.classList.toggle('five', picking);
-  $('handSize').textContent = state.hand.length + ' / ' + handLimit;
+  const size=state.hand.length+' / '+handLimit;
+  if($('handSize').textContent!==size) $('handSize').textContent=size;
   $('handSize').classList.toggle('excess',picking);
-  $('handHint').textContent = picking ? '選一張棄掉' : '圖鑑';
+  const hint=picking?'選一張棄掉':'圖鑑';
+  if($('handHint').dataset.mmHint!==hint){
+    $('handHint').dataset.mmHint=hint;
+    $('handHint').textContent=hint;
+  }
   $('handHint').classList.toggle('excess',picking);
   if (state.hand.length === 0) {
-    hand.textContent = '手牌已用完，回合結束時補一張。';
+    if(!hand.dataset.mmEmpty){
+      hand.dataset.mmEmpty='1';
+      hand.textContent='手牌已用完，回合結束時補一張。';
+    }
     return;
   }
+  delete hand.dataset.mmEmpty;
+  if(!reuse) hand.replaceChildren();
   state.hand.forEach((key, index) => {
     const card = cards[key];
-    const button = document.createElement('button');
+    const button = reuse ? hand.children[index] : document.createElement('button');
+    if(!reuse){
+      button.className='card';
+      button.dataset.mmCard=key;
+      button.append(cardImage(card));
+    }
     const selected = (picking ? state.discardIndex : state.active) === index;
-    button.className = selected ? 'card selected' : 'card';
+    button.classList.toggle('selected',selected);
     button.setAttribute('aria-pressed', String(selected));
     button.disabled = !picking && state.phase !== 'choose';
     const isNew = state.phase === 'result' && state.drawn && index === state.hand.length - 1;
-    if (isNew) button.classList.add('dealt');
-    button.title = (isNew ? '新抽到的' : '') + card.name + '，醉意需達 ' + threshold(key) + '，' + card.desc;
-    button.setAttribute('aria-label', button.title);
-    button.append(cardImage(card));
+    button.classList.toggle('dealt',!!isNew);
+    const label=(isNew?'新抽到的':'')+card.name+'，醉意需達 '+threshold(key)+'，'+card.desc;
+    if(button.dataset.mmLabel!==label){
+      button.dataset.mmLabel=label;
+      button.title=label;
+      button.setAttribute('aria-label',label);
+    }
     button.onclick = () => picking ? selectDiscard(index) : inspectCard(index);
-    hand.append(button);
+    if(!reuse) hand.append(button);
   });
 }
 
