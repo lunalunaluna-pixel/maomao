@@ -43,8 +43,18 @@ const rules = [
   { id:'double', name:'雙倍之局', desc:'正醉意加倍' },
   { id:'fee', name:'銀錢之局', desc:'結算時銀錢獎勵加倍' },
   { id:'fog', name:'迷霧之局', desc:'所有手牌的門檻提高 2 點' },
-  { id:'rest', name:'回甘之局', desc:'清水降低的醉意加倍' }
+  { id:'rest', name:'回甘之局', desc:'清水降低的醉意加倍' },
+  { id:'heavenly', name:'天香之局', desc:'只出現米酒、清酒與燒酎', venue:0 },
+  { id:'brew', name:'佳釀之局', desc:'只出現濁酒與燒酎', venue:1 },
+  { id:'venom', name:'鴆毒之局', desc:'必有一杯雙倍醉意的燒酎', venue:2 }
 ];
+const isVenueRule = r => Number.isInteger(r?.venue);
+function drawRule(previous=null) {
+  if (Math.random() < .05)
+    return rules.find(r => r.venue === state.stage);
+  return random(rules.filter(r => !isVenueRule(r) &&
+    r.id !== state.rule.id && r.id !== previous?.id));
+}
 const random = list => list[Math.floor(Math.random() * list.length)];
 const amount = value => value > 0 ? '+' + value : String(value);
 const audio = $('bgm');
@@ -66,12 +76,19 @@ function shuffled(list) {
 }
 
 function combination() {
+  if (state.rule.id === 'heavenly')
+    return Array.from({length:3}, () => ({...random(drinks.slice(2))}));
+  if (state.rule.id === 'brew')
+    return Array.from({length:3}, () => ({...random([drinks[1],drinks[4]])}));
   const weak = drinks.slice(0, 3);
   const strong = drinks.slice(3);
   const draw = Math.random();
   const groups = draw < .05 ? [weak,weak,weak] : draw < .5 ? [strong,weak,weak] :
     draw < .95 ? [strong,strong,weak] : [strong,strong,strong];
-  return groups.map(group => ({...random(group)}));
+  const cups = groups.map(group => ({...random(group)}));
+  if (state.rule.id === 'venom')
+    cups[Math.floor(Math.random()*3)] = {...drinks[4], factor:2};
+  return cups;
 }
 
 function ruleValue(value) {
@@ -472,9 +489,9 @@ function showVerdict() {
 function nextRound() {
   if (state.phase !== 'result' || overLimit() || panelMode) return;
   const mark = Math.floor(state.enemyDrinks / 3);
-  if (mark <= state.ruleMark) return beginRound();
+  if (mark <= state.ruleMark || isVenueRule(state.rule)) return beginRound();
   state.ruleMark = mark;
-  state.pending = random(rules.filter(rule => rule.id !== state.rule.id));
+  state.pending = drawRule();
   state.phase = 'rule';
   mmHiddenTalk.get().spent=0;mmHiddenTalk.get().id=0;
   state.mood = 'stars';
@@ -482,10 +499,10 @@ function nextRound() {
 }
 
 function reroll() {
-  if (state.phase !== 'rule' || state.coins < 15) return;
+  if (state.phase !== 'rule' || panelMode || state.coins < 15 || isVenueRule(state.pending) || isVenueRule(state.rule)) return;
   state.coins -= 15;
   mmHiddenTalk.spend(15);
-  state.pending = random(rules.filter(rule => rule !== state.pending && rule !== state.rule));
+  state.pending = drawRule(state.pending);
   render();
 }
 
@@ -632,6 +649,8 @@ function renderStatus() {
   $('stageInfo').setAttribute('aria-label', stage.name + '，第 ' + state.round + ' 回合，' + state.rule.name + '，點擊更換場地');
   $('round').textContent = '第 ' + state.round + ' 回合';
   $('rule').textContent = state.rule.name;
+  if (isVenueRule(state.rule)) $('rule').title='場地專屬酒局，抽中後不可更換';
+  else $('rule').removeAttribute('title');
   $('coins').textContent = state.coins;
   $('limit').textContent = stage.limit;
   $('enemyVal').textContent = state.enemy;
@@ -744,7 +763,10 @@ function renderDialogue() {
     if(state.stage===2) mood='kerchief';
     line = '下一輪，改玩「' + state.pending.name + '」吧。';
     note = state.pending.desc + '。';
-    action('換規則 15 錢', reroll, true, state.coins < 15);
+    if (isVenueRule(state.pending)) {
+      note = state.pending.desc + '。 場地專屬酒局，抽中後不可更換。';
+      action('規則已鎖定', reroll, true, true);
+    } else action('換規則 15 錢', reroll, true, state.coins < 15);
     action('接受', agree);
   } else if (state.phase === 'end') {
     speaker = {win:'你贏了',lose:'貓貓勝',draw:'平手'}[state.result];
@@ -757,13 +779,14 @@ function renderDialogue() {
   $('copy').classList.toggle('mmAside',!!talkId);
   $('speech').dataset.aside=String(talkId); $('speech').classList.toggle('extraLine',talkId>10);
   if(talkId){
-   if(state.phase==='rule')note=state.pending.name+'　'+state.pending.desc;
+   if(state.phase==='rule')note=state.pending.name+'　'+state.pending.desc+(isVenueRule(state.pending)?'。 場地專屬酒局，抽中後不可更換。':'');
    if(state.phase==='choose'&&[5,8,9,11,12,18].includes(talkId))note=state.line;
    $('copy').scrollTop=0;
   }
   $('speech').textContent = talkId?mmHiddenTalk.text(talkId,document.documentElement.lang):speaker === '貓貓' ? '「' + line + '」' : line;
   $('detail').textContent = note;
   $('copy').classList.toggle('long', !!note);
+  $('copy').classList.toggle('mmVenueRule', state.phase==='rule' && isVenueRule(state.pending));
   pose(mood);
 }
 
@@ -870,8 +893,8 @@ function checked(payload) {
   const num=n=>Number.isSafeInteger(n)&&n>=0;
   const tx=t=>typeof t==='string'&&t.length<2048&&!/[<>]/.test(t);
   const cups=a=>Array.isArray(a)&&a.length===3&&a.every(d=>d&&drinks.some(x=>x.n===d.n)&&Number.isSafeInteger(d.v)&&Math.abs(d.v)<100000 &&
-    (d.factor===undefined || [1,2,4,8,16].includes(d.factor)));
-  const rule=r=>rules.find(x=>x.id===r?.id);
+    (d.factor===undefined || [1,2,4,8,16].includes(d.factor) || (s.rule?.id==='venom'&&d.factor===32)));
+  const rule=r=>rules.find(x=>x.id===r?.id&&(!isVenueRule(x)||x.venue===s?.stage));
   const phase=['choose','preview','result','rule','end','lastSip'];
   const active=Number.isInteger(s?.active);
   if(!s || !num(s.stage)||!stages[s.stage]||!phase.includes(s.phase)||
@@ -880,7 +903,7 @@ function checked(payload) {
      !cups(s.cups)||!cups(s.preview)||!rule(s.rule)||
      ![null,'win','lose','draw'].includes(s.result) ||
      (['lastSip','end'].includes(s.phase)!==!!s.result)||
-     (s.phase==='rule'&&!rule(s.pending))||
+     (s.phase==='rule'&&(!rule(s.pending)||isVenueRule(rule(s.rule))))||
      !['standing','strongDrink',...Object.keys(expressions)].includes(s.mood)||
      ![s.free,s.urge,s.canPreview].every(v=>typeof v==='boolean')||
      !tx(s.line)||!tx(s.notice)||
@@ -1209,7 +1232,7 @@ function openPanel(mode) {
       '<p>酒精會將當前醉意值翻倍，包含酒局加成。例如濃酒之局的燒酎為 +10，使用酒精後變成 +20。</p>'+
       '<p>回魂藥一次減 5 點醉意，最低為 0。本局上限同時減 1，新局恢復為 20。</p>'+
       '<p>使用酒壺後，無論成敗都會耗牌。若成功，貓貓要喝兩杯，該回合無法再用鏡子。喝兩杯時先算合計，再判定勝負。</p>'+
-      '<h3>更換規則</h3><p>貓貓每喝完三杯，就提出新規則，可花 15 錢重抽。新規則持續到下次更換。</p>';
+      '<h3>更換規則</h3><p>貓貓每喝完三杯，就提出新規則，可花 15 錢重抽。新規則持續到下次更換。</p>'+'<p>每次抽取新規則有 5% 機率出現場地專屬酒局，抽中後持續至本局結束，不可更換。換酒仍遵循該規則，出牌不受限制。</p>'+rules.filter(isVenueRule).map(r=>'<p><b>'+stages[r.venue].name+' · '+r.name+'</b>：'+r.desc+'。</p>').join('');
   } else if (mode==='book' || mode==='discard') {
     const discard = mode==='discard';
     content.innerHTML=discard?'<p class="note">最多留四張。選牌後回桌確認，才能棄牌。</p>':

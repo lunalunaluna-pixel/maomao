@@ -43,6 +43,15 @@ const words=Object.fromEntries(`
 有 50% 機率讓貓貓多喝一杯|50% chance Maomao takes an extra drink
 你選兩杯一起喝，剩下一杯給貓貓|Drink two cups and leave one for Maomao
 指定一杯，將當前醉意值翻倍|Double the current value of one cup
+天香之局|Heavenly Fragrance
+佳釀之局|Finest Brew
+鴆毒之局|Deadly Venom
+只出現米酒、清酒與燒酎|Only rice wine, sake and shochu appear
+只出現濁酒與燒酎|Only nigori and shochu appear
+必有一杯雙倍醉意的燒酎|One shochu always has double tipsiness
+規則已鎖定|Rule Locked
+場地專屬酒局，抽中後不可更換|Venue rule: cannot be changed
+每次抽取新規則有 5% 機率出現場地專屬酒局，抽中後持續至本局結束，不可更換。換酒仍遵循該規則，出牌不受限制。|Each rule draw has a 5% chance of a venue-exclusive rule. Once drawn, it stays until the match ends. Drink rerolls follow that rule; card effects remain unchanged.
 平常酒局|Standard
 濃酒之局|Extra Strong
 雙倍之局|Double Trouble
@@ -259,6 +268,15 @@ const jp=Object.fromEntries(`
 有 50% 機率讓貓貓多喝一杯|二分の一の確率で猫猫にもう一杯飲ませる
 你選兩杯一起喝，剩下一杯給貓貓|二杯を選んで飲み、残りの一杯を猫猫に渡す
 指定一杯，將當前醉意值翻倍|一杯を選び、今の酔いの値を倍にする
+天香之局|天香の宴
+佳釀之局|美酒の宴
+鴆毒之局|鴆毒の宴
+只出現米酒、清酒與燒酎|米酒・清酒・蒸留酒のみ出る
+只出現濁酒與燒酎|濁り酒と蒸留酒のみ出る
+必有一杯雙倍醉意的燒酎|必ず一杯は酔いが倍の蒸留酒
+規則已鎖定|変更不可
+場地專屬酒局，抽中後不可更換|場所限定の決まり。変更できません
+每次抽取新規則有 5% 機率出現場地專屬酒局，抽中後持續至本局結束，不可更換。換酒仍遵循該規則，出牌不受限制。|新しい決まりを引くたびに5%の確率で場所限定の宴が出ます。一度出ると勝負が終わるまで変更できません。酒の交換にも適用され、札の効果は変わりません。
 平常酒局|いつもの酒宴
 濃酒之局|濃い酒の宴
 雙倍之局|倍飲みの宴
@@ -487,6 +505,15 @@ const viWords={
  "有 50% 機率讓貓貓多喝一杯": "Có 50% cơ hội khiến Miêu Miêu uống thêm một chén",
  "你選兩杯一起喝，剩下一杯給貓貓": "Bạn uống hai chén, chừa chén còn lại cho Miêu Miêu",
  "指定一杯，將當前醉意值翻倍": "Nhân đôi độ say hiện tại của một chén",
+ "天香之局": "Thiên Hương",
+ "佳釀之局": "Mỹ Tửu",
+ "鴆毒之局": "Trấm Độc",
+ "只出現米酒、清酒與燒酎": "Chỉ có rượu gạo, sake và Shōchū",
+ "只出現濁酒與燒酎": "Chỉ có rượu đục và Shōchū",
+ "必有一杯雙倍醉意的燒酎": "Luôn có một chén Shōchū có độ say gấp đôi",
+ "規則已鎖定": "Đã khóa luật",
+ "場地專屬酒局，抽中後不可更換": "Luật riêng của địa điểm, không thể đổi",
+ "每次抽取新規則有 5% 機率出現場地專屬酒局，抽中後持續至本局結束，不可更換。換酒仍遵循該規則，出牌不受限制。": "Mỗi lần rút luật có 5% cơ hội gặp luật riêng của địa điểm. Luật này giữ nguyên đến hết ván. Đổi rượu vẫn theo luật đó; hiệu ứng bài không đổi.",
  "平常酒局": "Thường lệ",
  "濃酒之局": "Rượu nồng",
  "雙倍之局": "Gấp đôi",
@@ -731,6 +758,15 @@ const koWords={
  "有 50% 機率讓貓貓多喝一杯": "50% 확률로 마오마오가 한 잔 더 마십니다",
  "你選兩杯一起喝，剩下一杯給貓貓": "두 잔을 골라 마시고 남은 한 잔은 마오마오에게 줍니다",
  "指定一杯，將當前醉意值翻倍": "한 잔의 현재 취기를 두 배로 만듭니다",
+ "天香之局": "천향의 연회",
+ "佳釀之局": "미주의 연회",
+ "鴆毒之局": "짐독의 연회",
+ "只出現米酒、清酒與燒酎": "쌀술, 청주, 소주만 나옵니다",
+ "只出現濁酒與燒酎": "탁주와 소주만 나옵니다",
+ "必有一杯雙倍醉意的燒酎": "소주 한 잔의 취기는 반드시 두 배입니다",
+ "規則已鎖定": "규칙 잠김",
+ "場地專屬酒局，抽中後不可更換": "장소 전용 규칙은 변경할 수 없습니다",
+ "每次抽取新規則有 5% 機率出現場地專屬酒局，抽中後持續至本局結束，不可更換。換酒仍遵循該規則，出牌不受限制。": "새 규칙을 뽑을 때마다 5% 확률로 장소 전용 규칙이 나옵니다. 한 번 나오면 판이 끝날 때까지 유지됩니다. 술을 교환해도 적용되며 카드 효과는 그대로입니다.",
  "平常酒局": "기본 규칙",
  "濃酒之局": "독한 술",
  "雙倍之局": "취기 두 배",
