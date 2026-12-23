@@ -29,8 +29,8 @@ const expressions = {
 };
 const stages = [
   { name:'綠青館', venue:'hall', level:'簡單', limit:28, skill:.15 },
-  { name:'造紙村', venue:'village', level:'普通', limit:34, skill:.58 },
-  { name:'翡翠宮', venue:'palace', level:'困難', limit:40, skill:.68 }
+  { name:'造紙村', venue:'village', level:'普通', limit:36, skill:.58 },
+  { name:'翡翠宮', venue:'palace', level:'困難', limit:44, skill:.68 }
 ];
 const drinks = [
   { n:'清水', v:-3 }, { n:'濁酒', v:1 }, { n:'米酒', v:3 },
