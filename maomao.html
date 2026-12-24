@@ -997,5 +997,71 @@ html:lang(zh) .mmStrawRow .cardName{
 <style>@font-face{font-family:MMJ;src:url(assets/font/venue-rules-jp.woff) format("woff");font-display:swap;unicode-range:U+4E0D,U+53EF,U+5929,U+7F8E,U+9069,U+9D06;}</style>
 <style>@font-face{font-family:MMK;src:url(assets/font/venue-rules-kr.woff) format("woff");font-weight:100 900;font-display:swap;unicode-range:U+AE40,U+B0A0,U+BC18,U+CC9C;}</style>
 <style>#game #dialogue #copy.mmVenueRule{right:23%;top:37%;height:59%;line-height:1.18;overflow-y:auto;justify-content:safe center}#game #copy.mmVenueRule #speech,#game #copy.mmVenueRule #detail{flex:none}</style>
+
+<style>
+#mmFanSubtitle {
+  display: block;
+  text-align: center;
+  font-family: inherit;
+  font-size: .38em;
+  font-weight: normal;
+  line-height: 1.5;
+  letter-spacing: .12em;
+  margin-top: .15em;
+  opacity: .85;
+  pointer-events: none;
+}
+</style>
+<script>
+(function(){
+  function initFanSubtitle(){
+    const cover=document.getElementById('cover');
+    if(!cover) return;
+
+    const heading=cover.querySelector('h1');
+    if(!heading){
+      console.warn('Fan subtitle: title heading not found');
+      return;
+    }
+
+    const labels={
+      zh:'同人遊戲',
+      en:'Fan Game',
+      ja:'二次創作ゲーム',
+      vi:'Trò chơi do fan sáng tạo',
+      ko:'팬 게임'
+    };
+
+    const sub=document.createElement('span');
+    sub.id='mmFanSubtitle';
+
+    function sync(){
+      const lang=(document.documentElement.lang||'zh')
+        .toLowerCase().split('-')[0];
+      const label=labels[lang]||labels.en;
+      if(sub.textContent!==label) sub.textContent=label;
+      if(!heading.contains(sub)) heading.appendChild(sub);
+    }
+
+    sync();
+
+    new MutationObserver(sync).observe(
+      document.documentElement,{
+        attributes:true,
+        attributeFilter:['lang']
+      }
+    );
+
+    new MutationObserver(sync).observe(
+      heading,{childList:true}
+    );
+  }
+
+  if(document.readyState==='loading')
+    document.addEventListener('DOMContentLoaded',initFanSubtitle);
+  else initFanSubtitle();
+})();
+</script>
+
 </body>
 </html>
