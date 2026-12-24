@@ -5,7 +5,24 @@ if(document.getElementById('mmLanguage'))return;
 const game=document.getElementById('game'),cover=document.getElementById('cover'),panel=document.getElementById('panel');
 const key='maomao.ui.language.v1',zh=document.documentElement.lang||'zh-Hant-TW';
 let ko=false,en=false,ja=false,vi=false;
-try{const pref=localStorage.getItem(key);ko=pref==='ko';vi=pref==='vi';en=pref==='en';ja=pref==='ja'}catch{}
+// Detect browser language unless the player has saved a preference.
+let pref=null;
+try{pref=localStorage.getItem(key)}catch{}
+
+if(!['zh','en','ja','vi','ko'].includes(pref)){
+  const langs=navigator.languages?.length
+    ?navigator.languages:[navigator.language];
+
+  pref=Array.from(langs||[])
+    .map(x=>String(x||'').toLowerCase().split(/[-_]/)[0])
+    .find(x=>['zh','en','ja','vi','ko'].includes(x))
+    ||'en';
+}
+
+ko=pref==='ko';
+vi=pref==='vi';
+en=pref==='en';
+ja=pref==='ja';
 const words=Object.fromEntries(`
 藥師少女的酒詭|The Apothecary’s Shot Trick
 遊戲標題畫面|Title Screen
