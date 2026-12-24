@@ -49,7 +49,6 @@
         <g transform="translate(200 0)">
           <g class="herbalWordmark" fill="url(#porcelainType)">
             <text x="-22" y="601" text-anchor="middle" font-size="42.8" letter-spacing="-.9">藥師少女的酒詭</text>
-<text id="mmFanSubtitle" x="-22" y="628" text-anchor="middle" font-size="17" letter-spacing="2" opacity="0.85" pointer-events="none">同人遊戲</text>
             <g transform="translate(127 563) scale(.425)">
               <path fill-rule="evenodd" d="M2 44C2 15 98 15 98 44C98 62 89 82 75 93Q51 102 25 93C11 82 2 62 2 44ZM12 43C12 55 88 55 88 43C88 31 12 31 12 43Z"/>
               <path d="M35 55L11 10Q9 5 15 2Q22-1 26 4L63 55Z"/>
@@ -1000,36 +999,46 @@ html:lang(zh) .mmStrawRow .cardName{
 <style>#game #dialogue #copy.mmVenueRule{right:23%;top:37%;height:59%;line-height:1.18;overflow-y:auto;justify-content:safe center}#game #copy.mmVenueRule #speech,#game #copy.mmVenueRule #detail{flex:none}</style>
 
 
-<script>
-(function(){
-  const sub=document.getElementById('mmFanSubtitle');
-  if(!sub)return;
+<style id="mmFanLabelStyle">
+#cover h1::after {
+  content:"同人遊戲";
+  position:absolute;
+  top:90.1%;
+  left:0;
+  right:0;
+  transform:translateY(-50%);
+  text-align:center;
+  font:400 3.5cqw/1.2 Song,MAFont,AsideTC,"Noto Serif CJK TC","Songti TC",serif;
+  letter-spacing:.12em;
+  color:#fff0d4;
+  text-shadow:0 1px 3px #3b1015;
+  white-space:nowrap;
+  pointer-events:none;
+  z-index:1;
+}
 
-  const labels={
-    zh:'同人遊戲',
-    en:'Fan Game',
-    ja:'二次創作ゲーム',
-    vi:'Trò chơi do fan sáng tạo',
-    ko:'팬 게임'
-  };
+html[lang^="en"] #cover h1::after {
+  content:"Fan Game";
+  font-family:Georgia,"Times New Roman",serif;
+}
 
-  function sync(){
-    const lang=(document.documentElement.lang||'zh')
-      .toLowerCase().split('-')[0];
-    const label=labels[lang]||labels.en;
-    if(sub.textContent!==label)sub.textContent=label;
-  }
+html[lang^="ja"] #cover h1::after {
+  content:"二次創作ゲーム";
+  font-family:MMJ,MAJ,MAFont,"Yu Mincho","Noto Serif CJK JP",serif;
+  letter-spacing:.06em;
+}
 
-  sync();
+html[lang^="vi"] #cover h1::after {
+  content:"Trò chơi do fan sáng tạo";
+  font-family:Georgia,"Times New Roman",serif;
+  letter-spacing:.025em;
+}
 
-  new MutationObserver(sync).observe(
-    document.documentElement,{
-      attributes:true,
-      attributeFilter:['lang']
-    }
-  );
-})();
-</script>
-
+html[lang^="ko"] #cover h1::after {
+  content:"팬 게임";
+  font-family:MMK,"AppleMyungjo","Noto Serif CJK KR",serif;
+  letter-spacing:.08em;
+}
+</style>
 </body>
 </html>
