@@ -1,6 +1,7 @@
 <!doctype html>
 <html lang="zh-Hant-TW" translate="no">
 <head>
+<link rel="preload" as="image" fetchpriority="high" href="assets/image/7b7f629e836e36fb5682.webp">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <meta name="theme-color" content="#351719">
@@ -74,7 +75,7 @@
   <div id="maToast" hidden role="status"></div>
   <div id="message" role="status" hidden></div>
   <section id="table" hidden aria-label="綠青館">
-    <div id="figure"><div id="actor" class="standing"><img id="portrait" alt="貓貓" src="assets/image/0ddf680fe06a98b1a616.png"></div></div>
+    <div id="figure"><div id="actor" class="standing"><img id="portrait" decoding="async" fetchpriority="low" alt="貓貓" src="assets/image/0ddf680fe06a98b1a616.png"></div></div>
     <div id="porcelain" aria-hidden="true"></div>
     <span id="coins" aria-label="銀錢"></span>
     <button id="music" data-music class="icon" aria-label="配樂" aria-pressed="false"></button>
@@ -1040,5 +1041,44 @@ html[lang^="ko"] #cover h1::after {
   letter-spacing:.08em;
 }
 </style>
+<script id="mmIdleVenue">
+(()=>{
+ const c=navigator.connection;
+
+ if(c?.saveData || /2g/.test(c?.effectiveType||''))
+   return;
+
+ const q=['assets/image/e5dfab0cc3c689b9721b.png', 'assets/image/bc72d000d2fd20b9dd49.webp', 'assets/image/968a2748d798ba96e4fa.webp', 'assets/image/ae11bfe32778367fb198.webp', 'assets/image/11989bef343b2eed5212.webp'];
+
+ function next(){
+   if(!q.length ||
+      document.hidden ||
+      document.getElementById('cover').hidden ||
+      !document.getElementById('veil').hidden)
+      return;
+
+   const i=new Image();
+
+   i.decoding='async';
+   i.fetchPriority='low';
+
+   i.onload=()=>i.decode
+     ?i.decode().catch(()=>{}).then(idle)
+     :idle();
+
+   i.onerror=idle;
+   i.src=q.shift();
+ }
+
+ function idle(){
+   if(window.requestIdleCallback)
+     window.requestIdleCallback(next);
+   else
+     setTimeout(next,180);
+ }
+
+ window.addEventListener('load',idle,{once:true});
+})();
+</script>
 </body>
 </html>
