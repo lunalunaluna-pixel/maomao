@@ -980,7 +980,7 @@ if(mark){
 }
 const picker=document.createElement('dialog');
 picker.id='mmJaPicker';
-const labels={zh:'繁體中文',en:'English',ja:'日本語',vi:'Tiếng Việt',ko:'한국어'};
+const labels={ja:'日本語',en:'English',zh:'繁體中文',vi:'Tiếng Việt',ko:'한국어'};
 const langName=()=>ko?'ko':vi?'vi':ja?'ja':en?'en':'zh';
 function toggle(){
  picker.setAttribute('aria-label',ko?'언어 선택':vi?'Chọn ngôn ngữ':ja?'言語を選択':en?'Language':'選擇語言');
